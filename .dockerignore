@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env*
+*.db
+*.db-*
+data/emails.private.json
+.playwright-mcp
+*.tsbuildinfo
