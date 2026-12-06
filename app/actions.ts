@@ -1,0 +1,235 @@
+"use server";
+import { redirect } from "next/navigation";
+import {
+  addJob, addMeeting, addMessage, advance, cancelJob, deleteMessage, EMPTY, emailGuess, getMessage, getProfile, getTemplate,
+  lastSent, logEvent, messagesByStatus, person, saveNotes, saveProfile, saveSettings, saveTemplate, setStage, STAGES,
+  updateMeeting, updateMessage, getMeeting, type MessageKind, type Stage,
+} from "@/lib/db";
+import { extractFacts, fallbackFacts, pdfText } from "@/lib/extract";
+import { draftFollowUp, draftOutreach, draftThankYou } from "@/lib/email";
+import { deliver, runJob } from "@/lib/scheduler";
+import { istDay, slots } from "@/lib/schedule";
+import { score, type Profile } from "@/lib/match";
+
+const list = (v: FormDataEntryValue | null) => String(v ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const str = (v: FormDataEntryValue | null) => String(v ?? "").trim();
+const num = (v: FormDataEntryValue | null) => Number(v ?? 0);
+const uniq = (xs: string[]) => [...new Map(xs.map((x) => [x.toLowerCase(), x])).values()];
+const back = (f: FormData, fallback: string) => { const b = str(f.get("back")); return b.startsWith("/") ? b : fallback; };
+const withMsg = (path: string, k: string, v: string) => `${path}${path.includes("?") ? "&" : "?"}${k}=${encodeURIComponent(v)}`;
+const me = () => getProfile() ?? EMPTY;
+const FACTS = ["education", "companies", "skills", "interests"] as const;
+type FactField = (typeof FACTS)[number];
+
+// ---------- onboarding ----------
+export async function importCv(form: FormData) {
+  const file = form.get("cv") as File | null;
+  const text = file && file.size ? (file.type === "application/pdf" ? await pdfText(file) : await file.text()) : str(form.get("cvtext"));
+  if (!text) redirect("/onboarding?step=1&error=" + encodeURIComponent("Upload a PDF or paste your CV text to continue."));
+  const { via, ...facts } = await extractFacts(text);
+  const cur = me();
+  saveProfile({
+    ...cur, name: cur.name || facts.name, email: cur.email || facts.email,
+    education: uniq([...cur.education, ...facts.education]), companies: uniq([...cur.companies, ...facts.companies]),
+    skills: uniq([...cur.skills, ...facts.skills]), interests: uniq([...cur.interests, ...facts.interests]),
+  });
+  redirect(`/onboarding?step=2&read=${via}`);
+}
+
+export async function saveGoals(form: FormData) {
+  const stage = str(form.get("stage"));
+  saveProfile({
+    ...me(), name: str(form.get("name")), email: str(form.get("email")), about: str(form.get("about")),
+    role: str(form.get("role")), interests: uniq(list(form.get("interests"))),
+    stage: stage === "early" || stage === "growth" || stage === "large" ? stage : "any",
+  });
+  redirect("/onboarding?step=3");
+}
+
+export async function saveExtras(form: FormData) {
+  const extras = str(form.get("extras")), cur = me();
+  const found = extras ? fallbackFacts(extras) : null; // pick up skills/sectors mentioned in passing
+  saveProfile({
+    ...cur, extras,
+    skills: uniq([...cur.skills, ...(found?.skills ?? [])]), interests: uniq([...cur.interests, ...(found?.interests ?? [])]),
+  });
+  redirect("/dashboard?welcome=1");
+}
+
+export async function addFact(form: FormData) {
+  const field = str(form.get("field")) as FactField, value = str(form.get("value"));
+  if (FACTS.includes(field) && value) { const p = me(); saveProfile({ ...p, [field]: uniq([...p[field], ...list(value)]) }); }
+  redirect(back(form, "/onboarding"));
+}
+
+export async function removeFact(form: FormData) {
+  const field = str(form.get("field")) as FactField, value = str(form.get("value"));
+  if (FACTS.includes(field)) { const p = me(); saveProfile({ ...p, [field]: p[field].filter((x) => x !== value) }); }
+  redirect(back(form, "/onboarding"));
+}
+
+// ---------- settings ----------
+export async function saveProfileAction(form: FormData) {
+  const stage = str(form.get("stage"));
+  const p: Profile = {
+    ...me(), name: str(form.get("name")), email: str(form.get("email")), role: str(form.get("role")), about: str(form.get("about")),
+    education: list(form.get("education")), companies: list(form.get("companies")), skills: list(form.get("skills")),
+    interests: list(form.get("interests")), extras: str(form.get("extras")),
+    stage: stage === "early" || stage === "growth" || stage === "large" ? stage : "any",
+  };
+  saveProfile(p);
+  redirect("/settings?saved=profile");
+}
+
+export async function saveTemplateAction(form: FormData) {
+  const kind = str(form.get("kind")) as MessageKind;
+  if (["outreach", "follow_up", "thank_you"].includes(kind)) saveTemplate({ kind, subject: str(form.get("subject")), body: String(form.get("body") ?? "").trim() });
+  redirect(`/settings?saved=${kind}#templates`);
+}
+
+export async function saveSendingAction(form: FormData) {
+  saveSettings({ days: form.getAll("days").map(Number), start: str(form.get("start")), end: str(form.get("end")), cap: Math.max(1, num(form.get("cap"))) });
+  redirect("/settings?saved=sending#sending");
+}
+
+// ---------- drafting ----------
+export async function startBatch(form: FormData) {
+  const ids = form.getAll("ids").map(Number).filter(Boolean);
+  if (!ids.length) redirect(withMsg(back(form, "/people"), "error", "Select at least one person to draft emails for."));
+  const job = addJob(ids);
+  void runJob(job); // runs in the background; the progress page polls the job row
+  redirect(`/messages/generating?job=${job}`);
+}
+
+export async function cancelBatch(form: FormData) {
+  cancelJob(num(form.get("job")));
+  redirect(`/messages/generating?job=${num(form.get("job"))}`);
+}
+
+export async function draftOne(form: FormData) {
+  const id = num(form.get("id")), p = person(id), m = me();
+  if (!p) redirect("/people");
+  const d = await draftOutreach(m, p, score(m, p).reasons, getTemplate("outreach"));
+  const msg = addMessage({ founder_id: id, kind: "outreach", subject: d.subject, body: d.body, via: d.via, address_confirmed: emailGuess(id)?.confidence === "verified" ? 1 : 0 });
+  advance(id, "drafted", "Email drafted");
+  redirect(`/messages?focus=${msg}`);
+}
+
+export async function draftFollowUpAction(form: FormData) {
+  const id = num(form.get("id")), p = person(id), last = lastSent(id);
+  if (!p || !last) redirect(withMsg(back(form, "/pipeline"), "error", "Send a first email before drafting a follow-up."));
+  const d = draftFollowUp(me(), p, last, getTemplate("follow_up"));
+  const msg = addMessage({ founder_id: id, kind: "follow_up", ...d, via: "template", address_confirmed: 1 });
+  logEvent(id, "drafted", "Follow-up drafted");
+  redirect(`/messages?focus=${msg}`);
+}
+
+export async function draftThankYouAction(form: FormData) {
+  const id = num(form.get("id")), p = person(id);
+  if (!p) redirect("/meetings");
+  const msg = addMessage({ founder_id: id, kind: "thank_you", ...draftThankYou(me(), p, getTemplate("thank_you")), via: "template", address_confirmed: 1 });
+  logEvent(id, "drafted", "Thank-you drafted");
+  redirect(`/messages?focus=${msg}`);
+}
+
+// ---------- review queue ----------
+const draftFields = (form: FormData) => ({ subject: str(form.get("subject")), body: String(form.get("body") ?? "").trim() });
+
+export async function saveDraft(form: FormData) {
+  const id = num(form.get("id"));
+  updateMessage(id, { ...draftFields(form), address_confirmed: form.get("confirm") ? 1 : 0 });
+  redirect(`/messages?focus=${id}&saved=1`);
+}
+
+export async function approveDraft(form: FormData) {
+  const id = num(form.get("id")), m = getMessage(id);
+  if (!m) redirect("/messages");
+  const confirmed = m.address_confirmed || form.get("confirm");
+  updateMessage(id, draftFields(form));
+  if (!confirmed) redirect(`/messages?focus=${id}&error=${encodeURIComponent("Check the address and tick the box before approving.")}`);
+  updateMessage(id, { status: "approved", address_confirmed: 1 });
+  advance(m.founder_id, "approved", "Email approved");
+  redirect("/messages?approved=1");
+}
+
+export async function rewriteDraft(form: FormData) {
+  const id = num(form.get("id")), m = getMessage(id), p = m && person(m.founder_id), who = me();
+  if (!m || !p) redirect("/messages");
+  const d = m.kind === "outreach" ? await draftOutreach(who, p, score(who, p).reasons, getTemplate("outreach"))
+    : m.kind === "follow_up" ? { ...draftFollowUp(who, p, lastSent(p.id) ?? m, getTemplate("follow_up")), via: "template" }
+    : { ...draftThankYou(who, p, getTemplate("thank_you")), via: "template" };
+  updateMessage(id, { subject: d.subject, body: d.body, via: d.via });
+  redirect(`/messages?focus=${id}&rewritten=1`);
+}
+
+export async function deleteDraft(form: FormData) {
+  const id = num(form.get("id")), m = getMessage(id);
+  if (m) { deleteMessage(id); logEvent(m.founder_id, "deleted", "Draft deleted"); }
+  redirect("/messages");
+}
+
+// ---------- scheduling + sending ----------
+export async function scheduleApproved(form: FormData) {
+  const w = { days: form.getAll("days").map(Number), start: str(form.get("start")), end: str(form.get("end")), cap: Math.max(1, num(form.get("cap"))) };
+  saveSettings(w);
+  const approved = messagesByStatus("approved");
+  const taken: Record<string, number> = {};
+  for (const m of messagesByStatus("scheduled")) if (m.scheduled_at) taken[istDay(new Date(m.scheduled_at))] = (taken[istDay(new Date(m.scheduled_at))] ?? 0) + 1;
+  const times = slots(approved.length, w, new Date(), taken);
+  if (times.length < approved.length) redirect(`/messages/schedule?error=${encodeURIComponent("Pick at least one day and a window where the end is after the start.")}`);
+  approved.forEach((m, i) => {
+    updateMessage(m.id, { status: "scheduled", scheduled_at: times[i].toISOString() });
+    advance(m.founder_id, "scheduled", `Scheduled for ${times[i].toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST`);
+  });
+  redirect(`/messages?tab=scheduled&scheduled=${approved.length}`);
+}
+
+export async function sendNow(form: FormData) {
+  const m = getMessage(num(form.get("id")));
+  if (m && (m.status === "scheduled" || m.status === "approved" || m.status === "failed")) await deliver(m);
+  redirect("/messages?tab=sent");
+}
+
+export async function unschedule(form: FormData) {
+  const m = getMessage(num(form.get("id")));
+  if (m?.status === "scheduled") { updateMessage(m.id, { status: "approved", scheduled_at: null }); logEvent(m.founder_id, "unscheduled", "Send cancelled; back to approved"); }
+  redirect("/messages?tab=scheduled");
+}
+
+// ---------- pipeline ----------
+export async function moveStage(form: FormData) {
+  const id = num(form.get("id")), stage = str(form.get("stage")) as Stage;
+  if ((STAGES as readonly string[]).includes(stage)) setStage(id, stage);
+  redirect(back(form, "/pipeline"));
+}
+
+export async function logReply(form: FormData) {
+  const id = num(form.get("id"));
+  setStage(id, "replied", "Reply received");
+  redirect(back(form, `/people/${id}`));
+}
+
+export async function saveNotesAction(form: FormData) {
+  saveNotes(num(form.get("id")), str(form.get("notes")));
+  redirect(back(form, `/people/${num(form.get("id"))}`));
+}
+
+// ---------- meetings ----------
+export async function addMeetingAction(form: FormData) {
+  const id = num(form.get("founder_id")), at = str(form.get("starts_at")); // datetime-local, read as IST
+  if (!person(id) || !at) redirect("/meetings?error=" + encodeURIComponent("Pick a person and a date and time."));
+  const startsAt = new Date(`${at}:00+05:30`).toISOString();
+  addMeeting(id, startsAt, str(form.get("notes")));
+  setStage(id, "meeting", `Coffee chat booked for ${new Date(startsAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST`);
+  redirect("/meetings?added=1");
+}
+
+export async function updateMeetingAction(form: FormData) {
+  const id = num(form.get("id")), status = str(form.get("status")) as "confirmed" | "completed" | "no_show" | "cancelled";
+  const m = getMeeting(id);
+  if (m && ["confirmed", "completed", "no_show", "cancelled"].includes(status)) {
+    updateMeeting(id, status, str(form.get("notes")));
+    if (status !== m.status) logEvent(m.founder_id, "meeting", `Meeting marked ${status.replace("_", "-")}`);
+  }
+  redirect(back(form, "/meetings"));
+}
