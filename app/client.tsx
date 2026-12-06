@@ -14,6 +14,20 @@ export function Submit({ children, pending, className = "btn", ...rest }: React.
   );
 }
 
+/** CV drop box: the file input covers the whole box, so a drop anywhere lands on it; reading starts at once. */
+export function CvFile() {
+  const [name, setName] = useState("");
+  const s = useFormStatus();
+  return (
+    <label className="relative flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-[3px] border-dashed border-marigold bg-white px-6 py-12 text-center transition-colors hover:border-rani hover:bg-marigold-soft/40 has-focus-visible:border-rani">
+      <span className="display text-3xl">{s.pending && name ? "Reading your CV…" : "Drop your CV here"}</span>
+      <span className="text-sm text-muted">{name || "or click to choose a PDF or text file"}</span>
+      <input type="file" name="cv" accept="application/pdf,.txt,.md" aria-label="Your CV, PDF or text file" className="absolute inset-0 cursor-pointer opacity-0"
+        onChange={(e) => { const f = e.currentTarget.files?.[0]; setName(f?.name ?? ""); if (f) e.currentTarget.form?.requestSubmit(); }} />
+    </label>
+  );
+}
+
 /** Header checkbox + live "Draft emails for N" count for the People table's bulk form. */
 export function BulkBar({ form, total }: { form: string; total: number }) {
   const [n, setN] = useState(0);

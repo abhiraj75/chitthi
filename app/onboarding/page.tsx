@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { EMPTY, getProfile } from "@/lib/db";
 import { addFact, importCv, removeFact, saveExtras, saveGoals } from "../actions";
-import { Submit } from "../client";
+import { CvFile, Submit } from "../client";
 import { one, type SP } from "../ui";
 
 export const metadata = { title: "Set up" };
@@ -45,11 +45,7 @@ export default async function Onboarding({ searchParams }: { searchParams: SP })
                 <h1 className="h1 text-[40px]">Start with your CV</h1>
                 <p className="lede mt-2">We read your colleges, past companies, skills and sectors, and match them against founders. You can fix anything we get wrong on the right.</p>
               </div>
-              <label className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-[3px] border-dashed border-marigold bg-white px-6 py-12 text-center transition-colors hover:border-rani hover:bg-marigold-soft/40">
-                <span className="display text-3xl">Drop your CV here</span>
-                <span className="text-sm text-muted">PDF or text file. It stays on this computer.</span>
-                <input type="file" name="cv" accept="application/pdf,.txt,.md" className="mt-2 text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-2 file:border-aubergine file:bg-marigold file:px-3 file:py-1.5 file:font-bold file:text-aubergine" />
-              </label>
+              <CvFile />
               <div>
                 <label className="label" htmlFor="cvtext">Or paste it</label>
                 <textarea id="cvtext" name="cvtext" rows={5} className="input" placeholder="Paste your CV or LinkedIn About section" />
