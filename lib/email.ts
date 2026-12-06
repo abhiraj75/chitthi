@@ -1,0 +1,107 @@
+// Drafting: outreach emails come from the local model, which sees ONLY the matched reasons and
+// public company info and is told not to add other claims. Without a model, and for follow-ups
+// and thank-yous, the user's editable templates are filled with the same facts.
+// Sending: always to the user's own address (TEST_TO, the SMTP account, or the profile email when nothing is delivered). Never to founders.
+import nodemailer from "nodemailer";
+import { llmJson } from "./llm.ts";
+import type { Person, Profile } from "./match.ts";
+import type { Message, Template } from "./db.ts";
+
+export type Draft = { subject: string; body: string };
+
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const first = (name: string) => name.split(" ")[0];
+// "an ML intern", "an engineer", "a UX designer": acronyms go by letter sound, words by vowel.
+const article = (role: string) => {
+  const r = role.replace(/^an? /i, ""), w = r.split(/\s/)[0];
+  const an = /^[A-Z]{2,}$/.test(w) ? /^[AEFHILMNORSX]/.test(w) : /^[aeiou]/i.test(w);
+  return `${an ? "an" : "a"} ${r}`;
+};
+
+/** Short subject hook from the strongest shared fact: "Fellow IIT Bombay alum | " */
+function hook(reasons: string[]) {
+  for (const r of reasons) {
+    const edu = r.match(/both studied at (.+)$/); if (edu) return `Fellow ${edu[1]} alum | `;
+    const co = r.match(/(?:both worked|You've worked) at (.+?)( before)?$/); if (co) return `Ex-${co[1]} too | `;
+  }
+  return "";
+}
+
+export function vars(me: Profile, f: Person, reasons: string[]): Record<string, string> {
+  const c = f.company;
+  const shared = reasons.find((r) => /both|worked at/.test(r));
+  const sector = reasons.map((r) => r.match(/works in ([^,]+?)(?:,|, which| which)/)?.[1]).find(Boolean); // same fact the matcher found
+  const role = (me.role || "intern").replace(/^[A-Z](?=[a-z])/, (ch) => ch.toLowerCase()); // "Full-stack intern" reads "a full-stack intern" mid-sentence
+  return {
+    first_name: first(f.name), company: c.name, my_name: me.name || "[your name]", role, role_with_article: article(role), hook: hook(reasons),
+    opener: shared
+      ? `${shared.replace(/^You and \w+ both/, "We both").replace(/^You both/, "We both").replace(/^You've/, "I've")}, so I wanted to reach out.`
+      : `I've been following ${c.name}: ${c.one_liner.replace(/\.$/, "")}.`,
+    about: me.about ? `, ${me.about.replace(/\.$/, "")}` : "",
+    skills: me.skills.length ? ` I mostly work with ${me.skills.slice(0, 3).join(", ")}.` : "",
+    why: sector ? `${sector} is exactly the space I want to build in, and ` : "",
+  };
+}
+
+export function fromTemplate(t: Template, v: Record<string, string>): Draft {
+  return { subject: fill(t.subject, v).trim(), body: fill(t.body, v).replace(/ {2,}/g, " ").trim() };
+}
+
+// DRAFTS=template skips the model for drafting. Small CPU-only models (the hosted demo) read CVs well but
+// drift when writing, so there the grounded templates write; a 7B+ model on your laptop drafts well.
+export async function draftOutreach(me: Profile, f: Person, reasons: string[], t: Template): Promise<Draft & { via: "llm" | "template" }> {
+  const ai = process.env.DRAFTS === "template" ? null : await llmJson<Draft>(`Write a short cold email (under 110 words) from a job seeker to a startup founder.
+Use ONLY these facts. Do not invent anything else: no compliments, admiration, metrics, feelings or shared history that is not listed.
+
+Sender: ${me.name}. Looking for: ${me.role}. About: ${me.about}. Skills: ${me.skills.join(", ")}.${me.extras ? ` Outside work: ${me.extras}.` : ""}
+Founder: ${f.name}, ${f.title} at ${f.company.name}. Company: ${f.company.one_liner}.
+What they have in common (lead with the strongest one): ${reasons.join("; ") || "none, so lead with genuine interest in the company"}.
+
+Tone: warm, direct, specific, no flattery. Sound like a person, not a list: mention at most 2 skills, and never say
+"X fits what you build". Lead with the shared college or company if there is one. End by asking for a 15-minute chat.
+Sign off with the sender's name.
+Reply as JSON: {"subject": "...", "body": "..."}`);
+  if (ai?.subject && ai?.body) return { subject: ai.subject, body: ai.body, via: "llm" };
+  return { ...fromTemplate(t, vars(me, f, reasons)), via: "template" };
+}
+
+export function draftFollowUp(me: Profile, f: Person, last: Message, t: Template): Draft {
+  const days = Math.max(1, Math.round((Date.now() - new Date(last.sent_at ?? last.created_at).getTime()) / 86_400_000));
+  return fromTemplate(t, { ...vars(me, f, []), last_subject: last.subject, sent_ago: `${days} day${days === 1 ? "" : "s"} ago` });
+}
+
+export const draftThankYou = (me: Profile, f: Person, t: Template): Draft => fromTemplate(t, vars(me, f, []));
+
+// ---------- sending (test mode) ----------
+const g = globalThis as unknown as { mailer?: ReturnType<typeof nodemailer.createTransport> };
+async function mailer() {
+  if (g.mailer) return g.mailer;
+  if (process.env.SMTP_HOST) {
+    const port = Number(process.env.SMTP_PORT ?? 465);
+    // Your own SMTP (e.g. Gmail + app password), or a local Mailpit catcher, which needs no login.
+    const auth = process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined;
+    g.mailer = nodemailer.createTransport({ host: process.env.SMTP_HOST, port, secure: port === 465, auth });
+  } else {
+    // Free throwaway inbox from Ethereal: nothing is delivered, you get a preview link.
+    const acc = await nodemailer.createTestAccount();
+    g.mailer = nodemailer.createTransport({ host: acc.smtp.host, port: acc.smtp.port, secure: acc.smtp.secure, auth: { user: acc.user, pass: acc.pass } });
+  }
+  return g.mailer;
+}
+export const sendingVia = () =>
+  process.env.MAIL_VIEW_URL ? "the Mailpit test inbox, where nothing leaves this server" : process.env.SMTP_HOST ? `your SMTP (${process.env.SMTP_HOST})` : "Ethereal test inbox";
+
+export async function sendTest(me: Profile, d: Draft, founderEmail: string | null) {
+  // Real SMTP (logged in) only ever sends to TEST_TO or the SMTP account itself: the profile email is
+  // editable by whoever uses the app, so it can't be allowed to pick the recipient of a real email.
+  // Ethereal and Mailpit deliver nowhere, so they use the profile email (or a placeholder in the demo).
+  const to = process.env.TEST_TO || (process.env.SMTP_USER ?? (me.email || (process.env.MAIL_VIEW_URL ? "you@chitthi.test" : "")));
+  if (!to) throw new Error("Add your own email in Settings first. Test sends only ever go to you.");
+  const info = await (await mailer()).sendMail({
+    from: process.env.SMTP_USER || me.email || "test@example.com",
+    to, // hard guard: founders are never the recipient
+    subject: `[TEST → ${founderEmail ?? "founder"}] ${d.subject}`,
+    text: d.body,
+  });
+  return { to, previewUrl: (nodemailer.getTestMessageUrl(info) || process.env.MAIL_VIEW_URL || null) as string | null };
+}
