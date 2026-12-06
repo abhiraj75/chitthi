@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Chitthi, "Bold Indian pop": truck-art signage. Peacock, rani, marigold on haldi paper,
+   aubergine outlines with hard offset shadows, brush-lettered headlines (Yatra One). */
+@theme {
+  --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-yatra), var(--font-mukta), ui-sans-serif, sans-serif;
+
+  --color-peacock: #0b5563;
+  --color-peacock-deep: #073c47;
+  --color-rani: #d4197f;
+  --color-rani-deep: #a80f63;
+  --color-marigold: #ffb000;
+  --color-marigold-soft: #fff0c2;
+  --color-haldi: #fff8ec;
+  --color-haldi-deep: #fdebc8;
+  --color-aubergine: #2a0e3d;
+  --color-parrot: #2ba84a;
+  --color-sky: #3ba7d9;
+
+  /* Names the pages already use, mapped onto the new palette */
+  --color-ink: #2a0e3d;
+  --color-ink-soft: #5b4468;
+  --color-muted: #84708c;
+  --color-inland: #fdebc8;
+  --color-inland-deep: #f8d993;
+  --color-post: #d4197f;
+  --color-paper: #fff8ec;
+  --color-rule: #ead6b2;
+  --color-verified: #1f7f38;
+  --color-amber: #8a5200;
+}
+
+html { color-scheme: light; }
+body { @apply bg-paper text-ink antialiased; font-size: 15px; line-height: 1.55; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 6px; }
+::selection { background: var(--color-marigold); color: var(--color-aubergine); }
+
+@layer components {
+  .display, .h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+  .h1 { @apply text-[34px] leading-[1.1]; }
+  .h2 { @apply text-lg font-extrabold tracking-tight; }
+  .lede { @apply max-w-[62ch] text-ink-soft; }
+
+  /* Surfaces: printed cards with an outline and a hard shadow */
+  .panel { @apply rounded-xl border-2 border-aubergine bg-white shadow-[4px_4px_0_var(--color-aubergine)]; }
+  .letter { @apply rounded-xl border-2 border-aubergine bg-haldi-deep shadow-[4px_4px_0_var(--color-aubergine)]; }
+  .ruled { background-image: repeating-linear-gradient(transparent 0 27px, rgba(42,14,61,.09) 27px 28px); }
+
+  /* Truck-art zig-zag band */
+  .band {
+    @apply h-3 border-y-2 border-aubergine;
+    background-color: var(--color-rani);
+    background-image:
+      linear-gradient(135deg, var(--color-marigold) 25%, transparent 25%),
+      linear-gradient(225deg, var(--color-marigold) 25%, transparent 25%);
+    background-size: 12px 12px;
+  }
+  .band-underline { @apply mt-2 h-2 w-24 rounded-full; background: repeating-linear-gradient(90deg, var(--color-rani) 0 12px, var(--color-marigold) 12px 24px, var(--color-peacock) 24px 36px); }
+
+  /* Buttons: pressable, the shadow collapses on press */
+  .btn, .btn-send, .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-aubergine px-4 py-2 text-sm font-bold transition-[transform,box-shadow,background-color] duration-100 disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 3px 3px 0 var(--color-aubergine);
+  }
+  .btn:active:not(:disabled), .btn-send:active:not(:disabled), .btn-ghost:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--color-aubergine); }
+  .btn { @apply bg-rani text-white hover:bg-rani-deep; }
+  .btn-send { @apply bg-marigold text-aubergine hover:bg-[#ffc233]; }
+  .btn-ghost { @apply bg-white px-3.5 text-aubergine hover:bg-marigold-soft; box-shadow: 2px 2px 0 var(--color-aubergine); }
+  .btn-quiet { @apply inline-flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-sm font-semibold text-ink-soft underline-offset-4 hover:text-rani hover:underline; }
+
+  .input { @apply w-full rounded-lg border-2 border-rule bg-white px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/80 focus:border-aubergine focus:shadow-[3px_3px_0_var(--color-marigold)]; }
+  .label { @apply mb-1 block text-sm font-bold text-ink; }
+  .hint { @apply mt-1 text-xs text-muted; }
+
+  .chip, .chip-ok, .chip-warn, .chip-ink { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-rule bg-white px-2.5 py-0.5 text-xs font-semibold text-ink; }
+  .chip-ok { @apply border-parrot/50 bg-[#e3f6e7] text-verified; }
+  .chip-warn { @apply border-marigold bg-marigold-soft text-amber; }
+  .chip-ink { @apply border-aubergine bg-aubergine text-marigold; }
+
+  /* Stickers: match reasons and facts, coloured by kind */
+  .sticker { @apply inline-flex items-center gap-1.5 rounded-full border-2 border-aubergine px-3 py-1 text-[13px] leading-tight font-bold; box-shadow: 2px 2px 0 var(--color-aubergine); transform: rotate(-1.2deg); }
+  .sticker:nth-child(even) { transform: rotate(1.2deg); }
+  .s-rani { @apply bg-rani text-white; }
+  .s-peacock { @apply bg-peacock text-white; }
+  .s-marigold { @apply bg-marigold text-aubergine; }
+  .s-sky { @apply bg-sky text-aubergine; }
+  .s-parrot { @apply bg-parrot text-aubergine; }
+  .s-plain { @apply bg-white text-aubergine; }
+
+  /* Painted sign plate: "Horn OK Please" energy, used for TEST MODE and callouts */
+  .stamp, .signboard { font-family: var(--font-display); @apply inline-flex items-center rounded-md bg-aubergine text-marigold; box-shadow: inset 0 0 0 3px var(--color-aubergine), inset 0 0 0 5px var(--color-marigold); }
+  .stamp { @apply px-3.5 pt-2 pb-1.5 text-[13px] tracking-wide; transform: rotate(-2deg); }
+  .signboard { @apply px-5 py-3; }
+
+  .tile { @apply rounded-xl border-2 border-aubergine p-4; box-shadow: 4px 4px 0 var(--color-aubergine); }
+
+  .ledger { @apply w-full border-collapse text-sm; }
+  .ledger th { @apply bg-aubergine px-3 py-2.5 text-left text-xs font-bold text-haldi; }
+  .ledger td { @apply border-b border-rule px-3 py-2.5 align-top; }
+  .ledger tr:hover td { @apply bg-marigold-soft/60; }
+
+  .tab { @apply rounded-full border-2 border-transparent px-4 py-1.5 text-sm font-bold text-ink-soft hover:border-aubergine hover:text-ink; }
+  .tab[aria-current="page"] { @apply border-aubergine bg-marigold text-aubergine; box-shadow: 2px 2px 0 var(--color-aubergine); }
+
+  .flash-ok, .flash-err { @apply mb-5 rounded-xl border-2 px-4 py-3 text-sm font-semibold; }
+  .flash-ok { @apply border-parrot bg-[#e3f6e7] text-[#185f2b]; box-shadow: 3px 3px 0 var(--color-parrot); }
+  .flash-err { @apply border-rani bg-[#fde4f1] text-rani-deep; box-shadow: 3px 3px 0 var(--color-rani); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in { animation: pop-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.85) rotate(-2deg); } }
+}
