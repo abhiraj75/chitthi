@@ -1,0 +1,15 @@
+# Render Blueprint for the hosted demo: New → Blueprint → pick this repo, then paste LLM_API_KEY.
+services:
+  - type: web
+    name: chitthi
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render.Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: LLM_API_KEY # a free key from an OpenAI-compatible provider (e.g. console.groq.com/keys)
+        sync: false
+      - key: LLM_API_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: llama-3.1-8b-instant

@@ -13,9 +13,7 @@ COPY --from=ollama /usr/bin/ollama /usr/bin/ollama
 COPY --from=ollama /usr/lib/ollama /usr/lib/ollama
 
 # Mailpit (MIT): catches every email the app sends and shows it in a web inbox
-ARG TARGETARCH
-ADD https://github.com/axllent/mailpit/releases/latest/download/mailpit-linux-${TARGETARCH}.tar.gz /tmp/mailpit.tgz
-RUN tar -xzf /tmp/mailpit.tgz -C /usr/local/bin mailpit && rm /tmp/mailpit.tgz
+COPY --from=axllent/mailpit:latest /mailpit /usr/local/bin/mailpit
 
 # The model is baked into the image, so the first CV doesn't wait for a download
 ENV OLLAMA_MODELS=/opt/ollama/models OLLAMA_MODEL=qwen2.5:1.5b
