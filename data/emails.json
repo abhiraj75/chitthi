@@ -1,0 +1,740 @@
+{
+ "1": {
+  "masked": "h•••••@razorpay.com",
+  "sha256": "59858103d1a5b1a50e5dc45590c25121089deb77f485488005256dece80dccf9",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "2": {
+  "masked": "s•••••@razorpay.com",
+  "sha256": "81e15ef62501d56fe3d8967139de3fb286e8d20a0ed3392ead7b28ea27227dff",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "3": {
+  "masked": "a•••••@cashfree.com",
+  "sha256": "7c757950686dd904fa14513acb364a054227b4a9f0ccfd7de94d05c16be2ee47",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "4": {
+  "masked": "r•••••@cashfree.com",
+  "sha256": "df854b7f034daf9739205ea519005cf65bb455428216f4919b3fd76219396b7e",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "5": {
+  "masked": "m•••••@leena.ai",
+  "sha256": "9e9971b422f61bbb4329c933292422643322e174c0867644ced8332ed71043b5",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "6": {
+  "masked": "a•••••@leena.ai",
+  "sha256": "c1670eeb06192172e9271330c25c1acbc07f81295b6ccaa1fbcbfe503ef5d555",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "7": {
+  "masked": "a•••••@leena.ai",
+  "sha256": "fd1f4eca82dbcd01f79f67a0250a4cb217337b8931e7973f9460450a8eb9bde0",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "8": {
+  "masked": "b•••••@zuddl.com",
+  "sha256": "85dfd389b1e4aaa6f17d37a09b6bf9fc2b4943cc6f4123541e79726d60027896",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "9": {
+  "masked": "v•••••@zuddl.com",
+  "sha256": "b6f49577b7c4565fc039a5b8f989297ec828fffc711901636a091b1e62b9cfec",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "10": {
+  "masked": "m•••••@vahan.ai",
+  "sha256": "6cb2b2d29a55a53dfd5e1bf37734ac4db58c2f4a1f07eff16e9b261a4965c6b2",
+  "confidence": "verified",
+  "method": "MX ASPMX.L.GOOGLE.COM confirmed mailbox via RCPT (250)"
+ },
+ "11": {
+  "masked": "u•••••@adalat.ai",
+  "sha256": "4351dc8e73e852fe495997f0f249dadb775f4d00656029a78ba61bc15e9f3812",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "12": {
+  "masked": "a•••••@adalat.ai",
+  "sha256": "2dab04f2af1951b1c9eb8ae877ef691dd8e76ea8981e6eea51ccfb0efc5b8613",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "13": {
+  "masked": "m•••••@bolna.ai",
+  "sha256": "425246a16c42065930f530c4632cc9c838030b4018e6fbaec93505e614b4818b",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "14": {
+  "masked": "p•••••@bolna.ai",
+  "sha256": "0fb0e9d9a235e835754061dc8c2fab1124d8294e2ba0b87cfcb644d3f9e7252c",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "15": {
+  "masked": "a•••••@weekday.works",
+  "sha256": "c849882262a5c39d4b0826ffa70951e4636a12b3d3f06a20931a1bffbd8f7295",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "16": {
+  "masked": "c•••••@weekday.works",
+  "sha256": "f3e5cdf967796df25233a00fc0ac7811cce0b37dc5a4460d5a2d73903e31d294",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "17": {
+  "masked": "a•••••@weekday.works",
+  "sha256": "bbffcad1398b78e6a73e1785bf63f865345bdbfcaff5682f448bf804762d4e9b",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "18": {
+  "masked": "m•••••@algouniversity.com",
+  "sha256": "9931612b87381fb73fbb5b1c72bf5bf78c79aba635b6af8abcad4527bbf05095",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "19": {
+  "masked": "s•••••@algouniversity.com",
+  "sha256": "fab26a38ba8dee791c002512e5fd5f32a53eb9801f9a992569ffcc7d69583569",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "20": {
+  "masked": "v•••••@acciojob.com",
+  "sha256": "f3a21b667d7ac8f3f54464443b85a4f24a6ffb23306801860822694792d4dcad",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "21": {
+  "masked": "h•••••@acciojob.com",
+  "sha256": "9aad096ba1d8b74e465b37d9122bd72933c165977eb9f66864942a05af8e6d9a",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "22": {
+  "masked": "p•••••@acciojob.com",
+  "sha256": "8769de9b902e24fb71b6ad47b01f96541f1e6f6ce98944534092a7aa15824ec4",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "23": {
+  "masked": "y•••••@acciojob.com",
+  "sha256": "4a30769e864c3039de372996d26b990259c0f4217092562837e08955469c4dc3",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "24": {
+  "masked": "v•••••@codingal.com",
+  "sha256": "c0fe2da47aa531b8a089faef3c90aff5fde32458eb7fb3476ff85dac27cdb287",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "25": {
+  "masked": "s•••••@codingal.com",
+  "sha256": "c19a9de705039f2235183f2bd9fb704149585191b46b733fc1d9e9161c625d9a",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "26": {
+  "masked": "d•••••@kodo.com",
+  "sha256": "94aca278d79e0565b9b77a46c004f5bf18591a32c13cb9f7467f0162799c49cd",
+  "confidence": "verified",
+  "method": "MX kodo-com.mail.protection.outlook.com confirmed mailbox via RCPT (250)"
+ },
+ "27": {
+  "masked": "s•••••@landeed.com",
+  "sha256": "c626d87401d926a26fc12c37b3528e0b41bfe4c3c68b343e744ce207fc307562",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "28": {
+  "masked": "r•••••@landeed.com",
+  "sha256": "0f980488d0225dc274aec83cf05b21b3ddcba5e221fe81634df73dfe4a095f8d",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "29": {
+  "masked": "s•••••@fampay.in",
+  "sha256": "d6d6dd5f603b244aa8798857250e75217521f3bb3c467ab91bc88820b4a9b186",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "30": {
+  "masked": "k•••••@fampay.in",
+  "sha256": "03a09e1f1d9e1ed4f60434f94d8b23e067364a7cd84fe7ce1d5b7e41636b3409",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "31": {
+  "masked": "v•••••@optifye.ai",
+  "sha256": "7604452c1184a6234f50f02d89abd87430129423a9f959830deefc026de12ede",
+  "confidence": "verified",
+  "method": "MX SMTP.GOOGLE.COM confirmed mailbox via RCPT (250)"
+ },
+ "32": {
+  "masked": "k•••••@optifye.ai",
+  "sha256": "92b88924f642d4905607982f3103a0b53eafdd8fadb04aef86e2dd5f580c2a93",
+  "confidence": "verified",
+  "method": "MX SMTP.GOOGLE.COM confirmed mailbox via RCPT (250)"
+ },
+ "33": {
+  "masked": "o•••••@lab0.ai",
+  "sha256": "7cc9ef8046219fe545b00d9b7fbca4fcd86c0065ad457d0db7441a7564858ca4",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "34": {
+  "masked": "l•••••@lab0.ai",
+  "sha256": "4f6dc7c13872e34ad8ef3b537fd88c97bcd9954d4a1411697ff07f8600674e9c",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "35": {
+  "masked": "s•••••@lab0.ai",
+  "sha256": "0d72118495ce710c8b779152bf6dda5a2cc0062eda4510786f14be13ea2f93e0",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "36": {
+  "masked": "s•••••@cardboard.ai",
+  "sha256": "574f76bdcfce67add3112e1e8e9c2eeb7db3d192b5390f14170bad10dded746d",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "37": {
+  "masked": "i•••••@cardboard.ai",
+  "sha256": "3a7fc5256235cf3c34862dcb2b4e14c3c64e0cf11eb79e4f0f7035ab536326c1",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "38": {
+  "masked": "s•••••@ramain.ai",
+  "sha256": "2b1b589152a8a567d814073d865f27cf2fcd6f5cba050efa2a5af8a569ab509d",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "39": {
+  "masked": "v•••••@ramain.ai",
+  "sha256": "d4bd099b31c83ab5d1927cc6156f43471bd9c96083effd7dbf1721ed75c9595a",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "40": {
+  "masked": "v•••••@shortloop.dev",
+  "sha256": "1fa0a893d6c51238ac1184a36863437ead77a13ed23855de8836eadfa80bc8fa",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "41": {
+  "masked": "s•••••@shortloop.dev",
+  "sha256": "e46d0d2284102b2eb71c8c6bac2fbf8695c4f47cb80b212dd86e5f8104c23806",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "42": {
+  "masked": "d•••••@shortloop.dev",
+  "sha256": "09cec80c5a88b7de3b14abfcb8b38a8b4a8d8f605fd828f9d7173125cf250f2c",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "43": {
+  "masked": "s•••••@infinityapp.in",
+  "sha256": "5e0d3cdf026040d827979ff9582623e20772ba40065625976b62004a598b8ad2",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "44": {
+  "masked": "s•••••@infinityapp.in",
+  "sha256": "702aec36eab39609540f72c81be01b7e6562c04805abb5a6b87f91d156c2aae9",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "45": {
+  "masked": "a•••••@xpaycheckout.com",
+  "sha256": "f77fa8be417e848405918182a27f62e1fcee63a6f079e70ca892b5abe63645de",
+  "confidence": "catch-all",
+  "method": "MX SMTP.GOOGLE.com accepts any address (catch-all): pattern guess"
+ },
+ "46": {
+  "masked": "r•••••@xpaycheckout.com",
+  "sha256": "734172f1db0741d45dd33afb0fd9181df7d75c2cb3effffddb92dbc402fd0dd2",
+  "confidence": "catch-all",
+  "method": "MX SMTP.GOOGLE.com accepts any address (catch-all): pattern guess"
+ },
+ "47": {
+  "masked": "v•••••@superkalam.com",
+  "sha256": "23105aaefa9bd11ae4e4dad2a14375c9876946057e4a5438b82a3ab646ff6e04",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "48": {
+  "masked": "a•••••@superkalam.com",
+  "sha256": "95613bce7839293d86f8eb2ce758cca82ffb9876aa9379e2a57728b142cd1e35",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "49": {
+  "masked": "a•••••@inferedge.com",
+  "sha256": "6ebab87b3c5bc1e470cb21b8adfce76033e5744317ef765de03d1ce7bc8b3f0d",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "50": {
+  "masked": "a•••••@inferedge.com",
+  "sha256": "3355c28ddeea5d93d1dd359098d6ac8c39d091c844711353faefce6c7ff5a102",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "51": {
+  "masked": "o•••••@inferedge.com",
+  "sha256": "cd49944511f4740a8ce204ecb77ccab02bad4bbb7943600207ad4fbb186397c0",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "52": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX mx.zoho.in rejected all 8 patterns"
+ },
+ "53": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX mx.zoho.in rejected all 8 patterns"
+ },
+ "54": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX mx.zoho.in rejected all 8 patterns"
+ },
+ "55": {
+  "masked": "r•••••@morphlelabs.com",
+  "sha256": "d2cdf51536e63e34a3d21abd0f086c5459bec70d044d6dad965f84a863f04538",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "56": {
+  "masked": "v•••••@inito.com",
+  "sha256": "ecef5547e0167ba09fb2b27935211059d2778ea8d7e5d8d37c252241846913d0",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "57": {
+  "masked": "a•••••@inito.com",
+  "sha256": "c3b94ede7d0706a006884a4af62e2c2f799b7b2d13f4684fc45504e1f35d2d8b",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "58": {
+  "masked": "m•••••@gosats.io",
+  "sha256": "a1459c4f6e81b692cb49dbe36494327ff7e3dcd9bb12fec6b559cdca495a2455",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "59": {
+  "masked": "r•••••@gosats.io",
+  "sha256": "c2e817469f703ecb145bebccfd61c65b21879680e77fb9c700de34edf3914ccd",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "60": {
+  "masked": "r•••••@algotest.in",
+  "sha256": "4d50448a0f7c8a1ad52909c6772398f2b5fa5dcc9a99fadf040738500a2c08df",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1001": {
+  "masked": "v•••••@sarvam.ai",
+  "sha256": "a9e5bc628d2768cc1517f816d8ca4914fec1d69100e6a6b49b9f4caa91b39b17",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1002": {
+  "masked": "p•••••@sarvam.ai",
+  "sha256": "98098cf213061429e624f05dc127d4b390bbb5db17a50724345a754649162dce",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1003": {
+  "masked": "k•••••@composio.dev",
+  "sha256": "abe03743959e9d8bc22327cb2008bbe0d6cffc9e17b9ed9127a737fe16e31e58",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1004": {
+  "masked": "s•••••@composio.dev",
+  "sha256": "5c72df7d4d98d4683319ae32cc3125f9a469b80253df73acfb6944e54901b0a9",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1005": {
+  "masked": "a•••••@simplismart.ai",
+  "sha256": "062b852d8497ae769d17ee03177e06e56d91d96ba0d4fa2ca12c8663a23f1af4",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1006": {
+  "masked": "d•••••@simplismart.ai",
+  "sha256": "01abad159e7a9e149f942ccc857fa64a4711afb111ef6fa8419ce65530a76a3f",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1007": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX atomicwork-com.mail.protection.outlook.com rejected all 8 patterns"
+ },
+ "1008": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX atomicwork-com.mail.protection.outlook.com rejected all 8 patterns"
+ },
+ "1009": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX atomicwork-com.mail.protection.outlook.com rejected all 8 patterns"
+ },
+ "1010": {
+  "masked": "s•••••@spotdraft.com",
+  "sha256": "3b890acb5bffffa710ba0e148a0f96e34502e9e531663972e062eeda6830cfb7",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1011": {
+  "masked": "m•••••@spotdraft.com",
+  "sha256": "730fa07db907ebfcbfbb630067bd81660c57b60640a0d9e2d9337a8ac09478c2",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1012": {
+  "masked": "t•••••@hasura.io",
+  "sha256": "fbe894dc7bda034dfc72373f55ce14d960c5b28f645184a60d68706978323d62",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1013": {
+  "masked": "r•••••@hasura.io",
+  "sha256": "2aa89ceb20eaf2f89f212682865bf517deb06d6fb811f1e882a7e33df374d4d3",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1014": {
+  "masked": "a•••••@appsmith.com",
+  "sha256": "61cbf1331667b17d054a8848c0443b5a7d3d8495ed2dfb37c1b687ece343289b",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1015": {
+  "masked": "a•••••@appsmith.com",
+  "sha256": "5e725a0919b24a94e70071d6b58afba2ff1a5d5caf1e73da6659dd4c1f4eea3c",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1016": {
+  "masked": "n•••••@appsmith.com",
+  "sha256": "a3d8b23b9b0cac986af79f4826d009463f8dfc372f188934710115491b7665a1",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1017": {
+  "masked": "n•••••@tooljet.com",
+  "sha256": "db18d828d112c3f0d5616efc9fac487068030b6df747fa294a1ed717eb5b05d3",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1018": {
+  "masked": "a•••••@lambdatest.com",
+  "sha256": "0311befc6e14fb4f1b728043649fa4c1e9039de6a08a92aa66297ce98b35141d",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1019": {
+  "masked": "j•••••@lambdatest.com",
+  "sha256": "7508e2dd4351c48f2570721cc672af9dd3dd6623fdbfeac60e6c4cc653f1a77d",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1020": {
+  "masked": "m•••••@lambdatest.com",
+  "sha256": "06d2c7f2610ca2246c5b3008aa448461e70531267d27657b95920e1537d0e4c0",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1021": {
+  "masked": "m•••••@lambdatest.com",
+  "sha256": "231a3b41ffe2d97e18863334d855b49bd404f72cb1992137bda29839b0f46b92",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1022": {
+  "masked": "p•••••@atlan.com",
+  "sha256": "f270854886b3f3cfb44a3475d6da4d1617cc96bedf1ba79b3d1fb65005188d3a",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1023": {
+  "masked": "v•••••@atlan.com",
+  "sha256": "abc7c3a8ab9910179c726b30c62a79ea2889c71baf7e685bd1a69f2d9e3d8bb6",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1024": {
+  "masked": "v•••••@juspay.in",
+  "sha256": "5b4de47a9942261cb20db02dc9786cba3decc37371e47f96a7daf463f894191c",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1025": {
+  "masked": "s•••••@juspay.in",
+  "sha256": "74615b822c983f75cded8c160b06593832a919134978d2147febdd6c1a850cad",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1026": {
+  "masked": "r•••••@juspay.in",
+  "sha256": "1c623380dcfc8fb3e1aad5743ff402fed47f1f67d7160ceceff70c2d0a2cc612",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1027": {
+  "masked": "r•••••@dodopayments.com",
+  "sha256": "b157d560c9fb496a855a5398347f30aac20af1e89f2cd26eefb10843bec37203",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1028": {
+  "masked": "a•••••@dodopayments.com",
+  "sha256": "4b726d1d53d0b1d3c612f76b821dc55104ffe4817c805cb891738cf7ba4b45b3",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1029": {
+  "masked": "v•••••@smallcase.com",
+  "sha256": "e7564f2cbf855704af8aba1bcbac17aadfb4091f3198abb6489275f3f8f4ab3e",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1030": {
+  "masked": "a•••••@smallcase.com",
+  "sha256": "7122653d0440f99e188f0c2551a835adc87ba8d4ba8443e5c7ab5e761820ef5f",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1031": {
+  "masked": "r•••••@smallcase.com",
+  "sha256": "b28545d9171ec40b204aa496c2b5f108ad14c57ed59981b14d13d6150dde5e50",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1032": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX aspmx.l.google.com rejected all 8 patterns"
+ },
+ "1033": {
+  "masked": "n•••••@myjar.app",
+  "sha256": "c727cf9f9f4af016756b22eb63b2c269d33e29f4c7fe2b10357ff89996fcf8b4",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1034": {
+  "masked": "k•••••@chargebee.com",
+  "sha256": "1d05aca7237b1c83cebdbaec0734f5627815924bde6115fc8e4d4edb2a188849",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1035": {
+  "masked": "r•••••@chargebee.com",
+  "sha256": "73c60a4c0ade544bbb984087ac2610e4c85c6a197f812e8f2b8556ca14fb674b",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1036": {
+  "masked": null,
+  "sha256": null,
+  "confidence": "none",
+  "method": "MX aspmx.l.google.com rejected all 8 patterns"
+ },
+ "1037": {
+  "masked": "b•••••@kukufm.com",
+  "sha256": "6c5e81a30acdba9d3a33f42035e96f188dce15c5d8f1be27a9ed0acb9e0c79d3",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1038": {
+  "masked": "v•••••@kukufm.com",
+  "sha256": "3c6d7c5d93a3a8e635ff044576810f36846afc2b39f0f982a98010f8e109f981",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1039": {
+  "masked": "v•••••@kukufm.com",
+  "sha256": "598615a16ccc122f1b10ed313a9e93786eeacb4c16e6a4074cf43050c2a07f1c",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1040": {
+  "masked": "a•••••@scaler.com",
+  "sha256": "96cde2359226d59d492c4a0b7a449a97d9be49da8c29fa0e8a905db32450f55a",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1041": {
+  "masked": "a•••••@scaler.com",
+  "sha256": "25da8de8c0a300060650fbd1324e91b62b6817b0e0063eb867ffe655410543d4",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1042": {
+  "masked": "a•••••@pixxel.space",
+  "sha256": "77b19ca844af1eb169a6d5e4be1db7e44724f268c2cfd4a408e0c37a5f744812",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1043": {
+  "masked": "k•••••@pixxel.space",
+  "sha256": "d0edec1ec2560d48459945216f801affc6004670ac94b01491d82eef386f763e",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1044": {
+  "masked": "s•••••@agnikul.in",
+  "sha256": "180bac9f0e9e200acadacf81f12af8ee8a8423574544d6fdfb8abec0c8079bfa",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1045": {
+  "masked": "m•••••@agnikul.in",
+  "sha256": "46de0138b4b43e2dac6cf761d49b83c77330c03c3218f0b946d8ab101c21f4f7",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1046": {
+  "masked": "p•••••@unboxrobotics.com",
+  "sha256": "4864f6d0f19ca4d9811b4008b0025e7ad43e814c590bb19257957d7ae51bfbed",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1047": {
+  "masked": "s•••••@unboxrobotics.com",
+  "sha256": "70f0d1ba531e81fd5b95476791cb78f7a5e6e4ae1b3aa198c13cfbc10711969a",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1048": {
+  "masked": "a•••••@postman.com",
+  "sha256": "d886e8d64a1f4b86cfb029f7f39bcb8d654ad30e3bba77618438377aa11164af",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1049": {
+  "masked": "a•••••@postman.com",
+  "sha256": "5805a453f793e2465942c06449786d540500f2e7444b4bcac72d7f5e60ab1a49",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1050": {
+  "masked": "a•••••@postman.com",
+  "sha256": "77c7cb9b9e10e551e927165e9cd1c6e5c4b935da9662968db291874e9d603f8e",
+  "confidence": "catch-all",
+  "method": "MX aspmx.l.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1051": {
+  "masked": "n•••••@zerodha.com",
+  "sha256": "9c96c94c9dbc8d4c51222b68c964e4b77364d99a97eb681df365d90eb04b13e3",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1052": {
+  "masked": "n•••••@zerodha.com",
+  "sha256": "ba3693c31644081534beac126eb543965de11e0f4e0280ac4e76b7a0872d2092",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1053": {
+  "masked": "l•••••@groww.in",
+  "sha256": "e9ca80c8bb13585743bfb91f60553503e4bfcd67b3adbe9d1b9d063ec39f8f37",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1054": {
+  "masked": "h•••••@groww.in",
+  "sha256": "e4e217f3d0e685296eb436aba8fd7e4fe6cd64bd9213e610771374dfa42527ec",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1055": {
+  "masked": "n•••••@groww.in",
+  "sha256": "6dc8a617840df2736fe3d740545bfdd17caacf4623c78e2499062ebdda6dd794",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1056": {
+  "masked": "i•••••@groww.in",
+  "sha256": "786cf98781ae30ba06813573a51b0c981483faddb7072207545029a316011056",
+  "confidence": "verified",
+  "method": "MX smtp.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1057": {
+  "masked": "a•••••@rapido.bike",
+  "sha256": "408e46ff8a324befb7dc019edb27c60cf948df3f35fd85b2ad8c393719dcc2a3",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1058": {
+  "masked": "p•••••@rapido.bike",
+  "sha256": "d7184d865d05e7633e21ca27541f7c6e1a50742ad29d6fa2a33aaadc194b9abc",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1059": {
+  "masked": "r•••••@rapido.bike",
+  "sha256": "e01c80ad543dfb267d88e495f1dfc4082d0ab81087fdad3393a537518b00bf9b",
+  "confidence": "verified",
+  "method": "MX aspmx.l.google.com confirmed mailbox via RCPT (250)"
+ },
+ "1060": {
+  "masked": "r•••••@browserstack.com",
+  "sha256": "d41ae4c9d91892fc27192d2df729e519fd646171639ff394071182e62c7dc3a9",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1061": {
+  "masked": "n•••••@browserstack.com",
+  "sha256": "6a65cf2a074f9aa8cfd1cd160f172181e8d45460824e3b460b61e35a22388ddc",
+  "confidence": "catch-all",
+  "method": "MX smtp.google.com accepts any address (catch-all): pattern guess"
+ },
+ "1062": {
+  "masked": "p•••••@skyroot.in",
+  "sha256": "720fcfecb67bc787b06c5d7498486dec4858446606a1b541b90b8b3648d860e7",
+  "confidence": "pattern",
+  "method": "MX skyroot-in-1.fortimailcloud.com, SMTP probe refused/timed out: pattern guess"
+ },
+ "1063": {
+  "masked": "n•••••@skyroot.in",
+  "sha256": "fdc67adfa74b0642889586fe0aa55c4cc2a16e9ca7ed59330b54f3038967b1bc",
+  "confidence": "pattern",
+  "method": "MX skyroot-in-1.fortimailcloud.com, SMTP probe refused/timed out: pattern guess"
+ }
+}
