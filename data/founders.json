@@ -1,0 +1,953 @@
+[
+ {
+  "id": 1,
+  "company_slug": "razorpay",
+  "name": "Harshil Mathur",
+  "title": "Founder/CEO",
+  "bio": "",
+  "education": [
+   "IIT Roorkee"
+  ],
+  "companies": [
+   "Schlumberger"
+  ],
+  "source": "https://www.ycombinator.com/companies/razorpay",
+  "profile": "https://www.ycombinator.com/founders/2139-harshil-mathur"
+ },
+ {
+  "id": 2,
+  "company_slug": "razorpay",
+  "name": "Shashank Kumar",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Roorkee",
+   "University of Minnesota"
+  ],
+  "companies": [
+   "Microsoft"
+  ],
+  "source": "https://www.ycombinator.com/companies/razorpay",
+  "profile": "https://www.ycombinator.com/founders/7125-shashank-kumar"
+ },
+ {
+  "id": 3,
+  "company_slug": "cashfree-payments",
+  "name": "Akash Sinha",
+  "title": "Founder",
+  "bio": "Founder at Cashfree (S17).",
+  "education": [
+   "IIIT Hyderabad"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/cashfree-payments",
+  "profile": "https://www.ycombinator.com/founders/192952-akash-sinha"
+ },
+ {
+  "id": 4,
+  "company_slug": "cashfree-payments",
+  "name": "Reeju Datta",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Kharagpur"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/cashfree-payments",
+  "profile": "https://www.ycombinator.com/founders/117219-reeju-datta"
+ },
+ {
+  "id": 5,
+  "company_slug": "leena-ai",
+  "name": "Mayank Goyal",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/leena-ai",
+  "profile": "https://www.ycombinator.com/founders/134818-mayank-goyal"
+ },
+ {
+  "id": 6,
+  "company_slug": "leena-ai",
+  "name": "Adit Jain",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/leena-ai",
+  "profile": "https://www.ycombinator.com/founders/170359-adit-jain"
+ },
+ {
+  "id": 7,
+  "company_slug": "leena-ai",
+  "name": "Anand Kumar Prajapati",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/leena-ai",
+  "profile": "https://www.ycombinator.com/founders/171226-anand-kumar-prajapati"
+ },
+ {
+  "id": 8,
+  "company_slug": "zuddl",
+  "name": "Bharath Varma",
+  "title": "Founder",
+  "bio": "Studied Economics (Hons); started event agency Phoenix Live in 2014 (works with Microsoft, Deloitte, Google, HSBC); co-owns Riders Music Festival and Life in Color.",
+  "education": [],
+  "companies": [
+   "Phoenix Live"
+  ],
+  "source": "https://www.ycombinator.com/companies/zuddl",
+  "profile": "https://www.ycombinator.com/founders/507991-bharath-varma"
+ },
+ {
+  "id": 9,
+  "company_slug": "zuddl",
+  "name": "Vedha Sayyaparaju",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "MIT",
+   "IIIT Hyderabad"
+  ],
+  "companies": [
+   "Centerpoint",
+   "Blend Labs",
+   "Pinterest",
+   "Meta"
+  ],
+  "source": "https://www.ycombinator.com/companies/zuddl",
+  "profile": "https://www.ycombinator.com/founders/337562-vedha-sayyaparaju"
+ },
+ {
+  "id": 10,
+  "company_slug": "vahan",
+  "name": "Madhav Krishna",
+  "title": "Founder",
+  "bio": "Background in AI/ML; Vahan connects millions of workers with jobs; WEF Technology Pioneer.",
+  "education": [
+   "Columbia University",
+   "NSIT Delhi"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/vahan",
+  "profile": "https://www.ycombinator.com/founders/60931-madhav-krishna"
+ },
+ {
+  "id": 11,
+  "company_slug": "adalat-ai",
+  "name": "Utkarsh Saxena",
+  "title": "Founder/CEO",
+  "bio": "Former Supreme Court of India law clerk; economist to the Chief Economist of India; LLM Harvard Law, MPA/ID Harvard Kennedy School, PhD Oxford.",
+  "education": [
+   "Harvard",
+   "Oxford"
+  ],
+  "companies": [
+   "Supreme Court of India"
+  ],
+  "source": "https://www.ycombinator.com/companies/adalat-ai"
+ },
+ {
+  "id": 12,
+  "company_slug": "adalat-ai",
+  "name": "Arghya Bhattacharya",
+  "title": "Founder/CTO",
+  "bio": "First engineer at Enterpret (ML systems); led ML engineering at Equal; NLP, legal AI and Indic speech research; MS + BTech IIIT Hyderabad.",
+  "education": [
+   "IIIT Hyderabad"
+  ],
+  "companies": [
+   "Enterpret",
+   "Equal"
+  ],
+  "source": "https://www.ycombinator.com/companies/adalat-ai"
+ },
+ {
+  "id": 13,
+  "company_slug": "bolna-ai",
+  "name": "Maitreya Wagh",
+  "title": "Founder/CEO",
+  "bio": "Engineer turned consultant turned AI founder, building voice AI orchestration for India. Loves sports and travel.",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/bolna-ai",
+  "profile": "https://www.ycombinator.com/founders/1427127-maitreya-wagh"
+ },
+ {
+  "id": 14,
+  "company_slug": "bolna-ai",
+  "name": "Prateek Sachan",
+  "title": "Founder/CTO",
+  "bio": "Building voice API infrastructure for India; previously built and scaled Zomato, Tata 1MG, BrowserStack and Atlassian.",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [
+   "Zomato",
+   "Tata 1MG",
+   "BrowserStack",
+   "Atlassian"
+  ],
+  "source": "https://www.ycombinator.com/companies/bolna-ai",
+  "profile": "https://www.ycombinator.com/founders/340680-prateek-sachan"
+ },
+ {
+  "id": 15,
+  "company_slug": "weekday",
+  "name": "Amit Singh",
+  "title": "Founder",
+  "bio": "Building Weekday, an AI recruiter running outbound campaigns; previously built and exited Memer.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Memer",
+   "Kae Capital",
+   "Times Internet",
+   "Axsiom"
+  ],
+  "source": "https://www.ycombinator.com/companies/weekday",
+  "profile": "https://www.ycombinator.com/founders/71853-amit-singh"
+ },
+ {
+  "id": 16,
+  "company_slug": "weekday",
+  "name": "Chetan Dalal",
+  "title": "Founder",
+  "bio": "Previously founded Memer (exited to ShareChat); earlier at Google, Goldman Sachs and Nexus Venture Partners.",
+  "education": [
+   "IIT Kanpur"
+  ],
+  "companies": [
+   "Memer",
+   "ShareChat",
+   "Google",
+   "Goldman Sachs",
+   "Nexus Venture Partners"
+  ],
+  "source": "https://www.ycombinator.com/companies/weekday",
+  "profile": "https://www.ycombinator.com/founders/289973-chetan-dalal"
+ },
+ {
+  "id": 17,
+  "company_slug": "weekday",
+  "name": "Anubhav Malik",
+  "title": "Founder",
+  "bio": "Previously built tech at Unacademy, ShareChat and Memer.",
+  "education": [
+   "GGSIPU"
+  ],
+  "companies": [
+   "Unacademy",
+   "ShareChat",
+   "Memer"
+  ],
+  "source": "https://www.ycombinator.com/companies/weekday",
+  "profile": "https://www.ycombinator.com/founders/595894-anubhav-malik"
+ },
+ {
+  "id": 18,
+  "company_slug": "algouniversity",
+  "name": "Manas Kumar Verma",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIIT Hyderabad"
+  ],
+  "companies": [
+   "AlphaGrep",
+   "Simplernow",
+   "Directi"
+  ],
+  "source": "https://www.ycombinator.com/companies/algouniversity",
+  "profile": "https://www.ycombinator.com/founders/490611-manas-kumar-verma"
+ },
+ {
+  "id": 19,
+  "company_slug": "algouniversity",
+  "name": "Swapnil Daga",
+  "title": "Founder",
+  "bio": "Previously SRE intern at Google and SWE at Apple; years as lead instructor at edtech startups.",
+  "education": [
+   "IIIT Hyderabad"
+  ],
+  "companies": [
+   "Google",
+   "Apple",
+   "TalentSprint"
+  ],
+  "source": "https://www.ycombinator.com/companies/algouniversity",
+  "profile": "https://www.ycombinator.com/founders/741248-swapnil-daga"
+ },
+ {
+  "id": 20,
+  "company_slug": "acciojob",
+  "name": "Vishu Bansal",
+  "title": "Founder",
+  "bio": "Leads partnerships.",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [
+   "Religare Health Insurance"
+  ],
+  "source": "https://www.ycombinator.com/companies/acciojob",
+  "profile": "https://www.ycombinator.com/founders/286741-vishu-bansal"
+ },
+ {
+  "id": 21,
+  "company_slug": "acciojob",
+  "name": "Harsh Sharma",
+  "title": "Founder",
+  "bio": "Helps source entry-level tech hires in India.",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [
+   "Landacorp",
+   "EXL"
+  ],
+  "source": "https://www.ycombinator.com/companies/acciojob",
+  "profile": "https://www.ycombinator.com/founders/283018-harsh-sharma"
+ },
+ {
+  "id": 22,
+  "company_slug": "acciojob",
+  "name": "Priyanshu Agarwal",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/acciojob",
+  "profile": "https://www.ycombinator.com/founders/287063-priyanshu-agarwal"
+ },
+ {
+  "id": 23,
+  "company_slug": "acciojob",
+  "name": "Yashwardhan Burad",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [
+   "EXL",
+   "Siemens",
+   "General Motors"
+  ],
+  "source": "https://www.ycombinator.com/companies/acciojob",
+  "profile": "https://www.ycombinator.com/founders/286810-yashwardhan-burad"
+ },
+ {
+  "id": 24,
+  "company_slug": "codingal",
+  "name": "Vivek Prakash",
+  "title": "Founder",
+  "bio": "B.Tech + M.Tech CS, IIT Roorkee (2013); co-founded HackerEarth.",
+  "education": [
+   "IIT Roorkee"
+  ],
+  "companies": [
+   "HackerEarth"
+  ],
+  "source": "https://www.ycombinator.com/companies/codingal"
+ },
+ {
+  "id": 25,
+  "company_slug": "codingal",
+  "name": "Satyam Baranwal",
+  "title": "Founder",
+  "bio": "IIT Dhanbad alumnus; helped start a coal mine for Reliance Power; built kids' coding company Skillovate Learning.",
+  "education": [
+   "IIT Dhanbad"
+  ],
+  "companies": [
+   "Reliance Power",
+   "Skillovate Learning"
+  ],
+  "source": "https://www.ycombinator.com/companies/codingal"
+ },
+ {
+  "id": 26,
+  "company_slug": "kodo",
+  "name": "Deepti Sanghi",
+  "title": "Founder",
+  "bio": "Building Kodo.",
+  "education": [],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/kodo",
+  "profile": "https://www.ycombinator.com/founders/556421-deepti-sanghi"
+ },
+ {
+  "id": 27,
+  "company_slug": "landeed",
+  "name": "Sanjay Mandava",
+  "title": "Founder",
+  "bio": "Two-time YC founder (GoLorry, Landeed); ex-trader and investment analyst at Knight Vinke; real estate developer.",
+  "education": [
+   "International University of Monaco"
+  ],
+  "companies": [
+   "GoLorry",
+   "Knight Vinke",
+   "Green Coast Capital",
+   "Panthera Solutions",
+   "Magna Opera Constructions"
+  ],
+  "source": "https://www.ycombinator.com/companies/landeed",
+  "profile": "https://www.ycombinator.com/founders/95984-sanjay-mandava"
+ },
+ {
+  "id": 28,
+  "company_slug": "landeed",
+  "name": "J Richards",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "Princeton"
+  ],
+  "companies": [
+   "GoLorry",
+   "Alambic Investment Management"
+  ],
+  "source": "https://www.ycombinator.com/companies/landeed",
+  "profile": "https://www.ycombinator.com/founders/117813-j-richards"
+ },
+ {
+  "id": 29,
+  "company_slug": "fampay",
+  "name": "Sambhav Jain",
+  "title": "Founder",
+  "bio": "Building payments for teenagers in India.",
+  "education": [
+   "IIT Roorkee"
+  ],
+  "companies": [
+   "Hotstar",
+   "AEON Learning",
+   "Rivigo"
+  ],
+  "source": "https://www.ycombinator.com/companies/fampay",
+  "profile": "https://www.ycombinator.com/founders/333201-sambhav-jain"
+ },
+ {
+  "id": 30,
+  "company_slug": "fampay",
+  "name": "Kush Taneja",
+  "title": "Founder",
+  "bio": "Founded FamPay at 21; 15M+ monthly active customers; raised $42M+ (Sequoia, GC, DST, Elevation).",
+  "education": [
+   "IIT Roorkee"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/fampay",
+  "profile": "https://www.ycombinator.com/founders/333183-kush-taneja"
+ },
+ {
+  "id": 31,
+  "company_slug": "optifye-ai",
+  "name": "Vivaan Baid",
+  "title": "Founder/CEO",
+  "bio": "Studied CS and psychology at Duke; family runs a manufacturing company; computer vision for shop floors.",
+  "education": [
+   "Duke"
+  ],
+  "companies": [
+   "Turn Up"
+  ],
+  "source": "https://www.ycombinator.com/companies/optifye-ai",
+  "profile": "https://www.ycombinator.com/founders/1289176-vivaan-baid"
+ },
+ {
+  "id": 32,
+  "company_slug": "optifye-ai",
+  "name": "Kushal Mohta",
+  "title": "Founder",
+  "bio": "Raised efficiency 105% on lines at an auto gears manufacturer; BSE ECE + BS CS, Duke.",
+  "education": [
+   "Duke"
+  ],
+  "companies": [
+   "NeoSOFT",
+   "Refyne India",
+   "Leantime",
+   "MoGo Detroit",
+   "Devgiri Forgings",
+   "Dhoot Transmission"
+  ],
+  "source": "https://www.ycombinator.com/companies/optifye-ai",
+  "profile": "https://www.ycombinator.com/founders/2122711-kushal-mohta"
+ },
+ {
+  "id": 33,
+  "company_slug": "lab0",
+  "name": "Onkar Borade",
+  "title": "Founder/CEO",
+  "bio": "IIT Bombay CSE; rebuilding the services industry through a productized approach.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Astra",
+   "InvoicEase",
+   "Alpha Alternatives",
+   "Oracle",
+   "Samespace",
+   "Mudrex"
+  ],
+  "source": "https://www.ycombinator.com/companies/lab0",
+  "profile": "https://www.ycombinator.com/founders/2088764-onkar-borade"
+ },
+ {
+  "id": 34,
+  "company_slug": "lab0",
+  "name": "Lakshya Gupta",
+  "title": "Founder/CTO",
+  "bio": "Previously founding engineer at Emergent (YC S24); IIT Bombay CS.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Emergent"
+  ],
+  "source": "https://www.ycombinator.com/companies/lab0"
+ },
+ {
+  "id": 35,
+  "company_slug": "lab0",
+  "name": "Sujay Srivastava",
+  "title": "Founder",
+  "bio": "IIT Madras quantum computing grad; 0-day enterprise software implementation.",
+  "education": [
+   "IIT Madras"
+  ],
+  "companies": [
+   "Ravvio",
+   "Jio Platforms"
+  ],
+  "source": "https://www.ycombinator.com/companies/lab0",
+  "profile": "https://www.ycombinator.com/founders/2014953-sujay-srivastava"
+ },
+ {
+  "id": 36,
+  "company_slug": "cardboard",
+  "name": "Saksham Aggarwal",
+  "title": "Founder/CEO",
+  "bio": "CS at BITS Pilani; co-founder/CTO of Iterate AI; first engineer at PYOR; growth at Flint; published at ACL.",
+  "education": [
+   "BITS Pilani"
+  ],
+  "companies": [
+   "Iterate AI",
+   "PYOR",
+   "Flint"
+  ],
+  "source": "https://www.ycombinator.com/companies/cardboard"
+ },
+ {
+  "id": 37,
+  "company_slug": "cardboard",
+  "name": "Ishan Sharma",
+  "title": "Founder/CTO",
+  "bio": "~4.5 years at HackerRank leading 0-to-1 products; built a Windows app with 5.7M+ downloads.",
+  "education": [
+   "IIT Kharagpur",
+   "Chitkara University"
+  ],
+  "companies": [
+   "HackerRank",
+   "PuStack",
+   "YourMaali"
+  ],
+  "source": "https://www.ycombinator.com/companies/cardboard",
+  "profile": "https://www.ycombinator.com/founders/694377-ishan-sharma"
+ },
+ {
+  "id": 38,
+  "company_slug": "ramain",
+  "name": "Shourya Vir Jain",
+  "title": "Founder/CEO",
+  "bio": "EE at IIT Delhi; chess FIDE 2118; ex-McKinsey.",
+  "education": [
+   "IIT Delhi"
+  ],
+  "companies": [
+   "McKinsey"
+  ],
+  "source": "https://www.ycombinator.com/companies/ramain"
+ },
+ {
+  "id": 39,
+  "company_slug": "ramain",
+  "name": "Vansh Ramani",
+  "title": "Founder/CTO",
+  "bio": "CS at IIT Delhi; AI researcher at CMU; published at ICLR and ICML; vector search work merged into Meta FAISS.",
+  "education": [
+   "IIT Delhi",
+   "CMU"
+  ],
+  "companies": [
+   "Meta"
+  ],
+  "source": "https://www.ycombinator.com/companies/ramain"
+ },
+ {
+  "id": 40,
+  "company_slug": "shortloop",
+  "name": "Vishnu Vinjam",
+  "title": "Founder",
+  "bio": "CEO at ShortLoop, AI for dealerships and automotive.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Cult.fit",
+   "Samsung"
+  ],
+  "source": "https://www.ycombinator.com/companies/shortloop",
+  "profile": "https://www.ycombinator.com/founders/1135321-vishnu-vinjam"
+ },
+ {
+  "id": 41,
+  "company_slug": "shortloop",
+  "name": "Sumit Mulchandani",
+  "title": "Founder",
+  "bio": "Co-founder/CTO; previously built tech for multiple startups including a health tech unicorn.",
+  "education": [
+   "VIT Vellore"
+  ],
+  "companies": [
+   "Cult.fit",
+   "SmartHunch",
+   "Trilogy Innovations",
+   "CodeNation",
+   "Cisco"
+  ],
+  "source": "https://www.ycombinator.com/companies/shortloop",
+  "profile": "https://www.ycombinator.com/founders/963725-sumit-mulchandani"
+ },
+ {
+  "id": 42,
+  "company_slug": "shortloop",
+  "name": "Deepak Thakur",
+  "title": "Founder",
+  "bio": "Co-founder, ShortLoop. AI for dealerships and automotive.",
+  "education": [
+   "BITS Pilani"
+  ],
+  "companies": [
+   "Cult.fit",
+   "InMobi"
+  ],
+  "source": "https://www.ycombinator.com/companies/shortloop",
+  "profile": "https://www.ycombinator.com/founders/609833-deepak-thakur"
+ },
+ {
+  "id": 43,
+  "company_slug": "infinity",
+  "name": "Sourav Choraria",
+  "title": "Founder/CEO",
+  "bio": "Co-founded ClinMD (2016); ex-head of growth at Paytm Money; launched India's first FD-backed secured credit card.",
+  "education": [
+   "NIT Trichy"
+  ],
+  "companies": [
+   "ClinMD",
+   "Paytm",
+   "ZET",
+   "Paytm Money",
+   "American Express",
+   "Mu Sigma"
+  ],
+  "source": "https://www.ycombinator.com/companies/infinity",
+  "profile": "https://www.ycombinator.com/founders/1347097-sourav-choraria"
+ },
+ {
+  "id": 44,
+  "company_slug": "infinity",
+  "name": "Sidharth Choraria",
+  "title": "Founder/CTO",
+  "bio": "Ex-Amazon engineer and PM (Appstore); founding engineer at Paytm Travel; MakeMyTrip; CS from BIT Mesra, MBA from ISB.",
+  "education": [
+   "BIT Mesra",
+   "ISB"
+  ],
+  "companies": [
+   "Amazon",
+   "Paytm",
+   "MakeMyTrip"
+  ],
+  "source": "https://www.ycombinator.com/companies/infinity"
+ },
+ {
+  "id": 45,
+  "company_slug": "xpay",
+  "name": "Aniket Gupta",
+  "title": "Founder/CEO",
+  "bio": "Previously started DisruptX Labs (dev studio) and ingig (live-streaming for musicians).",
+  "education": [
+   "IIT Roorkee"
+  ],
+  "companies": [
+   "DisruptX Labs",
+   "ingig",
+   "Goldman Sachs"
+  ],
+  "source": "https://www.ycombinator.com/companies/xpay",
+  "profile": "https://www.ycombinator.com/founders/337738-aniket-gupta"
+ },
+ {
+  "id": 46,
+  "company_slug": "xpay",
+  "name": "Rakshit Bansal",
+  "title": "Founder",
+  "bio": "~7 years building products; led tech teams at Observe.AI and Flipkart.",
+  "education": [
+   "IIT Patna"
+  ],
+  "companies": [
+   "Observe.AI",
+   "Flipkart",
+   "Cisco"
+  ],
+  "source": "https://www.ycombinator.com/companies/xpay",
+  "profile": "https://www.ycombinator.com/founders/1620343-rakshit-bansal"
+ },
+ {
+  "id": 47,
+  "company_slug": "superkalam",
+  "name": "Vimal Singh Rathore",
+  "title": "Founder",
+  "bio": "Bootstrapped Coursavy to an exit; founding team and growth leader at Unacademy.",
+  "education": [
+   "University of Delhi"
+  ],
+  "companies": [
+   "Coursavy",
+   "Unacademy"
+  ],
+  "source": "https://www.ycombinator.com/companies/superkalam",
+  "profile": "https://www.ycombinator.com/founders/990441-vimal-singh-rathore"
+ },
+ {
+  "id": 48,
+  "company_slug": "superkalam",
+  "name": "Aseem Gupta",
+  "title": "Founder/CTO",
+  "bio": "Early engineering team at Razorpay; built consumer products with $3B+ transaction volume.",
+  "education": [
+   "BITS Pilani"
+  ],
+  "companies": [
+   "Razorpay",
+   "Stayzilla",
+   "Sabre"
+  ],
+  "source": "https://www.ycombinator.com/companies/superkalam",
+  "profile": "https://www.ycombinator.com/founders/594687-aseem-gupta"
+ },
+ {
+  "id": 49,
+  "company_slug": "inferedge",
+  "name": "Aditya Mehta",
+  "title": "Founder/CEO",
+  "bio": "Quant at Goldman Sachs; core team at Paysense (acquired by PayU); IIT Bombay silver medalist.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Goldman Sachs",
+   "Paysense"
+  ],
+  "source": "https://www.ycombinator.com/companies/inferedge"
+ },
+ {
+  "id": 50,
+  "company_slug": "inferedge",
+  "name": "Amal Dani",
+  "title": "Founder",
+  "bio": "Portfolio management at Goldman Sachs; trading strategies at a $2B hedge fund; CS, IIT Bombay.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Goldman Sachs"
+  ],
+  "source": "https://www.ycombinator.com/companies/inferedge"
+ },
+ {
+  "id": 51,
+  "company_slug": "inferedge",
+  "name": "Omkar Ghaisas",
+  "title": "Founder",
+  "bio": "Eight years in corporate finance and wealth management; leads business development.",
+  "education": [
+   "Purdue"
+  ],
+  "companies": [
+   "Harmoney",
+   "Tata Capital",
+   "SORBENE"
+  ],
+  "source": "https://www.ycombinator.com/companies/inferedge",
+  "profile": "https://www.ycombinator.com/founders/593284-omkar-ghaisas"
+ },
+ {
+  "id": 52,
+  "company_slug": "neodocs",
+  "name": "Nikunj Malpani",
+  "title": "Founder",
+  "bio": "Ex-Bain & Co; IIT Bombay.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Bain"
+  ],
+  "source": "https://www.ycombinator.com/companies/neodocs"
+ },
+ {
+  "id": 53,
+  "company_slug": "neodocs",
+  "name": "Pratik Lodha",
+  "title": "Founder",
+  "bio": "Hacker. Passionate about building products.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "PwC",
+   "TransUnion",
+   "Larsen & Toubro",
+   "Astarc Ventures",
+   "STYQ",
+   "SoundSurround"
+  ],
+  "source": "https://www.ycombinator.com/companies/neodocs",
+  "profile": "https://www.ycombinator.com/founders/388476-pratik-lodha"
+ },
+ {
+  "id": 54,
+  "company_slug": "neodocs",
+  "name": "Anurag Meena",
+  "title": "Founder",
+  "bio": "Hardware + software; built a data-driven healthcare startup and a medical device design company.",
+  "education": [
+   "IIT Bombay"
+  ],
+  "companies": [
+   "Atomberg Technologies",
+   "CareNX Innovations",
+   "Dynasense Technologies",
+   "Trestor Foundation",
+   "NanoBios Lab"
+  ],
+  "source": "https://www.ycombinator.com/companies/neodocs",
+  "profile": "https://www.ycombinator.com/founders/488840-anurag-meena"
+ },
+ {
+  "id": 55,
+  "company_slug": "morphle-labs",
+  "name": "Rohit Hiwale",
+  "title": "Founder",
+  "bio": "Product geek and hard-tech enthusiast; vision-guided robotics for medical devices.",
+  "education": [
+   "IIT Kharagpur"
+  ],
+  "companies": [
+   "Rippling",
+   "Walmart Labs",
+   "Yahoo",
+   "Pothi.com",
+   "GreenHat Ventures",
+   "Bigclozet"
+  ],
+  "source": "https://www.ycombinator.com/companies/morphle-labs",
+  "profile": "https://www.ycombinator.com/founders/215164-rohit-hiwale"
+ },
+ {
+  "id": 56,
+  "company_slug": "inito",
+  "name": "Varun AV",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Madras",
+   "Christ University"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/inito",
+  "profile": "https://www.ycombinator.com/founders/2096-varun-av"
+ },
+ {
+  "id": 57,
+  "company_slug": "inito",
+  "name": "Aayush Rai",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "IIT Roorkee"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/inito",
+  "profile": "https://www.ycombinator.com/founders/217099-aayush-rai"
+ },
+ {
+  "id": 58,
+  "company_slug": "gosats",
+  "name": "Mohammed Roshan",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "Stanford GSB",
+   "Sri Siddhartha Institute of Technology"
+  ],
+  "companies": [
+   "Unocoin",
+   "ThroughBit"
+  ],
+  "source": "https://www.ycombinator.com/companies/gosats",
+  "profile": "https://www.ycombinator.com/founders/437411-mohammed-roshan"
+ },
+ {
+  "id": 59,
+  "company_slug": "gosats",
+  "name": "Roshni Aslam",
+  "title": "Founder",
+  "bio": "",
+  "education": [
+   "University of Strathclyde",
+   "Jain University"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/gosats",
+  "profile": "https://www.ycombinator.com/founders/861257-roshni-aslam"
+ },
+ {
+  "id": 60,
+  "company_slug": "algotest",
+  "name": "Raghav Malik",
+  "title": "Founder",
+  "bio": "Options market-maker in New York; built low-latency trading software for Indian HFT firms; Math at Waterloo, MFE at Columbia.",
+  "education": [
+   "Waterloo",
+   "Columbia"
+  ],
+  "companies": [],
+  "source": "https://www.ycombinator.com/companies/algotest",
+  "profile": "https://www.ycombinator.com/founders/91048-raghav-malik"
+ }
+]

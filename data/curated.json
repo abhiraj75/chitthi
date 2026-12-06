@@ -1,0 +1,1312 @@
+{
+ "companies": [
+  {
+   "slug": "sarvam-ai",
+   "name": "Sarvam AI",
+   "website": "https://www.sarvam.ai",
+   "domain": "sarvam.ai",
+   "email_domain": "sarvam.ai",
+   "one_liner": "Full-stack sovereign AI platform for India: Indic-language models for speech, translation, documents and agents.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "AI",
+    "Large Language Models",
+    "Speech AI",
+    "Enterprise AI"
+   ],
+   "hiring": true,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.sarvam.ai/about-us",
+   "team_size_source": null
+  },
+  {
+   "slug": "composio",
+   "name": "Composio",
+   "website": "https://composio.dev",
+   "domain": "composio.dev",
+   "email_domain": "composio.dev",
+   "one_liner": "Gives AI agents secure, managed access to 2,000+ apps via MCP and an SDK.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "AI",
+    "AI Agents",
+    "Developer Tools"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://composio.dev/",
+   "team_size_source": null
+  },
+  {
+   "slug": "simplismart",
+   "name": "Simplismart",
+   "website": "https://simplismart.ai",
+   "domain": "simplismart.ai",
+   "email_domain": "simplismart.ai",
+   "one_liner": "Inference and deployment platform for running and autoscaling AI models on GPUs.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "AI",
+    "AI Infrastructure",
+    "MLOps",
+    "Developer Tools"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://simplismart.ai/",
+   "team_size_source": null
+  },
+  {
+   "slug": "atomicwork",
+   "name": "Atomicwork",
+   "website": "https://atomicwork.com",
+   "domain": "atomicwork.com",
+   "email_domain": "atomicwork.com",
+   "one_liner": "AI-native IT and employee service management, run by governed AI coworkers.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "AI",
+    "AI Agents",
+    "SaaS",
+    "Enterprise Software"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://atomicwork.com/",
+   "team_size_source": null
+  },
+  {
+   "slug": "spotdraft",
+   "name": "SpotDraft",
+   "website": "https://www.spotdraft.com",
+   "domain": "spotdraft.com",
+   "email_domain": "spotdraft.com",
+   "one_liner": "AI-native contract lifecycle management for in-house legal teams.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "AI",
+    "Legal Tech",
+    "SaaS"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.spotdraft.com/about-us",
+   "team_size_source": null
+  },
+  {
+   "slug": "hasura",
+   "name": "Hasura",
+   "website": "https://hasura.io",
+   "domain": "hasura.io",
+   "email_domain": "hasura.io",
+   "one_liner": "Makers of the Hasura GraphQL engine and PromptQL, AI data agents for enterprises.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Developer Tools",
+    "AI",
+    "Data Infrastructure"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://hasura.io/",
+   "team_size_source": null
+  },
+  {
+   "slug": "appsmith",
+   "name": "Appsmith",
+   "website": "https://www.appsmith.com",
+   "domain": "appsmith.com",
+   "email_domain": "appsmith.com",
+   "one_liner": "Open-source low-code platform for building internal tools.",
+   "description": "",
+   "location": "Remote / Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 80,
+   "stage": "",
+   "tags": [
+    "Developer Tools",
+    "Open Source",
+    "Low-Code"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.appsmith.com/team",
+   "team_size_source": "https://www.appsmith.com/team"
+  },
+  {
+   "slug": "tooljet",
+   "name": "ToolJet",
+   "website": "https://www.tooljet.com",
+   "domain": "tooljet.com",
+   "email_domain": "tooljet.com",
+   "one_liner": "AI-native low-code platform for internal apps and agents, with an open-source edition.",
+   "description": "",
+   "location": "Bengaluru, India / San Francisco",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Developer Tools",
+    "Open Source",
+    "Low-Code",
+    "AI"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.tooljet.com/about",
+   "team_size_source": null
+  },
+  {
+   "slug": "lambdatest",
+   "name": "TestMu AI (LambdaTest)",
+   "website": "https://www.testmuai.com",
+   "domain": "testmuai.com",
+   "email_domain": "lambdatest.com",
+   "one_liner": "AI testing platform for web, mobile apps and AI agents (formerly LambdaTest).",
+   "description": "",
+   "location": "Noida, India / San Francisco",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Developer Tools",
+    "Testing",
+    "AI",
+    "SaaS"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.testmuai.com/",
+   "team_size_source": null
+  },
+  {
+   "slug": "atlan",
+   "name": "Atlan",
+   "website": "https://atlan.com",
+   "domain": "atlan.com",
+   "email_domain": "atlan.com",
+   "one_liner": "The context layer for AI: data catalog, governance and lineage for enterprises.",
+   "description": "",
+   "location": "India / US",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "AI",
+    "Data Infrastructure",
+    "Enterprise Software"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://atlan.com/about/",
+   "team_size_source": null
+  },
+  {
+   "slug": "juspay",
+   "name": "Juspay",
+   "website": "https://juspay.io",
+   "domain": "juspay.io",
+   "email_domain": "juspay.in",
+   "one_liner": "Payments infrastructure: orchestration, checkout, tokenisation and UPI for merchants and banks.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Fintech",
+    "Payments"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://juspay.io/about",
+   "team_size_source": null
+  },
+  {
+   "slug": "dodo-payments",
+   "name": "Dodo Payments",
+   "website": "https://dodopayments.com",
+   "domain": "dodopayments.com",
+   "email_domain": "dodopayments.com",
+   "one_liner": "Billing and payments for AI and SaaS companies, as Merchant of Record in 220+ countries.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Fintech",
+    "Payments",
+    "SaaS",
+    "AI"
+   ],
+   "hiring": true,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://dodopayments.com/careers",
+   "team_size_source": null
+  },
+  {
+   "slug": "smallcase",
+   "name": "smallcase",
+   "website": "https://www.smallcase.com",
+   "domain": "smallcase.com",
+   "email_domain": "smallcase.com",
+   "one_liner": "Investing platform for model portfolios of stocks and ETFs in India.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 350,
+   "stage": "",
+   "tags": [
+    "Fintech",
+    "Investing"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.smallcase.com/about",
+   "team_size_source": "https://www.smallcase.com/about"
+  },
+  {
+   "slug": "jar",
+   "name": "Jar",
+   "website": "https://www.myjar.app",
+   "domain": "myjar.app",
+   "email_domain": "myjar.app",
+   "one_liner": "Savings app that turns spare change into automatic digital-gold savings.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Fintech",
+    "Consumer",
+    "Savings"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://techcrunch.com/2021/08/31/tribe-and-arkam-back-jar-app-to-help-millions-in-india-start-their-savings-journey",
+   "team_size_source": null
+  },
+  {
+   "slug": "chargebee",
+   "name": "Chargebee",
+   "website": "https://www.chargebee.com",
+   "domain": "chargebee.com",
+   "email_domain": "chargebee.com",
+   "one_liner": "Billing, subscriptions and revenue infrastructure for SaaS, AI and subscription businesses.",
+   "description": "",
+   "location": "Chennai, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "SaaS",
+    "Fintech",
+    "Billing"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.chargebee.com/company/",
+   "team_size_source": null
+  },
+  {
+   "slug": "kuku-fm",
+   "name": "Kuku FM",
+   "website": "https://kukufm.com",
+   "domain": "kukufm.com",
+   "email_domain": "kukufm.com",
+   "one_liner": "Audio stories, audiobooks and courses in Indian languages.",
+   "description": "",
+   "location": "Mumbai, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Consumer",
+    "Media",
+    "Audio"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://yourstory.com/2020/10/iit-mumbai-podcast-startup-kuku-fm-3one4",
+   "team_size_source": null
+  },
+  {
+   "slug": "scaler",
+   "name": "Scaler",
+   "website": "https://www.scaler.com",
+   "domain": "scaler.com",
+   "email_domain": "scaler.com",
+   "one_liner": "Online upskilling for working tech professionals in software, AI and data.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Education",
+    "EdTech",
+    "AI"
+   ],
+   "hiring": true,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.scaler.com/about",
+   "team_size_source": null
+  },
+  {
+   "slug": "pixxel",
+   "name": "Pixxel",
+   "website": "https://www.pixxel.space",
+   "domain": "pixxel.space",
+   "email_domain": "pixxel.space",
+   "one_liner": "Hyperspectral imaging satellites and Earth-observation analytics.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 200,
+   "stage": "",
+   "tags": [
+    "Space",
+    "Satellites",
+    "AI",
+    "Hard Tech"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.pixxel.space/about-us",
+   "team_size_source": "https://www.pixxel.space/about-us"
+  },
+  {
+   "slug": "agnikul",
+   "name": "Agnikul Cosmos",
+   "website": "https://agnikul.in",
+   "domain": "agnikul.in",
+   "email_domain": "agnikul.in",
+   "one_liner": "Customisable orbital launch vehicles with single-piece 3D-printed engines.",
+   "description": "",
+   "location": "Chennai, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Space",
+    "Aerospace",
+    "Hard Tech"
+   ],
+   "hiring": true,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://agnikul.in/who-we-are/",
+   "team_size_source": null
+  },
+  {
+   "slug": "unbox-robotics",
+   "name": "Unbox Robotics",
+   "website": "https://www.unboxrobotics.com",
+   "domain": "unboxrobotics.com",
+   "email_domain": "unboxrobotics.com",
+   "one_liner": "Warehouse robotics: compact parcel sortation with swarm robots.",
+   "description": "",
+   "location": "Pune, India",
+   "batch": "Hand-picked",
+   "team_size": 0,
+   "stage": "",
+   "tags": [
+    "Robotics",
+    "Logistics",
+    "Hard Tech",
+    "AI"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.unboxrobotics.com/about-us",
+   "team_size_source": null
+  },
+  {
+   "slug": "postman",
+   "name": "Postman",
+   "website": "https://www.postman.com",
+   "domain": "postman.com",
+   "email_domain": "postman.com",
+   "one_liner": "API platform for building and using APIs; started in Bengaluru.",
+   "description": "",
+   "location": "San Francisco / Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 1000,
+   "team_size_source": "https://www.reveliolabs.com/companies/postman/employees/",
+   "stage": "",
+   "tags": [
+    "Developer Tools",
+    "API"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.postman.com/company/about-postman/"
+  },
+  {
+   "slug": "zerodha",
+   "name": "Zerodha",
+   "website": "https://zerodha.com",
+   "domain": "zerodha.com",
+   "email_domain": "zerodha.com",
+   "one_liner": "India's pioneering discount stockbroker, maker of the Kite trading platform.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 1000,
+   "team_size_source": "https://www.businesstoday.in/jobs/story/nithin-kamath-reveals-why-zerodha-deliberately-stayed-a-1000-person-company-541337-2026-07-07",
+   "stage": "",
+   "tags": [
+    "Fintech",
+    "Investing"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://zerodha.com/about"
+  },
+  {
+   "slug": "groww",
+   "name": "Groww",
+   "website": "https://groww.in",
+   "domain": "groww.in",
+   "email_domain": "groww.in",
+   "one_liner": "Investing app for stocks, mutual funds, F&O and IPOs in India.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 1000,
+   "team_size_source": "https://groww.in/about-us",
+   "stage": "",
+   "tags": [
+    "Fintech",
+    "Investing"
+   ],
+   "hiring": true,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://groww.in/about-us"
+  },
+  {
+   "slug": "rapido",
+   "name": "Rapido",
+   "website": "https://www.rapido.bike",
+   "domain": "rapido.bike",
+   "email_domain": "rapido.bike",
+   "one_liner": "India's bike-taxi app, plus autos, cabs and parcel delivery.",
+   "description": "",
+   "location": "Bengaluru, India",
+   "batch": "Hand-picked",
+   "team_size": 5000,
+   "team_size_source": "https://inc42.com/company/rapido/captable/",
+   "stage": "",
+   "tags": [
+    "Mobility",
+    "Consumer"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.rapido.bike/About"
+  },
+  {
+   "slug": "browserstack",
+   "name": "BrowserStack",
+   "website": "https://www.browserstack.com",
+   "domain": "browserstack.com",
+   "email_domain": "browserstack.com",
+   "one_liner": "Cloud platform for testing web and mobile apps on real browsers and devices.",
+   "description": "",
+   "location": "Mumbai, India",
+   "batch": "Hand-picked",
+   "team_size": 1000,
+   "team_size_source": "https://www.browserstack.com/company",
+   "stage": "",
+   "tags": [
+    "Developer Tools",
+    "Testing",
+    "SaaS",
+    "AI"
+   ],
+   "hiring": false,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://www.browserstack.com/company"
+  },
+  {
+   "slug": "skyroot",
+   "name": "Skyroot Aerospace",
+   "website": "https://skyroot.in",
+   "domain": "skyroot.in",
+   "email_domain": "skyroot.in",
+   "one_liner": "Builds on-demand small-satellite launch vehicles (Vikram-1).",
+   "description": "",
+   "location": "Hyderabad, India",
+   "batch": "Hand-picked",
+   "team_size": 1000,
+   "team_size_source": "https://skyroot.in/about-skyroot",
+   "stage": "",
+   "tags": [
+    "Space",
+    "Aerospace",
+    "Hard Tech"
+   ],
+   "hiring": true,
+   "yc_url": "",
+   "logo": "",
+   "source": "https://skyroot.in/about-skyroot"
+  }
+ ],
+ "founders": [
+  {
+   "id": 1001,
+   "company_slug": "sarvam-ai",
+   "name": "Vivek Raghavan",
+   "title": "Co-founder",
+   "bio": "Helped build India's digital public infrastructure before co-founding Sarvam AI in 2023.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.sarvam.ai/about-us"
+  },
+  {
+   "id": 1002,
+   "company_slug": "sarvam-ai",
+   "name": "Pratyush Kumar",
+   "title": "Co-founder",
+   "bio": "Led open-source AI efforts for Indian languages before co-founding Sarvam AI in 2023.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.sarvam.ai/about-us"
+  },
+  {
+   "id": 1003,
+   "company_slug": "composio",
+   "name": "Karan Vaidya",
+   "title": "Co-founder",
+   "bio": "Built integrations and platform systems at Rubrik; also worked at Nirvana Insurance and Google. B.Tech CS, IIT Bombay.",
+   "education": [
+    "IIT Bombay"
+   ],
+   "companies": [
+    "Rubrik",
+    "Nirvana Insurance",
+    "Google"
+   ],
+   "source": "https://techcrunch.com/author/karan-vaidya"
+  },
+  {
+   "id": 1004,
+   "company_slug": "composio",
+   "name": "Soham Ganatra",
+   "title": "Co-founder & CEO",
+   "bio": "IIT Bombay CSE (2017); met Karan at a Physics Olympiad camp, then roommates at IIT Bombay. Previously a founding engineer and technical PM.",
+   "education": [
+    "IIT Bombay"
+   ],
+   "companies": [],
+   "source": "https://acr.iitbombay.org/?p=315040"
+  },
+  {
+   "id": 1005,
+   "company_slug": "simplismart",
+   "name": "Amritanshu Jain",
+   "title": "Co-founder & CEO",
+   "bio": "Co-founded Simplismart, a Bengaluru AI inference startup backed by Accel and NVIDIA.",
+   "education": [],
+   "companies": [],
+   "source": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel"
+  },
+  {
+   "id": 1006,
+   "company_slug": "simplismart",
+   "name": "Devansh Ghatak",
+   "title": "Co-founder & CTO",
+   "bio": "Co-founded Simplismart; leads its GPU scheduling and inference engineering.",
+   "education": [],
+   "companies": [],
+   "source": "https://yourstory.com/2024/10/simplismart-bags-7-million-series-a-funding-round-led-by-accel"
+  },
+  {
+   "id": 1007,
+   "company_slug": "atomicwork",
+   "name": "Vijay Rayapati",
+   "title": "Co-founder & CEO",
+   "bio": "Previously GM at Nutanix; background in cloud infrastructure and enterprise software.",
+   "education": [],
+   "companies": [
+    "Nutanix"
+   ],
+   "source": "https://www.okta.com/blog/company-and-culture/founders-in-focus--vijay-rayapati-ceo-of-atomicwork/"
+  },
+  {
+   "id": 1008,
+   "company_slug": "atomicwork",
+   "name": "Kiran Darisi",
+   "title": "Co-founder",
+   "bio": "Part of the founding team at Freshworks before co-founding Atomicwork.",
+   "education": [],
+   "companies": [
+    "Freshworks"
+   ],
+   "source": "https://www.atomicwork.com/blog/atomicwork-journey"
+  },
+  {
+   "id": 1009,
+   "company_slug": "atomicwork",
+   "name": "Parsuram Vijayasankar",
+   "title": "Co-founder",
+   "bio": "Part of the founding team at Freshworks; earlier engineering roles at Zoho.",
+   "education": [],
+   "companies": [
+    "Freshworks",
+    "Zoho"
+   ],
+   "source": "https://www.atomicwork.com/blog/atomicwork-journey"
+  },
+  {
+   "id": 1010,
+   "company_slug": "spotdraft",
+   "name": "Shashank Bijapur",
+   "title": "Co-founder & CEO",
+   "bio": "Former corporate attorney at White & Case in New York; Harvard Law. Started SpotDraft in 2017.",
+   "education": [
+    "Harvard"
+   ],
+   "companies": [
+    "White & Case"
+   ],
+   "source": "https://www.spotdraft.com/about-us"
+  },
+  {
+   "id": 1011,
+   "company_slug": "spotdraft",
+   "name": "Madhav Bhagat",
+   "title": "Co-founder & CTO",
+   "bio": "Computer science graduate of Carnegie Mellon; previously at Microsoft and Google.",
+   "education": [
+    "Carnegie Mellon University"
+   ],
+   "companies": [
+    "Microsoft",
+    "Google"
+   ],
+   "source": "https://www.spotdraft.com/about-us"
+  },
+  {
+   "id": 1012,
+   "company_slug": "hasura",
+   "name": "Tanmai Gopal",
+   "title": "Co-founder & CEO",
+   "bio": "IIT Madras CSE dual degree (2012); ran a consulting firm before Hasura.",
+   "education": [
+    "IIT Madras"
+   ],
+   "companies": [],
+   "source": "https://acr.iitm.ac.in/shri-tanmai-gopal-dd-cs-12-head-engineering-co-founder-hasura-core-tech-startup/"
+  },
+  {
+   "id": 1013,
+   "company_slug": "hasura",
+   "name": "Rajoshi Ghosh",
+   "title": "Co-founder & COO",
+   "bio": "Co-founded Hasura with Tanmai Gopal after they met through a common friend.",
+   "education": [],
+   "companies": [],
+   "source": "https://yourstory.com/2016/10/hasura-tech30/"
+  },
+  {
+   "id": 1014,
+   "company_slug": "appsmith",
+   "name": "Abhishek Nayak",
+   "title": "Co-founder & CEO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.appsmith.com/team"
+  },
+  {
+   "id": 1015,
+   "company_slug": "appsmith",
+   "name": "Arpit Mohan",
+   "title": "Co-founder & CTO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.appsmith.com/team"
+  },
+  {
+   "id": 1016,
+   "company_slug": "appsmith",
+   "name": "Nikhil Nandagopal",
+   "title": "Co-founder & CPO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.appsmith.com/team"
+  },
+  {
+   "id": 1017,
+   "company_slug": "tooljet",
+   "name": "Navaneeth Padanna Kalathil",
+   "title": "Founder & CEO",
+   "bio": "Serial founder; previously co-founded MobioPush, acqui-hired by Freshworks in 2015. Started ToolJet in 2021.",
+   "education": [],
+   "companies": [
+    "MobioPush",
+    "Freshworks"
+   ],
+   "source": "https://www.starterstory.com/tooljet-breakdown"
+  },
+  {
+   "id": 1018,
+   "company_slug": "lambdatest",
+   "name": "Asad Khan",
+   "title": "Co-founder & CEO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.testmuai.com/"
+  },
+  {
+   "id": 1019,
+   "company_slug": "lambdatest",
+   "name": "Jay Singh",
+   "title": "Co-founder & Chief Customer Officer",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.testmuai.com/"
+  },
+  {
+   "id": 1020,
+   "company_slug": "lambdatest",
+   "name": "Mayank Bhola",
+   "title": "Co-founder & Head of Product",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.testmuai.com/"
+  },
+  {
+   "id": 1021,
+   "company_slug": "lambdatest",
+   "name": "Mudit Singh",
+   "title": "Co-founder & Head of Growth",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.testmuai.com/"
+  },
+  {
+   "id": 1022,
+   "company_slug": "atlan",
+   "name": "Prukalpa Sankar",
+   "title": "Co-founder & Co-CEO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://atlan.com/about/"
+  },
+  {
+   "id": 1023,
+   "company_slug": "atlan",
+   "name": "Varun Banka",
+   "title": "Co-founder & Co-CEO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://atlan.com/about/"
+  },
+  {
+   "id": 1024,
+   "company_slug": "juspay",
+   "name": "Vimal Kumar",
+   "title": "Co-founder & CEO",
+   "bio": "Grew up in Trichy; studied at College of Engineering Guindy, Chennai. Founded Juspay in 2012.",
+   "education": [
+    "College of Engineering Guindy"
+   ],
+   "companies": [],
+   "source": "https://startuptalky.com/vimal-kumar-success-story/"
+  },
+  {
+   "id": 1025,
+   "company_slug": "juspay",
+   "name": "Sheetal Lalwani",
+   "title": "Co-founder & COO",
+   "bio": "Co-founded Juspay in 2012.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.analyticsinsight.net/business/who-owns-juspay-founders-investors-and-growth-story"
+  },
+  {
+   "id": 1026,
+   "company_slug": "juspay",
+   "name": "Ramanathan R V",
+   "title": "Co-founder",
+   "bio": "Co-founded Juspay in 2012.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.analyticsinsight.net/business/who-owns-juspay-founders-investors-and-growth-story"
+  },
+  {
+   "id": 1027,
+   "company_slug": "dodo-payments",
+   "name": "Rishabh Goel",
+   "title": "Founder & CEO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://dodopayments.com/careers"
+  },
+  {
+   "id": 1028,
+   "company_slug": "dodo-payments",
+   "name": "Ayush Agarwal",
+   "title": "Founder & CPTO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://dodopayments.com/careers"
+  },
+  {
+   "id": 1029,
+   "company_slug": "smallcase",
+   "name": "Vasanth Kamath",
+   "title": "Co-founder & CEO",
+   "bio": "One of three IIT Kharagpur friends and hostel-mates who founded smallcase in 2015.",
+   "education": [
+    "IIT Kharagpur"
+   ],
+   "companies": [],
+   "source": "https://www.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+  },
+  {
+   "id": 1030,
+   "company_slug": "smallcase",
+   "name": "Anugrah Shrivastava",
+   "title": "Co-founder",
+   "bio": "IIT Kharagpur; co-founded smallcase in 2015.",
+   "education": [
+    "IIT Kharagpur"
+   ],
+   "companies": [],
+   "source": "https://www.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+  },
+  {
+   "id": 1031,
+   "company_slug": "smallcase",
+   "name": "Rohan Gupta",
+   "title": "Co-founder",
+   "bio": "IIT Kharagpur; co-founded smallcase in 2015.",
+   "education": [
+    "IIT Kharagpur"
+   ],
+   "companies": [],
+   "source": "https://www.entrepreneur.com/en-in/entrepreneurs/smallcase-is-a-new-way-of-investing-in-stock-market/345821"
+  },
+  {
+   "id": 1032,
+   "company_slug": "jar",
+   "name": "Misbah Ashraf",
+   "title": "Co-founder & CEO",
+   "bio": "From a Tier II town; started Jar in 2021 to make daily saving effortless.",
+   "education": [],
+   "companies": [],
+   "source": "https://techcrunch.com/2021/08/31/tribe-and-arkam-back-jar-app-to-help-millions-in-india-start-their-savings-journey"
+  },
+  {
+   "id": 1033,
+   "company_slug": "jar",
+   "name": "Nishchay AG",
+   "title": "Co-founder",
+   "bio": "Co-founded Jar in 2021; did early user research by talking to people in cafes.",
+   "education": [],
+   "companies": [],
+   "source": "https://yourstory.com/2023/01/turning-point-digital-gold-savings-app-jar"
+  },
+  {
+   "id": 1034,
+   "company_slug": "chargebee",
+   "name": "Krish Subramanian",
+   "title": "Co-founder & CEO",
+   "bio": "Two decades in technology; has grown Chargebee into a global revenue growth platform.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.chargebee.com/company/"
+  },
+  {
+   "id": 1035,
+   "company_slug": "chargebee",
+   "name": "Rajaraman Santhanam",
+   "title": "Co-founder & CPO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.chargebee.com/company/"
+  },
+  {
+   "id": 1036,
+   "company_slug": "chargebee",
+   "name": "Saravanan KP",
+   "title": "Co-founder & CTO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.chargebee.com/company/"
+  },
+  {
+   "id": 1037,
+   "company_slug": "kuku-fm",
+   "name": "Lal Chand Bisu",
+   "title": "Co-founder & CEO",
+   "bio": "IIT Jodhpur; earlier built ed-tech startup EasyPrep (acquired by Toppr) with his co-founders.",
+   "education": [
+    "IIT Jodhpur"
+   ],
+   "companies": [
+    "EasyPrep"
+   ],
+   "source": "https://inc42.com/company/kuku-fm/people/"
+  },
+  {
+   "id": 1038,
+   "company_slug": "kuku-fm",
+   "name": "Vinod Kumar Meena",
+   "title": "Co-founder",
+   "bio": "IIT Jodhpur; background in DevOps and backend engineering.",
+   "education": [
+    "IIT Jodhpur"
+   ],
+   "companies": [
+    "EasyPrep"
+   ],
+   "source": "https://inc42.com/company/kuku-fm/people/"
+  },
+  {
+   "id": 1039,
+   "company_slug": "kuku-fm",
+   "name": "Vikas Goyal",
+   "title": "Co-founder",
+   "bio": "IIT Jodhpur batchmate of Lal Chand Bisu.",
+   "education": [
+    "IIT Jodhpur"
+   ],
+   "companies": [
+    "EasyPrep"
+   ],
+   "source": "https://inc42.com/company/kuku-fm/people/"
+  },
+  {
+   "id": 1040,
+   "company_slug": "scaler",
+   "name": "Anshuman Singh",
+   "title": "Co-founder",
+   "bio": "IIIT Hyderabad; Technical Team Lead at Facebook (US, then London); two-time ACM ICPC World Finalist.",
+   "education": [
+    "IIIT Hyderabad"
+   ],
+   "companies": [
+    "Facebook"
+   ],
+   "source": "https://www.scaler.com/about"
+  },
+  {
+   "id": 1041,
+   "company_slug": "scaler",
+   "name": "Abhimanyu Saxena",
+   "title": "Co-founder",
+   "bio": "IIIT Hyderabad; led the team that designed Fab.com's front end.",
+   "education": [
+    "IIIT Hyderabad"
+   ],
+   "companies": [
+    "Fab.com"
+   ],
+   "source": "https://www.scaler.com/about"
+  },
+  {
+   "id": 1042,
+   "company_slug": "pixxel",
+   "name": "Awais Ahmed",
+   "title": "Founder & CEO",
+   "bio": "Founded Pixxel in February 2019.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.pixxel.space/team"
+  },
+  {
+   "id": 1043,
+   "company_slug": "pixxel",
+   "name": "Kshitij Khandelwal",
+   "title": "Founder & CTO",
+   "bio": "Co-founded Pixxel in 2019.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.pixxel.space/team"
+  },
+  {
+   "id": 1044,
+   "company_slug": "agnikul",
+   "name": "Srinath Ravichandran",
+   "title": "Co-founder & CEO",
+   "bio": "Started Agnikul in 2017 inside IIT Madras's incubator; builds 3D-printed rocket engines.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/shipping-containers-office-3d-printed-rocket-engine-chennai"
+  },
+  {
+   "id": 1045,
+   "company_slug": "agnikul",
+   "name": "Moin SPM",
+   "title": "Co-founder & COO",
+   "bio": "Aerospace engineer with an entrepreneurial background; co-founded Agnikul in 2017.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/shipping-containers-office-3d-printed-rocket-engine-chennai"
+  },
+  {
+   "id": 1046,
+   "company_slug": "unbox-robotics",
+   "name": "Pramod Ghadge",
+   "title": "Co-founder & CEO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.unboxrobotics.com/about-us"
+  },
+  {
+   "id": 1047,
+   "company_slug": "unbox-robotics",
+   "name": "Shahid Memon",
+   "title": "Co-founder & CTO",
+   "bio": "",
+   "education": [],
+   "companies": [],
+   "source": "https://www.unboxrobotics.com/about-us"
+  },
+  {
+   "id": 1048,
+   "company_slug": "postman",
+   "name": "Abhinav Asthana",
+   "title": "Co-founder & CEO",
+   "bio": "Started Postman as a side project to simplify API testing, then recruited two former colleagues to build the company.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.postman.com/company/about-postman/"
+  },
+  {
+   "id": 1049,
+   "company_slug": "postman",
+   "name": "Ankit Sobti",
+   "title": "Co-founder",
+   "bio": "One of the three founders who still lead Postman.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.postman.com/company/about-postman/"
+  },
+  {
+   "id": 1050,
+   "company_slug": "postman",
+   "name": "Abhijit Kane",
+   "title": "Co-founder",
+   "bio": "One of the three founders who still lead Postman.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.postman.com/company/about-postman/"
+  },
+  {
+   "id": 1051,
+   "company_slug": "zerodha",
+   "name": "Nithin Kamath",
+   "title": "Founder & CEO",
+   "bio": "Bootstrapped Zerodha in 2010 after a decade as a trader; sits on SEBI advisory committees.",
+   "education": [],
+   "companies": [],
+   "source": "https://zerodha.com/about"
+  },
+  {
+   "id": 1052,
+   "company_slug": "zerodha",
+   "name": "Nikhil Kamath",
+   "title": "Co-founder & CFO",
+   "bio": "Investor; heads financial planning at Zerodha.",
+   "education": [],
+   "companies": [],
+   "source": "https://zerodha.com/about"
+  },
+  {
+   "id": 1053,
+   "company_slug": "groww",
+   "name": "Lalit Keshre",
+   "title": "Co-founder & CEO",
+   "bio": "IIT Bombay; at Flipkart he founded and led Flipkart Quick and helped launch Flipkart Marketplace.",
+   "education": [
+    "IIT Bombay"
+   ],
+   "companies": [
+    "Flipkart"
+   ],
+   "source": "https://groww.in/blog/about-groww-founders-journey-investors-and-more"
+  },
+  {
+   "id": 1054,
+   "company_slug": "groww",
+   "name": "Harsh Jain",
+   "title": "Co-founder & COO",
+   "bio": "B.Tech + M.Tech IIT Delhi, MBA UCLA; product manager at Flipkart before Groww.",
+   "education": [
+    "IIT Delhi",
+    "UCLA"
+   ],
+   "companies": [
+    "Flipkart"
+   ],
+   "source": "https://groww.in/blog/about-groww-founders-journey-investors-and-more"
+  },
+  {
+   "id": 1055,
+   "company_slug": "groww",
+   "name": "Neeraj Singh",
+   "title": "Co-founder & CTO",
+   "bio": "BE in IT from ITM Gwalior; PG Diploma in Advanced Computing from CDAC.",
+   "education": [
+    "ITM Gwalior",
+    "CDAC"
+   ],
+   "companies": [],
+   "source": "https://groww.in/blog/about-groww-founders-journey-investors-and-more"
+  },
+  {
+   "id": 1056,
+   "company_slug": "groww",
+   "name": "Ishan Bansal",
+   "title": "Co-founder & CFO",
+   "bio": "Handled corporate development at Flipkart before Groww.",
+   "education": [],
+   "companies": [
+    "Flipkart"
+   ],
+   "source": "https://groww.in/blog/about-groww-founders-journey-investors-and-more"
+  },
+  {
+   "id": 1057,
+   "company_slug": "rapido",
+   "name": "Aravind Sanka",
+   "title": "Co-founder",
+   "bio": "One of Rapido's three founders.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.rapido.bike/About"
+  },
+  {
+   "id": 1058,
+   "company_slug": "rapido",
+   "name": "Pavan Guntupalli",
+   "title": "Co-founder",
+   "bio": "One of Rapido's three founders.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.rapido.bike/About"
+  },
+  {
+   "id": 1059,
+   "company_slug": "rapido",
+   "name": "Rishikesh S R",
+   "title": "Co-founder",
+   "bio": "One of Rapido's three founders.",
+   "education": [],
+   "companies": [],
+   "source": "https://www.rapido.bike/About"
+  },
+  {
+   "id": 1060,
+   "company_slug": "browserstack",
+   "name": "Ritesh Arora",
+   "title": "Co-founder & CEO",
+   "bio": "IIT Bombay; co-founded BrowserStack in 2011 after hitting the cross-browser testing problem in an earlier venture.",
+   "education": [
+    "IIT Bombay"
+   ],
+   "companies": [],
+   "source": "https://www.browserstack.com/company/leadership/ritesh-arora"
+  },
+  {
+   "id": 1061,
+   "company_slug": "browserstack",
+   "name": "Nakul Aggarwal",
+   "title": "Co-founder & CTO",
+   "bio": "IIT Bombay; serial entrepreneur who heads BrowserStack's technology strategy.",
+   "education": [
+    "IIT Bombay"
+   ],
+   "companies": [],
+   "source": "https://www.browserstack.com/company/leadership/nakul-aggarwal"
+  },
+  {
+   "id": 1062,
+   "company_slug": "skyroot",
+   "name": "Pawan Kumar Chandana",
+   "title": "Co-founder & CEO",
+   "bio": "Space scientist turned entrepreneur; co-founded Skyroot in 2018.",
+   "education": [],
+   "companies": [],
+   "source": "https://skyroot.in/about-skyroot"
+  },
+  {
+   "id": 1063,
+   "company_slug": "skyroot",
+   "name": "Naga Bharath Daka",
+   "title": "Co-founder & CTO",
+   "bio": "Space scientist turned entrepreneur; co-founded Skyroot in 2018.",
+   "education": [],
+   "companies": [],
+   "source": "https://skyroot.in/about-skyroot"
+  }
+ ]
+}
