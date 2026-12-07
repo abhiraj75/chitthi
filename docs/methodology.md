@@ -67,7 +67,7 @@ I built the thinnest end-to-end flow first (template emails, a test inbox), then
 
 | Approach | Cost per 1,000 |
 |---|---|
-| **This pipeline** (a VPS with port 25 open, ~$5/month) | **≈ $1** |
+| **This pipeline** (a small VPS with port 25 open, ~$5/month, about $0.007/hour). The 123-founder sample took a few minutes, so 1,000 take under an hour | **≈ 1 cent of compute; under $1** with margin for retries and a fresh IP if one gets blocklisted |
 | + a paid resolver for the ~50% catch-alls | ≈ $10–15 |
 | Hunter.io / Apollo | ≈ $20–25 |
 
@@ -137,7 +137,7 @@ Browser ──► Next.js 16 (server components + server actions)
 |---|---|
 | Running it locally | **₹0**: local model, SQLite, free test inbox |
 | Hosted demo | **₹0**: Render free plus a free API tier |
-| Email finding | ≈ $1 per 1,000 founders, paid once, not per user |
+| Email finding | Under $1 per 1,000 founders (about 1 cent of compute), paid once, not per user |
 | At 10k users (~100k drafts/month) | ~$10–20/month for a VPS, plus a few dollars of open-model API usage (~55M tokens) |
 
 ## Limitations and trade-offs
