@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { companies, DEFAULT_TEMPLATES, emailGuess, getProfile, people, person } from "@/lib/db";
 import { fromTemplate, vars } from "@/lib/email";
-import { norm, score, type Profile } from "@/lib/match";
+import { norm, rank, score, type Profile } from "@/lib/match";
 import { pins } from "@/lib/cities";
 import india from "@/data/india.json";
 import { CollegeDemo, type CollegeGroup } from "@/app/_components/college-demo";
@@ -43,11 +43,14 @@ async function Landing() {
   const letter = fromTemplate(DEFAULT_TEMPLATES[0], vars(SAMPLE, f, m.reasons));
   const verified = all.filter((p) => emailGuess(p.id)?.confidence === "verified").length;
   const map = pins(companies());
+  const top = rank(SAMPLE, all).slice(0, 5);
   const cta = me ? "/dashboard" : "/onboarding";
 
   return (
     <div className="overflow-x-hidden">
       <LandingMotion />
+      {/* Before paint: a visitor who saw the envelope this session doesn't see it flash again. */}
+      <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("chitthi-intro"))document.getElementById("intro").style.display="none"}catch(e){}` }} />
 
       <section className="relative bg-peacock text-haldi">
         <div className="band" aria-hidden />
@@ -95,6 +98,30 @@ async function Landing() {
         <p className="display mx-auto max-w-[1200px] px-6 py-10 text-[clamp(24px,3vw,38px)] leading-snug text-aubergine">
           {companies().length} Indian startups, {all.length} founders, and {verified} work emails confirmed by the company&rsquo;s own mail server.
         </p>
+      </section>
+
+      <section className="mx-auto max-w-[1200px] px-6 py-20">
+        <h2 className="display text-[clamp(32px,4vw,52px)] leading-tight">Your CV in, a ranked list out</h2>
+        <div className="band-underline" aria-hidden />
+        <p className="lede mt-4 mb-10">What {SAMPLE.name.split(" ")[0]}, the sample student above, sees: founders ranked by what they share with her, and why each one is there.</p>
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_2fr]">
+          <div className="letter ruled p-6">
+            <p className="font-bold text-aubergine">{SAMPLE.name.split(" ")[0]}&rsquo;s CV</p>
+            <p className="mt-1 text-sm text-ink-soft">{SAMPLE.role}, {SAMPLE.about}.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[...SAMPLE.education, ...SAMPLE.skills, ...SAMPLE.interests].map((x) => <span key={x} className="sticker s-plain">{x}</span>)}
+            </div>
+          </div>
+          <ol className="grid gap-3">
+            {top.map((p, i) => (
+              <li key={p.id} className="panel flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+                <span className="display w-8 text-3xl leading-none text-rani">{i + 1}</span>
+                <span className="min-w-[180px] flex-1"><b className="text-aubergine">{p.name}</b><span className="block text-sm text-ink-soft">{p.title}, {p.company.name}</span></span>
+                <span className="flex flex-wrap gap-1.5">{p.match.reasons.slice(0, 3).map((r) => <Reason key={r} r={r} short />)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 py-20">
