@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rank, same, sizeBand, type Person, type Profile } from "./match.ts";
+import { rank, same, score, sizeBand, type Person, type Profile } from "./match.ts";
 
 const co = (slug: string, tags: string[], team_size = 10) => ({
   slug, name: slug, website: "", domain: "", one_liner: "", description: "", location: "", batch: "",
@@ -47,4 +47,14 @@ test("a project in the company's field adds one point and a reason; none changes
   assert.deepEqual(after[0].match.reasons, ["Your project PaySplit is in Payments, like c1"]);
   assert.equal(after[0].match.score, before[0].score + 1);
   assert.deepEqual(after[1].match, before[1]); // unrelated company: untouched
+});
+
+test("a college that shrinks to one word must match exactly, not sit inside an address", () => {
+  const me = { name: "A", email: "", role: "", about: "", companies: [], skills: [], interests: [], stage: "any" as const };
+  const f = { name: "Vimal R", education: ["University of Delhi"], companies: [], bio: "",
+    company: { name: "X", tags: [], one_liner: "", description: "", team_size: 0, hiring: false } } as unknown as Person;
+  assert.equal(score({ ...me, education: ["Air Force Bal Bharati School, Lodhi Road, New Delhi"] }, f).reasons.length, 0);
+  assert.match(score({ ...me, education: ["Delhi University"] }, f).reasons[0], /both studied at University of Delhi/);
+  const g = { ...f, education: ["IIT Bombay"] } as Person;
+  assert.match(score({ ...me, education: ["Indian Institute of Technology Bombay"] }, g).reasons[0], /both studied/);
 });

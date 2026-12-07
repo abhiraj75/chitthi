@@ -60,6 +60,9 @@ export function same(a: string, b: string): boolean {
 }
 
 const hit = (list: string[], v: string) => list.find((x) => same(x, v));
+// Colleges are stricter: "University of Delhi" normalises to just "delhi", which would sit inside
+// "Air Force Bal Bharati School, New Delhi". A name that's one word after normalising must match exactly.
+const sameCollege = (a: string, b: string) => { const x = norm(a), y = norm(b); return x.includes(" ") && y.includes(" ") ? same(a, b) : x === y; };
 
 export function score(p: Profile, f: Person): Match {
   const c = f.company;
@@ -67,7 +70,7 @@ export function score(p: Profile, f: Person): Match {
   const reasons: string[] = [];
   let s = 0;
 
-  for (const e of f.education) if (hit(p.education, e)) { s += 3; reasons.push(`You and ${first} both studied at ${e}`); }
+  for (const e of f.education) if (p.education.some((x) => sameCollege(x, e))) { s += 3; reasons.push(`You and ${first} both studied at ${e}`); }
   for (const co of f.companies) if (hit(p.companies, co)) { s += 3; reasons.push(`You both worked at ${co}`); }
   if (hit(p.companies, c.name)) { s += 3; reasons.push(`You've worked at ${c.name} before`); }
 
