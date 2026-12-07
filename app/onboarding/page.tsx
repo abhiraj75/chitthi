@@ -46,6 +46,12 @@ async function Onboarding({ searchParams }: { searchParams: SP }) {
                 <h1 className="h1 text-[40px]">Start with your CV</h1>
                 <p className="lede mt-2">We read your colleges, past companies, skills and sectors, and match them against founders. You can fix anything we get wrong on the right.</p>
               </div>
+              {facts > 0 && (
+                <label className="flex items-center gap-2 text-sm font-semibold">
+                  <input type="checkbox" name="replace" value="1" defaultChecked={!!sp.replace} className="accent-rani" />
+                  This is a different CV: replace the colleges, companies, skills and projects on the right
+                </label>
+              )}
               <CvFile />
               <div>
                 <label className="label" htmlFor="cvtext">Or paste it</label>

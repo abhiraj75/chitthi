@@ -3,11 +3,11 @@ import { redirect } from "next/navigation";
 import {
   addJob, addMeeting, addMessage, advance, cancelJob, deleteMessage, EMPTY, emailGuess, getMessage, getProfile, getTemplate,
   lastSent, logEvent, messagesByStatus, person, saveNotes, saveProfile, saveSettings, saveTemplate, setStage, STAGES,
-  updateMeeting, updateMessage, getMeeting, type MessageKind, type Stage,
+  updateMeeting, updateMessage, getMeeting, getWhy, saveWhy, type MessageKind, type Stage,
 } from "@/lib/db";
 import { extractFacts, fallbackFacts, pdfText, projectVocab } from "@/lib/extract";
 import { mergeProjects, parseProject } from "@/lib/projects";
-import { draftFollowUp, draftOutreach, draftThankYou } from "@/lib/email";
+import { draftFollowUp, draftOutreach, draftThankYou, TONES } from "@/lib/email";
 import { deliver, runJob } from "@/lib/scheduler";
 import { istDay, slots } from "@/lib/schedule";
 import { score, type Profile } from "@/lib/match";
@@ -35,12 +35,13 @@ export const importCv = scoped(async (form: FormData) => {
     : { text: str(form.get("cvtext")), links: [] };
   if (!text) redirect("/onboarding?step=1&error=" + encodeURIComponent("Upload a PDF or paste your CV text to continue."));
   const { via, ...facts } = await extractFacts(text, links);
-  const cur = me();
+  // A different CV replaces what the last one gave; otherwise (a second source, like a LinkedIn About) it adds to it.
+  const cur = me(), base = form.get("replace") ? { ...cur, education: [], companies: [], skills: [], projects: [] } : cur;
   saveProfile({
-    ...cur, name: cur.name || facts.name, email: cur.email || facts.email,
-    education: uniq([...cur.education, ...facts.education]), companies: uniq([...cur.companies, ...facts.companies]),
-    skills: uniq([...cur.skills, ...facts.skills]), interests: uniq([...cur.interests, ...facts.interests]),
-    projects: mergeProjects(cur.projects ?? [], facts.projects),
+    ...base, name: cur.name || facts.name, email: cur.email || facts.email,
+    education: uniq([...base.education, ...facts.education]), companies: uniq([...base.companies, ...facts.companies]),
+    skills: uniq([...base.skills, ...facts.skills]), interests: uniq([...cur.interests, ...facts.interests]),
+    projects: mergeProjects(base.projects ?? [], facts.projects),
   });
   redirect(`/onboarding?step=2&read=${via}`);
 });
@@ -131,7 +132,7 @@ export const cancelBatch = scoped(async (form: FormData) => {
 export const draftOne = scoped(async (form: FormData) => {
   const id = num(form.get("id")), p = person(id), m = me();
   if (!p) redirect("/people");
-  const d = await draftOutreach(m, p, score(m, p).reasons, getTemplate("outreach"));
+  const d = await draftOutreach(m, p, score(m, p).reasons, getTemplate("outreach"), getWhy(id));
   const msg = addMessage({ founder_id: id, kind: "outreach", subject: d.subject, body: d.body, via: d.via, address_confirmed: emailGuess(id)?.confidence === "verified" ? 1 : 0 });
   advance(id, "drafted", "Email drafted");
   redirect(`/messages?focus=${msg}`);
@@ -174,15 +175,20 @@ export const approveDraft = scoped(async (form: FormData) => {
   redirect("/messages?approved=1");
 });
 
-export const rewriteDraft = scoped(async (form: FormData) => {
+// The form carries the current tone. Rewrite moves to the next one; "Add to email" keeps it and adds the "why them" line.
+export const rewriteDraft = scoped(async (form: FormData) => redraft(form, 1));
+export const addWhy = scoped(async (form: FormData) => redraft(form, 0));
+async function redraft(form: FormData, step: number) {
   const id = num(form.get("id")), m = getMessage(id), p = m && person(m.founder_id), who = me();
   if (!m || !p) redirect("/messages");
-  const d = m.kind === "outreach" ? await draftOutreach(who, p, score(who, p).reasons, getTemplate("outreach"))
+  const tone = (num(form.get("tone")) + step) % TONES.length;
+  if (form.has("why")) saveWhy(p.id, str(form.get("why")));
+  const d = m.kind === "outreach" ? await draftOutreach(who, p, score(who, p).reasons, getTemplate("outreach"), getWhy(p.id), tone)
     : m.kind === "follow_up" ? { ...draftFollowUp(who, p, lastSent(p.id) ?? m, getTemplate("follow_up")), via: "template" }
     : { ...draftThankYou(who, p, getTemplate("thank_you")), via: "template" };
   updateMessage(id, { subject: d.subject, body: d.body, via: d.via });
-  redirect(`/messages?focus=${id}&rewritten=1`);
-});
+  redirect(`/messages?focus=${id}&rewritten=1&tone=${tone}`);
+}
 
 export const deleteDraft = scoped(async (form: FormData) => {
   const id = num(form.get("id")), m = getMessage(id);

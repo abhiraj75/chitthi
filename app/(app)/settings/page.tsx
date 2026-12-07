@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { companies, EMPTY, founders, getProfile, getSettings, getTemplate, type MessageKind } from "@/lib/db";
 import { sendingVia, testRecipient } from "@/lib/email";
 import { formatProject } from "@/lib/projects";
@@ -32,7 +33,10 @@ async function Settings({ searchParams }: { searchParams: SP }) {
       <Flash sp={sp} ok={{ saved: "Saved." }} />
       <div className="max-w-3xl space-y-8">
         <section id="profile" className="panel p-5">
-          <h2 className="display text-2xl">Your profile</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="display text-2xl">Your profile</h2>
+            <Link href="/onboarding?step=1&replace=1" className="btn-ghost">Upload a new CV</Link>
+          </div>
           <p className="mb-4 text-sm text-ink-soft">Ranking and emails use only these facts.</p>
           <form action={saveProfileAction} className="grid gap-4 sm:grid-cols-2">
             {field("name", "Name")}{field("email", "Your email (test sends go here)")}{field("role", "Role you want")}

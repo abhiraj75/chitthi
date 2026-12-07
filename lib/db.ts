@@ -47,7 +47,7 @@ export type Message = {
   id: number; founder_id: number; kind: MessageKind; subject: string; body: string; status: MessageStatus; via: string;
   address_confirmed: number; scheduled_at: string | null; sent_at: string | null; preview_url: string | null; error: string | null; created_at: string;
 };
-export type Contact = { founder_id: number; stage: Stage; notes: string; updated_at: string };
+export type Contact = { founder_id: number; stage: Stage; notes: string; why?: string; updated_at: string };
 export type Meeting = { id: number; founder_id: number; starts_at: string; status: "confirmed" | "completed" | "no_show" | "cancelled"; notes: string };
 export type Event = { id: number; founder_id: number; at: string; type: string; detail: string };
 export type Settings = { days: number[]; start: string; end: string; cap: number }; // days: 0 = Sunday, times in IST
@@ -56,7 +56,7 @@ export type Job = { id: number; total: number; done: number; cancelled: number; 
 
 export const DEFAULT_SETTINGS: Settings = { days: [2, 3, 4], start: "10:00", end: "14:00", cap: 15 };
 export const DEFAULT_TEMPLATES: Template[] = [
-  { kind: "outreach", subject: "{hook}{role} at {company}", body: "Hi {first_name},\n\n{opener}\n\nI'm {my_name}{about}.{skills} {why}I'd love to help {company} as {role_with_article}.\n\n{project}Would you be open to a 15-minute chat this week?\n\nThanks,\n{my_name}" },
+  { kind: "outreach", subject: "{hook}{role} at {company}", body: "Hi {first_name},\n\n{opener}{note}{path}\n\nI'm {my_name}{about}.{skills} {why}I'd love to help {company} as {role_with_article}.\n\n{project}Would you be open to a 15-minute chat this week?\n\nThanks,\n{my_name}" },
   { kind: "follow_up", subject: "Re: {last_subject}", body: "Hi {first_name},\n\nFollowing up on my note from {sent_ago}. I know your inbox is busy, so just bumping this up in case it got buried.\n\nStill keen to learn how {company} is building, and happy to keep it to 15 minutes whenever suits you.\n\nThanks,\n{my_name}" },
   { kind: "thank_you", subject: "Thank you, {first_name}", body: "Hi {first_name},\n\nThank you for making time to chat. I really appreciated hearing how {company} works.\n\nI'll keep you posted on how things go, and I'd be glad to help {company} however I can.\n\nBest,\n{my_name}" },
 ];
@@ -98,6 +98,9 @@ function open(file: string) {
       CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, total INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0,
         cancelled INTEGER NOT NULL DEFAULT 0, ids TEXT NOT NULL, created_at TEXT NOT NULL, finished_at TEXT);`);
+  // Added later: the user's own one-line "why them" for a founder, used by every draft to them.
+  if (!(d.prepare("PRAGMA table_info(contacts)").all() as { name: string }[]).some((c) => c.name === "why"))
+    d.exec("ALTER TABLE contacts ADD COLUMN why TEXT NOT NULL DEFAULT ''");
   return d;
 }
 const now = () => new Date().toISOString();
@@ -120,6 +123,8 @@ export function saveProfile(p: Profile) {
 }
 
 // ---------- pipeline ----------
+export const getWhy = (id: number) => (db().prepare("SELECT why FROM contacts WHERE founder_id = ?").get(id) as { why: string } | undefined)?.why ?? "";
+export const saveWhy = (id: number, why: string) => db().prepare("UPDATE contacts SET why = ? WHERE founder_id = ?").run(why.slice(0, 200), id);
 export const getContact = (id: number) => (db().prepare("SELECT * FROM contacts WHERE founder_id = ?").get(id) as Contact | undefined) ?? null;
 export const allContacts = () => db().prepare("SELECT * FROM contacts ORDER BY updated_at DESC").all() as Contact[];
 

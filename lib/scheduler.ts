@@ -1,7 +1,7 @@
 // Background sender: every 30 s, delivers scheduled emails that are due (test mode: to you).
 // Also runs batch drafting jobs. Both live in the one Node process (started from instrumentation.ts).
 import {
-  advance, bumpJob, emailGuess, EMPTY, finishJob, getJob, getProfile, getTemplate, logEvent, messagesByStatus, runningJob,
+  advance, bumpJob, getWhy, emailGuess, EMPTY, finishJob, getJob, getProfile, getTemplate, logEvent, messagesByStatus, runningJob,
   addMessage, closeWorkspace, person, updateMessage, type Message,
 } from "./db";
 import { DEMO, eachWorkspace, sweep } from "./workspace";
@@ -58,7 +58,7 @@ export async function runJob(jobId: number) {
     if (getJob(jobId)?.cancelled) break;
     const p = person(id);
     if (p) {
-      const d = await draftOutreach(me, p, score(me, p).reasons, t);
+      const d = await draftOutreach(me, p, score(me, p).reasons, t, getWhy(id));
       addMessage({ founder_id: id, kind: "outreach", subject: d.subject, body: d.body, via: d.via, address_confirmed: emailGuess(id)?.confidence === "verified" ? 1 : 0 });
       advance(id, "drafted", "Email drafted");
     }

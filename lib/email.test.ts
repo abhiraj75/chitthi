@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fromTemplate, vars } from "./email.ts";
+import { fromTemplate, TONES, vars } from "./email.ts";
 import type { Person, Profile } from "./match.ts";
 
 const me: Profile = { name: "Asha", email: "", role: "ML engineer", about: "", education: [], companies: [], skills: [], interests: [], stage: "any" };
-const f = { name: "Ravi K", company: { name: "Acme", one_liner: "Payments for kirana stores", tags: [] } } as unknown as Person;
+const f = { name: "Ravi K", companies: [], company: { name: "Acme", one_liner: "Payments for kirana stores", tags: [] } } as unknown as Person;
 
 test("template wording: articles, role casing, sector line from the matcher's reason", () => {
   assert.equal(vars(me, f, []).role_with_article, "an ML engineer");
@@ -24,4 +24,16 @@ test("{project}: the matched project with its link; no project, no change", () =
   assert.equal(vars(me, f, reason).project, ""); // no projects at all
   const t = { kind: "outreach" as const, subject: "Hi", body: "I'd love to help {company}.\n\n{project}Would you be open to a chat?" };
   assert.equal(fromTemplate(t, vars(me, f, [])).body, "I'd love to help Acme.\n\nWould you be open to a chat?"); // same as before {project} existed
+});
+
+test("the founder's path, your own 'why them' line, and tones that say the same facts differently", () => {
+  const g = { ...f, companies: ["Acme", "Flipkart", "Google"] } as Person;
+  assert.equal(vars(me, g, []).path, " I noticed you were at Flipkart and Google before Acme."); // not the current company
+  assert.equal(vars({ ...me, companies: ["Google"] }, g, []).path, " I noticed you were at Flipkart before Acme."); // shared ones are the opener's job
+  assert.equal(vars(me, f, []).path, "");
+  assert.equal(vars(me, f, [], "  i've used acme at our college fest. ").note, " I've used acme at our college fest.");
+  assert.equal(vars(me, f, []).note, "");
+  const bodies = TONES.slice(1).map((x) => fromTemplate({ kind: "outreach", ...x.t! }, vars(me, g, [], "I use Acme daily")).body);
+  assert.equal(new Set(bodies).size, bodies.length);
+  for (const b of bodies) assert.match(b, /^Hi Ravi,[\s\S]*I use Acme daily\./);
 });

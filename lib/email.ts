@@ -5,7 +5,7 @@
 import nodemailer from "nodemailer";
 import { llmJson } from "./llm.ts";
 import { currentWorkspace, DEMO, demoInbox } from "./workspace.ts";
-import type { Person, Profile } from "./match.ts";
+import { same, type Person, type Profile } from "./match.ts";
 import type { Message, Template } from "./db.ts";
 
 export type Draft = { subject: string; body: string };
@@ -28,8 +28,21 @@ function hook(reasons: string[]) {
   return "";
 }
 
-export function vars(me: Profile, f: Person, reasons: string[]): Record<string, string> {
+/** Rewrite moves through these. 0 is the user's own outreach template; the others say the same facts differently. */
+export const TONES: { name: string; t?: Pick<Template, "subject" | "body"> }[] = [
+  { name: "Standard" },
+  { name: "Short", t: { subject: "{hook}{role} at {company}?", body: "Hi {first_name},\n\n{opener}{note} I'm {my_name}, and I'd love to join {company} as {role_with_article}.\n\n{project}Open to a quick chat this week?\n\n{my_name}" } },
+  { name: "Story", t: { subject: "{hook}Why {company}", body: "Hi {first_name},\n\n{project}{opener}{note}{path}\n\nA bit about me: I'm {my_name}{about}.{skills} {why}I'd love to bring that to {company} as {role_with_article}.\n\nCould we find 15 minutes this week?\n\nBest,\n{my_name}" } },
+];
+
+const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
+
+/** `note`: the user's own "why them" line for this founder, used as written. */
+export function vars(me: Profile, f: Person, reasons: string[], note = ""): Record<string, string> {
   const c = f.company;
+  // The founder's own path, from their sourced background: companies before this one that you don't share (shared ones are the opener).
+  const before = f.companies.filter((x) => !same(x, c.name) && !me.companies.some((m) => same(m, x))).slice(0, 2);
+  const n = note.trim().replace(/[.\s]+$/, "");
   const shared = reasons.find((r) => /both|worked at/.test(r));
   const sector = reasons.map((r) => r.match(/works in ([^,]+?)(?:,|, which| which)/)?.[1]).find(Boolean); // same fact the matcher found
   // The project the matcher picked for this company, own paragraph, link on its own so mail apps can click it.
@@ -44,23 +57,28 @@ export function vars(me: Profile, f: Person, reasons: string[]): Record<string, 
     about: me.about ? `, ${me.about.replace(/\.$/, "")}` : "",
     skills: me.skills.length ? ` I mostly work with ${me.skills.slice(0, 3).join(", ")}.` : "",
     why: sector ? `${sector} is exactly the space I want to build in, and ` : "",
+    path: before.length ? ` I noticed you were at ${and(before)} before ${c.name}.` : "",
+    note: n ? ` ${n[0].toUpperCase()}${n.slice(1)}.` : "",
     project: proj ? `Something I built that's close to what you do: ${proj.name}${proj.about ? `, ${proj.about}` : ""}${proj.link ? `\n${proj.link}` : "."}\n\n` : "",
   };
 }
 
 export function fromTemplate(t: Template, v: Record<string, string>): Draft {
-  return { subject: fill(t.subject, v).trim(), body: fill(t.body, v).replace(/ {2,}/g, " ").trim() };
+  const subject = fill(t.subject, v).trim();
+  return { subject: subject.charAt(0).toUpperCase() + subject.slice(1), body: fill(t.body, v).replace(/ {2,}/g, " ").trim() };
 }
 
 // DRAFTS=template skips the model for drafting. Small CPU-only models (the hosted demo) read CVs well but
 // drift when writing, so there the grounded templates write; a 7B+ model on your laptop drafts well.
-export async function draftOutreach(me: Profile, f: Person, reasons: string[], t: Template): Promise<Draft & { via: "llm" | "template" }> {
-  const project = vars(me, f, reasons).project.trim();
+export async function draftOutreach(me: Profile, f: Person, reasons: string[], t: Template, note = "", tone = 0): Promise<Draft & { via: "llm" | "template" }> {
+  const v = vars(me, f, reasons, note), project = v.project.trim(), alt = TONES[tone]?.t;
+  if (alt) return { ...fromTemplate({ ...t, ...alt }, v), via: "template" }; // other tones are templates on any setup
   const ai = process.env.DRAFTS === "template" ? null : await llmJson<Draft>(`Write a short cold email (under 110 words) from a job seeker to a startup founder.
 Use ONLY these facts. Do not invent anything else: no compliments, admiration, metrics, feelings or shared history that is not listed.
 
 Sender: ${me.name}. Looking for: ${me.role}. About: ${me.about}. Skills: ${me.skills.join(", ")}.${me.extras ? ` Outside work: ${me.extras}.` : ""}
-Founder: ${f.name}, ${f.title} at ${f.company.name}. Company: ${f.company.one_liner}.
+Founder: ${f.name}, ${f.title} at ${f.company.name}. Company: ${f.company.one_liner}.${f.companies.length ? ` Founder's earlier companies: ${f.companies.join(", ")}.` : ""}${note.trim() ? `
+Why the sender picked this company, in their own words (include it, as written): ${note.trim()}` : ""}
 What they have in common (lead with the strongest one): ${reasons.join("; ") || "none, so lead with genuine interest in the company"}.${project ? `
 Relevant project (mention it once; give its link exactly as written): ${project}` : ""}
 
@@ -69,7 +87,7 @@ Tone: warm, direct, specific, no flattery. Sound like a person, not a list: ment
 Sign off with the sender's name.
 Reply as JSON: {"subject": "...", "body": "..."}`);
   if (ai?.subject && ai?.body) return { subject: ai.subject, body: ai.body, via: "llm" };
-  return { ...fromTemplate(t, vars(me, f, reasons)), via: "template" };
+  return { ...fromTemplate(t, v), via: "template" };
 }
 
 export function draftFollowUp(me: Profile, f: Person, last: Message, t: Template): Draft {

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { emailGuess, EMPTY, getMessage, getProfile, messagesByStatus, person, type Message } from "@/lib/db";
+import { emailGuess, EMPTY, getMessage, getProfile, getWhy, messagesByStatus, person, type Message } from "@/lib/db";
+import { TONES } from "@/lib/email";
 import { score } from "@/lib/match";
-import { approveDraft, deleteDraft, rewriteDraft, saveDraft, sendNow, unschedule } from "../../actions";
+import { addWhy, approveDraft, deleteDraft, rewriteDraft, saveDraft, sendNow, unschedule } from "../../actions";
 import { Celebrate, Submit } from "@/app/_components/client";
 import { ago, Avatar, EmailBadge, Empty, Flash, ist, one, PageHead, Reason, type SP } from "@/app/_components/ui";
 import { scoped } from "@/app/scoped";
@@ -22,23 +23,24 @@ async function Messages({ searchParams }: { searchParams: SP }) {
       <PageHead title="Messages" lede="Review every draft, then send on a schedule. In test mode every email lands in your own inbox.">
         {approved.length > 0 && <Link href="/messages/schedule" className="btn-send">Schedule {approved.length} approved</Link>}
       </PageHead>
-      <Flash sp={sp} ok={{ approved: "Approved.", saved: "Draft saved.", rewritten: "Rewritten from the same facts.", scheduled: "Scheduled. They go out in your sending window." }} />
+      <Flash sp={sp} ok={{ approved: "Approved.", saved: "Draft saved.", rewritten: "Rewritten from the same facts, in a new tone.", scheduled: "Scheduled. They go out in your sending window." }} />
       {sp.scheduled && <Celebrate />}
       <nav className="mb-5 flex gap-1" aria-label="Message folders">
         {tabs.map(([k, l, n]) => <Link key={k} href={`/messages?tab=${k}`} aria-current={tab === k ? "page" : undefined} className="tab">{l} <span className="tabular-nums opacity-70">{n}</span></Link>)}
       </nav>
-      {tab === "drafts" && <Review drafts={drafts} focus={focus?.status === "draft" ? focus : drafts[0]} approved={approved.length} />}
+      {tab === "drafts" && <Review drafts={drafts} focus={focus?.status === "draft" ? focus : drafts[0]} approved={approved.length} tone={focus?.status === "draft" ? Number(one(sp.tone)) || 0 : 0} />}
       {tab === "scheduled" && <Scheduled rows={scheduled} />}
       {tab === "sent" && <Sent rows={sent} />}
     </>
   );
 }
 
-function Review({ drafts, focus, approved }: { drafts: Message[]; focus?: Message; approved: number }) {
+function Review({ drafts, focus, approved, tone: t }: { drafts: Message[]; focus?: Message; approved: number; tone: number }) {
   if (!focus) return approved
     ? <Empty title="Every draft is reviewed" href="/messages/schedule" cta={`Schedule ${approved} approved`}>Pick the days and hours they go out.</Empty>
     : <Empty title="No drafts to review" href="/people" cta="Choose people">Select people on the People page and draft emails for them.</Empty>;
   const i = drafts.findIndex((d) => d.id === focus.id), p = person(focus.founder_id)!, g = emailGuess(p.id);
+  const tone = t % TONES.length, nextTone = (tone + 1) % TONES.length, outreach = focus.kind === "outreach";
   const m = score(getProfile() ?? EMPTY, p), next = drafts[(i + 1) % drafts.length], prev = drafts[(i - 1 + drafts.length) % drafts.length];
 
   return (
@@ -47,6 +49,7 @@ function Review({ drafts, focus, approved }: { drafts: Message[]; focus?: Messag
         <div className="band" aria-hidden />
         <div className="space-y-3 p-5">
         <input type="hidden" name="id" value={focus.id} />
+        <input type="hidden" name="tone" value={tone} />
         <div className="flex items-center justify-between text-sm">
           <span className="display text-2xl tabular-nums">{i + 1} <span className="text-ink-soft">of {drafts.length}</span></span>
           <span className="flex gap-1">
@@ -57,7 +60,17 @@ function Review({ drafts, focus, approved }: { drafts: Message[]; focus?: Messag
           <span className="block text-xs text-ink-soft">Test mode: this goes to your own inbox, with the founder&rsquo;s address in the subject.</span></div>
         <div><label className="label" htmlFor="subject">Subject</label><input id="subject" name="subject" defaultValue={focus.subject} className="input" /></div>
         <div><label className="label" htmlFor="body">{KIND[focus.kind]}</label><textarea id="body" name="body" defaultValue={focus.body} rows={14} className="input leading-relaxed" /></div>
-        <p className="text-xs text-ink-soft">Written by {focus.via === "llm" ? "the model" : "your template"} from the facts on the right.</p>
+        <p className="text-xs text-ink-soft">Written by {focus.via === "llm" ? "the model" : "your template"} from the facts on the right{outreach ? `, ${TONES[tone].name.toLowerCase()} tone` : ""}.</p>
+        {outreach && (
+          <div>
+            <label className="label" htmlFor="why">Why {p.name.split(" ")[0]}, in one line (optional)</label>
+            <div className="flex gap-2">
+              <input id="why" name="why" defaultValue={getWhy(p.id)} maxLength={200} className="input" placeholder={`e.g. I've used ${p.company.name} for a college project`} />
+              <Submit formAction={addWhy} className="btn-ghost whitespace-nowrap" pending="Adding…">Add to email</Submit>
+            </div>
+            <p className="mt-1 text-xs text-ink-soft">Only you know this. It goes into every draft to {p.name.split(" ")[0]} exactly as you write it.</p>
+          </div>
+        )}
         {!focus.address_confirmed && (
           <label className="flex items-start gap-2 rounded-md border border-amber/30 bg-[#fdf3e3] px-3 py-2 text-sm text-amber">
             <input type="checkbox" name="confirm" value="1" className="mt-1 accent-ink" />
@@ -67,7 +80,7 @@ function Review({ drafts, focus, approved }: { drafts: Message[]; focus?: Messag
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div className="flex gap-2">
             <Submit formAction={deleteDraft} className="btn-quiet text-post" pending="Deleting…">Delete</Submit>
-            <Submit formAction={rewriteDraft} className="btn-ghost" pending="Rewriting…">Rewrite</Submit>
+            <Submit formAction={rewriteDraft} className="btn-ghost" pending="Rewriting…">{outreach ? `Rewrite: ${TONES[nextTone].name.toLowerCase()}` : "Rewrite"}</Submit>
             <Submit formAction={saveDraft} className="btn-ghost" pending="Saving…">Save</Submit>
           </div>
           <Submit formAction={approveDraft} className="btn px-7 py-2.5 text-base" pending="Approving…">Approve</Submit>
