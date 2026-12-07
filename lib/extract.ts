@@ -32,7 +32,8 @@ export function fallbackFacts(text: string): Facts {
     education: mentions(text, colleges),
     companies: mentions(text, orgs),
     skills: mentions(text, SKILLS),
-    interests: mentions(text, sectors),
+    // "Education" is also a heading in nearly every CV, so that sector needs an actual EdTech mention.
+    interests: uniq([...mentions(text, sectors.filter((t) => t.toLowerCase() !== "education")), ...(/\bed-?tech\b/i.test(text) ? ["Education"] : [])]),
   };
 }
 
