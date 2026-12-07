@@ -1,6 +1,6 @@
 # Chitthi, the whole stack in one container: the app, a local model (Ollama) and a test inbox (Mailpit).
 #   docker build -t chitthi . && docker run -p 7860:7860 chitthi
-#   app: http://localhost:7860   test inbox: http://localhost:7860/mailpit/
+#   app: http://localhost:7860   test inbox: http://localhost:7860/inbox
 # Everything is open source and runs inside the container: no API keys, and no email ever leaves it.
 
 # Ollama (MIT) from the official image, minus the GPU runtimes a CPU-only host never loads (~3 GB)
@@ -30,6 +30,6 @@ COPY --chown=node:node . .
 RUN pnpm build
 
 # The small CPU model reads CVs; the grounded templates write the drafts (see lib/email.ts).
-ENV PORT=7860 DB_PATH=/tmp/chitthi.db SMTP_HOST=127.0.0.1 SMTP_PORT=1025 MAIL_VIEW_URL=/mailpit/ DRAFTS=template
+ENV PORT=7860 DB_PATH=/tmp/chitthi.db SMTP_HOST=127.0.0.1 SMTP_PORT=1025 MAILPIT_URL=http://127.0.0.1:8025 DRAFTS=template
 EXPOSE 7860
 CMD ["sh", "deploy/start.sh"]

@@ -15,6 +15,6 @@ RUN pnpm install --frozen-lockfile
 COPY --chown=node:node . .
 RUN pnpm build
 
-ENV DB_PATH=/tmp/chitthi.db SMTP_HOST=127.0.0.1 SMTP_PORT=1025 MAIL_VIEW_URL=/mailpit/ NODE_OPTIONS=--max-old-space-size=384
+ENV DB_PATH=/tmp/chitthi.db SMTP_HOST=127.0.0.1 SMTP_PORT=1025 MAILPIT_URL=http://127.0.0.1:8025 NODE_OPTIONS=--max-old-space-size=384
 EXPOSE 10000
 CMD ["sh", "deploy/start.sh"]
