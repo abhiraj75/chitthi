@@ -2,10 +2,11 @@
 // SQLite (Node's built-in node:sqlite) holds only what the user creates: profile, pipeline,
 // messages, meetings, timeline events, templates, settings, drafting jobs.
 import { DatabaseSync } from "node:sqlite";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import emailRows from "@/data/emails.json";
 import { sha256, type PrivateGuess, type PublicGuess } from "./protect";
+import { currentWorkspace, DEMO, DIR, fileOf } from "./workspace";
 import startups from "@/data/startups.json";
 import founderRows from "@/data/founders.json";
 import curated from "@/data/curated.json";
@@ -61,11 +62,30 @@ export const DEFAULT_TEMPLATES: Template[] = [
 ];
 
 // ---------- connection + schema ----------
-const g = globalThis as unknown as { db?: DatabaseSync };
-export function db() {
-  if (!g.db) {
-    g.db = new DatabaseSync(process.env.DB_PATH ?? "chitthi.db");
-    g.db.exec(`
+const g = globalThis as unknown as { db?: DatabaseSync; dbs?: Map<string, DatabaseSync> };
+const dbs = (g.dbs ??= new Map());
+
+/** Local: one database. Demo: the current visitor's own database, and never a shared one (fails closed). */
+export function db(): DatabaseSync {
+  if (!DEMO) return (g.db ??= open(process.env.DB_PATH ?? "chitthi.db"));
+  const id = currentWorkspace();
+  if (!id) throw new Error("No workspace bound to this call");
+  let d = dbs.get(id);
+  if (!d) {
+    mkdirSync(DIR, { recursive: true });
+    dbs.set(id, (d = open(fileOf(id))));
+  }
+  return d;
+}
+/** Closes a workspace's connection, so its file can be deleted. */
+export function closeWorkspace(id: string) {
+  dbs.get(id)?.close();
+  dbs.delete(id);
+}
+
+function open(file: string) {
+  const d = new DatabaseSync(file);
+  d.exec(`
       CREATE TABLE IF NOT EXISTS profile (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS contacts (founder_id INTEGER PRIMARY KEY, stage TEXT NOT NULL, notes TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS messages (
@@ -78,14 +98,20 @@ export function db() {
       CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, total INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0,
         cancelled INTEGER NOT NULL DEFAULT 0, ids TEXT NOT NULL, created_at TEXT NOT NULL, finished_at TEXT);`);
-  }
-  return g.db;
+  return d;
 }
 const now = () => new Date().toISOString();
 
 // ---------- profile ----------
 export const EMPTY: Profile = { name: "", email: "", role: "", about: "", education: [], companies: [], skills: [], interests: [], stage: "any", extras: "" };
+// A demo visitor who hasn't saved anything has no file yet, and reading mustn't create one
+// (health checks and crawlers would leave thousands of empty workspaces).
+const untouched = () => {
+  const id = DEMO && currentWorkspace();
+  return !!id && !dbs.has(id) && !existsSync(fileOf(id));
+};
 export function getProfile(): Profile | null {
+  if (untouched()) return null;
   const row = db().prepare("SELECT data FROM profile WHERE id = 1").get() as { data: string } | undefined;
   return row ? { ...EMPTY, ...JSON.parse(row.data) } : null;
 }

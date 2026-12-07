@@ -3,6 +3,7 @@ import { EMPTY, getProfile } from "@/lib/db";
 import { addFact, importCv, removeFact, saveExtras, saveGoals } from "../actions";
 import { CvFile, Submit } from "@/app/_components/client";
 import { one, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Set up" };
 
@@ -10,7 +11,7 @@ const STEPS = ["Your CV", "What you want", "Outside work"];
 const TONE = { education: "s-rani", companies: "s-peacock", skills: "s-sky", interests: "s-marigold" } as const;
 const GROUPS = [["education", "Education"], ["companies", "Companies"], ["skills", "Skills"], ["interests", "Sectors"]] as const;
 
-export default async function Onboarding({ searchParams }: { searchParams: SP }) {
+async function Onboarding({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const step = Math.min(3, Math.max(1, Number(one(sp.step)) || 1));
   const read = one(sp.read), error = one(sp.error);
@@ -143,3 +144,5 @@ export default async function Onboarding({ searchParams }: { searchParams: SP })
     </div>
   );
 }
+
+export default scoped(Onboarding);

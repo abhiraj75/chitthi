@@ -5,10 +5,11 @@ import { istDay } from "@/lib/schedule";
 import { draftOne } from "../../actions";
 import { CountUp, Submit } from "@/app/_components/client";
 import { Avatar, daysSince, EmailBadge, Flash, FOLLOW_UP_DAYS, ist, Reason, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Dashboard" };
 
-export default async function Dashboard({ searchParams }: { searchParams: SP }) {
+async function Dashboard({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const me = getProfile() ?? EMPTY, contacts = allContacts(), meetings = allMeetings();
   const at = (...s: string[]) => contacts.filter((c) => s.includes(c.stage)).length;
@@ -88,3 +89,5 @@ export default async function Dashboard({ searchParams }: { searchParams: SP }) 
     </>
   );
 }
+
+export default scoped(Dashboard);

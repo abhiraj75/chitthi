@@ -4,6 +4,7 @@
 // Sending: always to the user's own address (TEST_TO, the SMTP account, or the profile email when nothing is delivered). Never to founders.
 import nodemailer from "nodemailer";
 import { llmJson } from "./llm.ts";
+import { currentWorkspace, DEMO, demoInbox } from "./workspace.ts";
 import type { Person, Profile } from "./match.ts";
 import type { Message, Template } from "./db.ts";
 
@@ -89,13 +90,20 @@ async function mailer() {
   return g.mailer;
 }
 export const sendingVia = () =>
-  process.env.MAIL_VIEW_URL ? "the Mailpit test inbox, where nothing leaves this server" : process.env.SMTP_HOST ? `your SMTP (${process.env.SMTP_HOST})` : "Ethereal test inbox";
+  process.env.MAILPIT_URL ? "the built-in test inbox, where nothing leaves this server" : process.env.SMTP_HOST ? `your SMTP (${process.env.SMTP_HOST})` : "Ethereal test inbox";
+
+/** Where test sends go. In the demo, each workspace has its own address, so its inbox shows only its mail. */
+export function testRecipient(me: Profile) {
+  const ws = DEMO ? currentWorkspace() : undefined;
+  if (ws) return demoInbox(ws);
+  return process.env.TEST_TO || (process.env.SMTP_USER ?? (me.email || (process.env.MAILPIT_URL ? "you@chitthi.test" : "")));
+}
 
 export async function sendTest(me: Profile, d: Draft, founderEmail: string | null) {
   // Real SMTP (logged in) only ever sends to TEST_TO or the SMTP account itself: the profile email is
   // editable by whoever uses the app, so it can't be allowed to pick the recipient of a real email.
-  // Ethereal and Mailpit deliver nowhere, so they use the profile email (or a placeholder in the demo).
-  const to = process.env.TEST_TO || (process.env.SMTP_USER ?? (me.email || (process.env.MAIL_VIEW_URL ? "you@chitthi.test" : "")));
+  // Ethereal and Mailpit deliver nowhere, so they use the profile email (or the workspace's address in the demo).
+  const to = testRecipient(me);
   if (!to) throw new Error("Add your own email in Settings first. Test sends only ever go to you.");
   const info = await (await mailer()).sendMail({
     from: process.env.SMTP_USER || me.email || "test@example.com",
@@ -103,5 +111,5 @@ export async function sendTest(me: Profile, d: Draft, founderEmail: string | nul
     subject: `[TEST → ${founderEmail ?? "founder"}] ${d.subject}`,
     text: d.body,
   });
-  return { to, previewUrl: (nodemailer.getTestMessageUrl(info) || process.env.MAIL_VIEW_URL || null) as string | null };
+  return { to, previewUrl: (nodemailer.getTestMessageUrl(info) || (process.env.MAILPIT_URL ? "/inbox" : null)) as string | null };
 }

@@ -4,10 +4,11 @@ import { rank, same, sizeBand } from "@/lib/match";
 import { startBatch } from "../../actions";
 import { BulkBar } from "@/app/_components/client";
 import { Avatar, EmailBadge, Flash, one, PageHead, Reason, SizeBadge, StageBadge, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "People" };
 
-export default async function People({ searchParams }: { searchParams: SP }) {
+async function People({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const f = { q: one(sp.q), sector: one(sp.sector), size: one(sp.size), college: one(sp.college), verified: one(sp.verified), hiring: one(sp.hiring), fresh: one(sp.fresh) };
   const me = getProfile() ?? EMPTY;
@@ -98,3 +99,5 @@ export default async function People({ searchParams }: { searchParams: SP }) {
     </>
   );
 }
+
+export default scoped(People);

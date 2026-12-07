@@ -1,10 +1,11 @@
 // "Add to calendar" without any calendar API: a standard .ics file every calendar app opens.
 import { emailGuess, getMeeting, person } from "@/lib/db";
+import { scoped } from "@/app/scoped";
 
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const esc = (s: string) => s.replace(/\r\n?/g, "\n").replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\n/g, "\\n"); // no raw CR/LF: notes can't inject lines
 
-export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
+export const GET = scoped(async (_: Request, { params }: { params: Promise<{ id: string }> }) => {
   const m = getMeeting(Number((await params).id));
   const p = m && person(m.founder_id);
   if (!m || !p) return new Response("Meeting not found", { status: 404 });
@@ -20,4 +21,4 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   return new Response(ics, {
     headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": `attachment; filename="chitthi-meeting-${m.id}.ics"` },
   });
-}
+});

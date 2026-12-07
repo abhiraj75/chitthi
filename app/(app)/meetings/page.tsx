@@ -4,12 +4,13 @@ import { istDay } from "@/lib/schedule";
 import { addMeetingAction, draftThankYouAction, updateMeetingAction } from "../../actions";
 import { Celebrate, Submit } from "@/app/_components/client";
 import { Avatar, Flash, ist, one, PageHead, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Meetings" };
 const STATUS = { confirmed: "Confirmed", completed: "Completed", no_show: "No-show", cancelled: "Cancelled" } as const;
 const TONE = { confirmed: "chip-ink", completed: "chip-ok", no_show: "chip-warn", cancelled: "chip text-muted" } as const;
 
-export default async function Meetings({ searchParams }: { searchParams: SP }) {
+async function Meetings({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const all = allMeetings(), now = new Date().toISOString();
   const upcoming = all.filter((m) => m.starts_at >= now && m.status === "confirmed");
@@ -114,3 +115,5 @@ function Row({ m }: { m: Meeting }) {
     </li>
   );
 }
+
+export default scoped(Meetings);

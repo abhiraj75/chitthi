@@ -4,10 +4,11 @@ import { getJob, messagesByStatus, person } from "@/lib/db";
 import { cancelBatch } from "../../../actions";
 import { AutoRefresh, Submit } from "@/app/_components/client";
 import { one, PageHead, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Drafting" };
 
-export default async function Generating({ searchParams }: { searchParams: SP }) {
+async function Generating({ searchParams }: { searchParams: SP }) {
   const job = getJob(Number(one((await searchParams).job)));
   if (!job) notFound();
   const ids = JSON.parse(job.ids) as number[], done = !!job.finished_at, pct = Math.round((job.done / job.total) * 100);
@@ -44,3 +45,5 @@ export default async function Generating({ searchParams }: { searchParams: SP })
     </>
   );
 }
+
+export default scoped(Generating);

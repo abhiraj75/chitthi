@@ -4,11 +4,12 @@ import { describe, istDay, slots } from "@/lib/schedule";
 import { scheduleApproved } from "../../../actions";
 import { Submit } from "@/app/_components/client";
 import { Empty, Flash, ist, one, PageHead, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Schedule" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-export default async function Schedule({ searchParams }: { searchParams: SP }) {
+async function Schedule({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const saved = getSettings(), preview = sp.preview === "1";
   const w = preview
@@ -69,3 +70,5 @@ export default async function Schedule({ searchParams }: { searchParams: SP }) {
     </>
   );
 }
+
+export default scoped(Schedule);

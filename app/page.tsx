@@ -9,6 +9,7 @@ import { CollegeDemo, type CollegeGroup } from "@/app/_components/college-demo";
 import { IndiaMap } from "@/app/_components/india-map";
 import { LandingMotion } from "@/app/_components/landing-motion";
 import { Reason } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 // The hero letter is produced by the real matcher + template, for a sample student and a real founder.
 const SAMPLE: Profile = {
@@ -35,7 +36,7 @@ function colleges(): CollegeGroup[] {
   return [...by.values()].filter((g) => g.people.length > 1).sort((a, b) => b.people.length - a.people.length).slice(0, 12);
 }
 
-export default async function Landing() {
+async function Landing() {
   await connection();
   const me = getProfile(), all = people(), f = person(SAMPLE_FOUNDER) ?? all[0];
   const m = score(SAMPLE, f);
@@ -142,3 +143,5 @@ export default async function Landing() {
     </div>
   );
 }
+
+export default scoped(Landing);

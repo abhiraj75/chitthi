@@ -3,8 +3,11 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { allContacts, allMeetings, getProfile, messagesByStatus, runningJob } from "@/lib/db";
 import { Nav } from "./nav";
+import { DEMO } from "@/lib/workspace";
+import { startFresh } from "../actions";
+import { scoped } from "@/app/scoped";
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
+async function AppLayout({ children }: { children: React.ReactNode }) {
   await connection();
   const me = getProfile();
   if (!me) redirect("/onboarding");
@@ -22,7 +25,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <span className="display text-[28px] leading-none text-marigold">Chitthi</span>
             <span className="text-sm text-haldi/80" lang="hi">चिट्ठी</span>
           </Link>
-          <Nav counts={counts} />
+          <Nav counts={counts} inbox={!!process.env.MAILPIT_URL} />
           {job && (
             <Link href={`/messages/generating?job=${job.id}`} className="rounded-lg border-2 border-marigold px-3 py-2 text-xs font-bold text-marigold hover:bg-peacock-deep">
               Drafting {job.done} of {job.total}…
@@ -31,6 +34,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="mt-auto hidden space-y-3 md:block">
             <span className="stamp">TEST MODE</span>
             <p className="text-xs leading-relaxed text-haldi/80">Every email goes to your own inbox, never to a founder.</p>
+            {DEMO && (
+              <form action={startFresh} className="text-xs leading-relaxed text-haldi/80">
+                Private demo workspace: only this browser can see it, and it&rsquo;s deleted after 24 idle hours.{" "}
+                <button className="cursor-pointer font-semibold text-haldi underline underline-offset-2 hover:text-marigold">Start fresh</button>
+              </form>
+            )}
             <Link href="/settings" className="block truncate text-xs font-semibold text-haldi hover:text-marigold">{me.name || "Your profile"}</Link>
           </div>
         </div>
@@ -39,3 +48,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     </div>
   );
 }
+
+export default scoped(AppLayout);

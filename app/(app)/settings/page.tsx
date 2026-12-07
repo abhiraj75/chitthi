@@ -1,9 +1,10 @@
 import { companies, EMPTY, founders, getProfile, getSettings, getTemplate, type MessageKind } from "@/lib/db";
-import { sendingVia } from "@/lib/email";
+import { sendingVia, testRecipient } from "@/lib/email";
 import emails from "@/data/emails.json";
 import { saveProfileAction, saveSendingAction, saveTemplateAction } from "../../actions";
 import { Submit } from "@/app/_components/client";
 import { Flash, PageHead, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Settings" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -13,7 +14,7 @@ const TEMPLATES: [MessageKind, string, string][] = [
   ["thank_you", "Thank-you", "{first_name} {company} {my_name}"],
 ];
 
-export default async function Settings({ searchParams }: { searchParams: SP }) {
+async function Settings({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const p = getProfile() ?? EMPTY, s = getSettings();
   const conf = Object.values(emails as Record<string, { confidence: string }>).reduce<Record<string, number>>((a, e) => ((a[e.confidence] = (a[e.confidence] ?? 0) + 1), a), {});
@@ -85,7 +86,7 @@ export default async function Settings({ searchParams }: { searchParams: SP }) {
           </form>
           <dl className="mt-5 grid gap-3 border-t border-rule pt-4 text-sm sm:grid-cols-2">
             <div><dt className="font-medium">Sends through</dt><dd className="text-ink-soft">{sendingVia()}. Set SMTP_HOST in .env.local to use your own inbox.</dd></div>
-            <div><dt className="font-medium">Test mode <span className="stamp ml-1">ON</span></dt><dd className="text-ink-soft">Always on in this build. Every email goes to {process.env.TEST_TO || process.env.SMTP_USER || p.email || "your email"}, never to a founder.</dd></div>
+            <div><dt className="font-medium">Test mode <span className="stamp ml-1">ON</span></dt><dd className="text-ink-soft">Always on in this build. Every email goes to {testRecipient(p) || "your email"}, never to a founder.</dd></div>
           </dl>
         </section>
 
@@ -100,3 +101,5 @@ export default async function Settings({ searchParams }: { searchParams: SP }) {
     </>
   );
 }
+
+export default scoped(Settings);

@@ -3,6 +3,7 @@ import { allContacts, lastSent, person, STAGE_LABEL, STAGES, type Contact, type 
 import { draftFollowUpAction, moveStage } from "../../actions";
 import { Submit } from "@/app/_components/client";
 import { ago, Avatar, daysSince, Empty, Flash, FOLLOW_UP_DAYS, PageHead, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Pipeline" };
 
@@ -12,7 +13,7 @@ const COLUMNS: [string, Stage[], string][] = [
   ["Done", ["done"], "bg-aubergine text-marigold"], ["Closed", ["no_reply", "not_interested"], "bg-[#d9cfd9] text-aubergine"],
 ];
 
-export default async function Pipeline({ searchParams }: { searchParams: SP }) {
+async function Pipeline({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const contacts = allContacts();
   if (!contacts.length) return (
@@ -71,3 +72,5 @@ function Card({ c }: { c: Contact }) {
     </li>
   );
 }
+
+export default scoped(Pipeline);

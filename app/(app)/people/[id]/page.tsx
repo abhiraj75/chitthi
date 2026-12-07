@@ -5,6 +5,7 @@ import { LARGE_PENALTY, score, sizeBand } from "@/lib/match";
 import { draftOne, logReply, moveStage, saveNotesAction } from "../../../actions";
 import { CheckAddress, Submit } from "@/app/_components/client";
 import { ago, Avatar, EmailBadge, Flash, ist, Reason, SizeBadge, StageBadge, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 const KIND = { outreach: "Email", follow_up: "Follow-up", thank_you: "Thank-you" };
 
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: person(Number((await params).id))?.name ?? "Person" };
 }
 
-export default async function PersonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
+async function PersonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const p = person(Number(id));
   if (!p) notFound();
@@ -138,3 +139,5 @@ export default async function PersonPage({ params, searchParams }: { params: Pro
     </>
   );
 }
+
+export default scoped(PersonPage);

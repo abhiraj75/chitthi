@@ -2,8 +2,9 @@
 // Also runs batch drafting jobs. Both live in the one Node process (started from instrumentation.ts).
 import {
   advance, bumpJob, emailGuess, EMPTY, finishJob, getJob, getProfile, getTemplate, logEvent, messagesByStatus, runningJob,
-  addMessage, person, updateMessage, type Message,
+  addMessage, closeWorkspace, person, updateMessage, type Message,
 } from "./db";
+import { DEMO, eachWorkspace, sweep } from "./workspace";
 import { draftOutreach, sendTest } from "./email";
 import { score } from "./match";
 
@@ -22,13 +23,19 @@ export async function deliver(m: Message) {
   }
 }
 
-const g = globalThis as unknown as { chitthiTimer?: NodeJS.Timeout; chitthiBusy?: boolean };
+const g = globalThis as unknown as { chitthiTimer?: NodeJS.Timeout; chitthiBusy?: boolean; chitthiSwept?: number };
 export async function tick() {
   if (g.chitthiBusy) return; // never overlap: no double sends
   g.chitthiBusy = true;
   try {
     const now = new Date().toISOString();
-    for (const m of messagesByStatus("scheduled").filter((m) => m.scheduled_at && m.scheduled_at <= now)) await deliver(m);
+    await eachWorkspace(async () => {
+      for (const m of messagesByStatus("scheduled").filter((m) => m.scheduled_at && m.scheduled_at <= now)) await deliver(m);
+    });
+    if (DEMO && Date.now() - (g.chitthiSwept ?? 0) > 3600_000) { // hourly: delete demo workspaces idle for 24 h
+      g.chitthiSwept = Date.now();
+      sweep(closeWorkspace);
+    }
   } finally {
     g.chitthiBusy = false;
   }
@@ -36,8 +43,10 @@ export async function tick() {
 export function startScheduler() {
   if (g.chitthiTimer) return;
   g.chitthiTimer = setInterval(() => void tick().catch(console.error), 30_000);
-  const job = runningJob(); // a restart mid-batch: carry on from where it stopped
-  if (job) void runJob(job.id).catch(console.error);
+  void eachWorkspace(async () => { // a restart mid-batch: carry on from where it stopped
+    const job = runningJob();
+    if (job) void runJob(job.id).catch(console.error);
+  }).catch(console.error);
 }
 
 /** Drafts one outreach email per founder, in order, from wherever the job got to; stops early if cancelled. */

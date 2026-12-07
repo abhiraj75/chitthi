@@ -4,11 +4,12 @@ import { score } from "@/lib/match";
 import { approveDraft, deleteDraft, rewriteDraft, saveDraft, sendNow, unschedule } from "../../actions";
 import { Celebrate, Submit } from "@/app/_components/client";
 import { ago, Avatar, EmailBadge, Empty, Flash, ist, one, PageHead, Reason, type SP } from "@/app/_components/ui";
+import { scoped } from "@/app/scoped";
 
 export const metadata = { title: "Messages" };
 const KIND = { outreach: "Email", follow_up: "Follow-up", thank_you: "Thank-you" };
 
-export default async function Messages({ searchParams }: { searchParams: SP }) {
+async function Messages({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const drafts = messagesByStatus("draft"), approved = messagesByStatus("approved");
   const scheduled = messagesByStatus("scheduled"), sent = messagesByStatus("sent", "failed").reverse();
@@ -145,3 +146,5 @@ function Sent({ rows }: { rows: Message[] }) {
     </div>
   );
 }
+
+export default scoped(Messages);

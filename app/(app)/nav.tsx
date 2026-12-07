@@ -7,11 +7,12 @@ const NAV = [
   ["/pipeline", "Pipeline"], ["/meetings", "Meetings"], ["/settings", "Settings"],
 ] as const;
 
-export function Nav({ counts }: { counts: Record<string, number> }) {
+export function Nav({ counts, inbox }: { counts: Record<string, number>; inbox: boolean }) {
   const path = usePathname();
+  const items = inbox ? [...NAV.slice(0, 3), ["/inbox", "Test inbox"] as const, ...NAV.slice(3)] : NAV;
   return (
     <nav className="flex gap-1 overflow-x-auto md:flex-col" aria-label="Main">
-      {NAV.map(([href, label]) => {
+      {items.map(([href, label]) => {
         const on = path === href || path.startsWith(href + "/");
         return (
           <Link key={href} href={href} aria-current={on ? "page" : undefined}
