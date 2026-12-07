@@ -1,8 +1,10 @@
 # Chitthi (चिट्ठी)
 
+[![CI](https://github.com/abhiraj75/chitthi/actions/workflows/ci.yml/badge.svg)](https://github.com/abhiraj75/chitthi/actions/workflows/ci.yml)
+
 **Warm cold emails to Indian startup founders.** Chitthi finds founders you genuinely share something with (a college, a past employer, the problem you care about) and drafts an email that says only what's true.
 
-**[Live demo](https://chitthi.onrender.com)** · **[Test inbox](https://chitthi.onrender.com/mailpit/)** · **[Methodology](docs/methodology.md)** · **[MIT licence](LICENSE)**
+**[Live demo](https://chitthi-app.onrender.com)** · **[Methodology](docs/methodology.md)** · **[MIT licence](LICENSE)**
 
 ![A real draft letter, with the facts it's allowed to use as stickers](docs/screenshots/landing.png)
 
@@ -14,6 +16,7 @@
 | **Truthful by construction** | Drafts may only use matched facts, and you approve every one |
 | **Send like a person** | Choose the days, an IST time window and a daily cap; follow-ups after 5 quiet days |
 | **Safe by default** | Test mode is always on. Every email lands in your own or a test inbox, never a founder's |
+| **Private without a login** | On the live demo, each browser gets its own workspace and inbox, deleted after 24 idle hours |
 
 | | |
 |---|---|
@@ -23,13 +26,20 @@
 
 | Way | Command | You get |
 |---|---|---|
-| **Live demo** | open the link above | The full app. Sends land in its [test inbox](https://chitthi.onrender.com/mailpit/). The first load after idle takes about a minute |
-| **Docker** | `docker build -t chitthi . && docker run -p 7860:7860 chitthi` | Everything, including a local model (Ollama) and a test inbox at `/mailpit/` |
+| **Live demo** | open the link above | The full app. Sends land in its built-in **Test inbox**. The first load after idle takes about a minute |
+| **Docker** | `docker build -t chitthi . && docker run -p 7860:7860 chitthi` | Everything, including a local model (Ollama) and the test inbox |
 | **From source** | `pnpm install && pnpm dev` | The app on `localhost:3000`, using rules and templates until you add a model |
 
 Optional: `ollama pull qwen2.5:3b && ollama serve` for a local model, or any OpenAI-compatible API via `LLM_API_KEY`. See `.env.example`.
 
-The live demo is shared and has no login, so try it with a sample CV, not your real one.
+## The hosted demo, without a login
+
+| Risk on a public URL | What the demo does |
+|---|---|
+| Visitors seeing each other's data | A random id in an httpOnly cookie picks a private SQLite file. With no id, a request fails rather than share one |
+| A public mail viewer | The mail catcher listens only on localhost. The app's inbox page shows only mail sent to your workspace's own `.test` address |
+| A free model key drained by strangers | Model calls are capped per workspace and per day. Past the cap, rules and templates take over |
+| Data kept forever | Workspaces idle for 24 hours are deleted. **Start fresh** in the sidebar deletes yours now |
 
 ## What's inside
 
@@ -58,9 +68,20 @@ The live demo is shared and has no login, so try it with a sample CV, not your r
 | App | Next.js 16, React 19, Tailwind v4, SQLite (`node:sqlite`) |
 | Look and motion | Yatra One + Mukta, GSAP, Lenis, Three.js (the 3D India map) |
 | AI | Ollama locally; any OpenAI-compatible API on the hosted demo; rules and templates as fallback |
-| Mail | nodemailer → Mailpit or Ethereal test inboxes |
+| Mail | nodemailer → Mailpit (read in the app) or Ethereal test inboxes |
 
-`pnpm test` covers ranking, size bands, scheduling, email wording, address protection and map grouping.
+`pnpm test` covers ranking, size bands, scheduling, email wording, address protection, map grouping and workspace isolation. CI runs it with the typecheck and build on every push.
+
+## Project layout
+
+| Folder | Holds |
+|---|---|
+| `app/` | Screens, routes and server actions (one Next.js app; no separate API server) |
+| `app/_components/` | Interactive client pieces: the 3D map, the landing motion, the CV drop box |
+| `lib/` | Server logic: matching, drafting, sending, scheduling, storage, workspaces |
+| `scripts/` | The offline data pipeline: build the dataset, find and protect emails |
+| `data/` | The dataset, versioned in git |
+| `deploy/` | The Render image and the start script |
 
 ## Credits
 

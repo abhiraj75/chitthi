@@ -124,6 +124,10 @@ Browser ──► Next.js 16 (server components + server actions)
 | Hard guards in code | The sender overrides the recipient, so founders can never be emailed |
 | Docker image (app + Ollama + Mailpit) | Run everything, the model included, with one command |
 | Hosted demo on Render free (512 MB) | The app plus Mailpit, with a free open-model API standing in for the local model |
+| Private demo workspaces, no login | `proxy.ts` gives each browser a random id in an httpOnly cookie. `lib/workspace.ts` binds it to the request (AsyncLocalStorage), and `db()` opens that visitor's own SQLite file. With no id it fails closed, never falling back to a shared one |
+| Test inbox inside the app | Mailpit listens on localhost only. `/inbox` reads its API and shows only mail sent to the workspace's own `.test` address |
+| Daily model caps | Per workspace and in total, so a public URL can't drain the free key. Past the cap, rules and templates take over |
+| CI | Typecheck, tests and build on every push (GitHub Actions) |
 
 ## Costs
 
@@ -142,7 +146,8 @@ Browser ──► Next.js 16 (server components + server actions)
 | 39 of 63 hand-picked founders have no background facts | Company sites rarely list them | A manual LinkedIn pass, or users adding facts |
 | Keyword matching, not semantic | Every score must be explainable | Embeddings via Ollama |
 | 43% of addresses are guesses | Catch-all domains | Public signals (GitHub commits, talks), then a paid resolver |
-| Single user, no login | Not needed to judge the product | Accounts and per-user data |
+| No accounts: a demo workspace lives in one browser, for 24 idle hours | Login is out of scope, and the cookie-keyed workspace already keeps visitors apart | Accounts (magic link), so a workspace follows you across devices |
+| Model caps reset when the server restarts | In-memory counters are enough for a demo | Persist them, and add a CAPTCHA if abuse ever shows up |
 | Test mode only; replies logged by hand | The brief forbids real sends | Gmail OAuth sending and reply detection |
 | Small models drift when drafting | Limited capacity | Templates as fallback; human review is mandatory |
 
