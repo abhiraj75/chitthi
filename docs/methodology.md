@@ -85,10 +85,11 @@ I built the thinnest end-to-end flow first (template emails, a test inbox), then
 | Shared past company, or you worked there | +3 | "You both worked at Microsoft" |
 | Sector matches your interests | +2 | "Razorpay works in Fintech, which you're interested in" |
 | Your skills in their stack | +1 each | "Your AI experience fits what they build" |
+| One of your projects is in their sector (best one only) | +1 | "Your project PaySplit is in Payments, like Razorpay" |
 | Hiring | +1 | "Razorpay is hiring right now" |
 | Size fits your preference / large and not welcome | +1 / −2 | (the penalty is never shown in an email) |
 
-Matching is whole-word, so "Java" doesn't match "JavaScript" and "IIT" doesn't match "IIIT". Two guards keep every email true:
+Matching is whole-word, so "Java" doesn't match "JavaScript" and "IIT" doesn't match "IIIT". Three guards keep every email true:
 
 - **The CV reader is checked, not trusted.** A name, college, employer or project the model returns is kept only if it appears in the CV's text. A project link is kept only if it's one of the CV's own links (its text, or a PDF link hidden behind a word like "GitHub"). Without projects, drafts are exactly as before.
 - **The writer only sees matched facts.** The model or template gets only your profile, the founder's name and title, the company one-liner and the reasons. The prompt forbids invented compliments, metrics or history.
