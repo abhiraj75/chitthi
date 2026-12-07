@@ -19,7 +19,8 @@ const list = (v: FormDataEntryValue | null) => String(v ?? "").split(",").map((s
 const str = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 const num = (v: FormDataEntryValue | null) => Number(v ?? 0);
 const uniq = (xs: string[]) => [...new Map(xs.map((x) => [x.toLowerCase(), x])).values()];
-const back = (f: FormData, fallback: string) => { const b = str(f.get("back")); return b.startsWith("/") ? b : fallback; };
+// Only same-site paths: "//host" and "/\host" would leave the site.
+const back = (f: FormData, fallback: string) => { const b = str(f.get("back")); return /^\/(?![/\\])/.test(b) ? b : fallback; };
 const withMsg = (path: string, k: string, v: string) => `${path}${path.includes("?") ? "&" : "?"}${k}=${encodeURIComponent(v)}`;
 const me = () => getProfile() ?? EMPTY;
 const FACTS = ["education", "companies", "skills", "interests"] as const;
