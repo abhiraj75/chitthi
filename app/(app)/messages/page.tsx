@@ -57,7 +57,7 @@ function Review({ drafts, focus, approved }: { drafts: Message[]; focus?: Messag
           <span className="block text-xs text-ink-soft">Test mode: this goes to your own inbox, with the founder&rsquo;s address in the subject.</span></div>
         <div><label className="label" htmlFor="subject">Subject</label><input id="subject" name="subject" defaultValue={focus.subject} className="input" /></div>
         <div><label className="label" htmlFor="body">{KIND[focus.kind]}</label><textarea id="body" name="body" defaultValue={focus.body} rows={14} className="input leading-relaxed" /></div>
-        <p className="text-xs text-ink-soft">Written by {focus.via === "llm" ? "the local model" : "your template"} from the facts on the right.</p>
+        <p className="text-xs text-ink-soft">Written by {focus.via === "llm" ? "the model" : "your template"} from the facts on the right.</p>
         {!focus.address_confirmed && (
           <label className="flex items-start gap-2 rounded-md border border-amber/30 bg-[#fdf3e3] px-3 py-2 text-sm text-amber">
             <input type="checkbox" name="confirm" value="1" className="mt-1 accent-ink" />

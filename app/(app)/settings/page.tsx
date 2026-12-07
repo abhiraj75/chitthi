@@ -9,7 +9,7 @@ import { scoped } from "@/app/scoped";
 export const metadata = { title: "Settings" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const TEMPLATES: [MessageKind, string, string][] = [
-  ["outreach", "First email", "Used when the local model isn't running. {first_name} {company} {my_name} {role} {role_with_article} {opener} {about} {skills} {why} {hook}"],
+  ["outreach", "First email", "Used whenever the model doesn't write the draft. {first_name} {company} {my_name} {role} {role_with_article} {opener} {about} {skills} {why} {hook}"],
   ["follow_up", "Follow-up", "{first_name} {company} {my_name} {last_subject} {sent_ago}"],
   ["thank_you", "Thank-you", "{first_name} {company} {my_name}"],
 ];

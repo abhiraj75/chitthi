@@ -62,7 +62,7 @@ async function Onboarding({ searchParams }: { searchParams: SP }) {
             <form key={p.interests.join()} action={saveGoals} className="space-y-5">
               <div>
                 <h1 className="h1 text-[40px]">What are you looking for?</h1>
-                {read && <p className="mt-2 text-sm text-verified">Read {facts} facts from your CV {read === "llm" ? "with the local model" : "with keyword rules (the local model isn't running)"}. Check them on the right.</p>}
+                {read && <p className="mt-2 text-sm text-verified">Read {facts} facts from your CV {read === "llm" ? "with the model" : "with keyword rules (no model was available)"}. Check them on the right.</p>}
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div><label className="label" htmlFor="name">Your name</label><input id="name" name="name" required defaultValue={p.name} className="input" /></div>
@@ -103,7 +103,7 @@ async function Onboarding({ searchParams }: { searchParams: SP }) {
             <form action={saveExtras} className="space-y-5">
               <div>
                 <h1 className="h1 text-[40px]">Anything outside work?</h1>
-                <p className="lede mt-2">Clubs, hackathons, open source, side projects. We pick up skills and sectors from it, and the local model may mention it in emails.</p>
+                <p className="lede mt-2">Clubs, hackathons, open source, side projects. We pick up skills and sectors from it, and a model-written draft may mention it.</p>
               </div>
               <textarea name="extras" rows={6} defaultValue={p.extras} className="input" placeholder="Won Smart India Hackathon 2025 with a crop-price app; maintain a small React Native library; run the college fintech club" />
               <p className="hint">We don&rsquo;t ask about hometown or school: we hold no such data on founders, so we couldn&rsquo;t use it truthfully.</p>

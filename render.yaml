@@ -9,6 +9,8 @@ services:
     envVars:
       - key: DEMO # a private workspace per browser, deleted after 24 idle hours
         value: "1"
+      - key: DRAFTS # the model reads CVs; grounded templates write the drafts (small models drift)
+        value: template
       - key: LLM_API_KEY # a free key from an OpenAI-compatible provider (e.g. console.groq.com/keys)
         sync: false
       - key: LLM_API_URL
