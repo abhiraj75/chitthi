@@ -5,10 +5,10 @@ import { fromTemplate, vars } from "@/lib/email";
 import { norm, score, type Profile } from "@/lib/match";
 import { pins } from "@/lib/cities";
 import india from "@/data/india.json";
-import { CollegeDemo, type CollegeGroup } from "./college-demo";
-import { IndiaMap } from "./india-map";
-import { LandingMotion } from "./landing-motion";
-import { Reason } from "./ui";
+import { CollegeDemo, type CollegeGroup } from "@/app/_components/college-demo";
+import { IndiaMap } from "@/app/_components/india-map";
+import { LandingMotion } from "@/app/_components/landing-motion";
+import { Reason } from "@/app/_components/ui";
 
 // The hero letter is produced by the real matcher + template, for a sample student and a real founder.
 const SAMPLE: Profile = {

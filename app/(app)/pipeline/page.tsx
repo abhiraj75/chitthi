@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { allContacts, lastSent, person, STAGE_LABEL, STAGES, type Contact, type Stage } from "@/lib/db";
 import { draftFollowUpAction, moveStage } from "../../actions";
-import { Submit } from "../../client";
-import { ago, Avatar, daysSince, Empty, Flash, FOLLOW_UP_DAYS, PageHead, type SP } from "../../ui";
+import { Submit } from "@/app/_components/client";
+import { ago, Avatar, daysSince, Empty, Flash, FOLLOW_UP_DAYS, PageHead, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Pipeline" };
 

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { allContacts, allMeetings, people, person, type Meeting } from "@/lib/db";
 import { istDay } from "@/lib/schedule";
 import { addMeetingAction, draftThankYouAction, updateMeetingAction } from "../../actions";
-import { Celebrate, Submit } from "../../client";
-import { Avatar, Flash, ist, one, PageHead, type SP } from "../../ui";
+import { Celebrate, Submit } from "@/app/_components/client";
+import { Avatar, Flash, ist, one, PageHead, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Meetings" };
 const STATUS = { confirmed: "Confirmed", completed: "Completed", no_show: "No-show", cancelled: "Cancelled" } as const;

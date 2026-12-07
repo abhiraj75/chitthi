@@ -2,8 +2,8 @@ import { companies, EMPTY, founders, getProfile, getSettings, getTemplate, type 
 import { sendingVia } from "@/lib/email";
 import emails from "@/data/emails.json";
 import { saveProfileAction, saveSendingAction, saveTemplateAction } from "../../actions";
-import { Submit } from "../../client";
-import { Flash, PageHead, type SP } from "../../ui";
+import { Submit } from "@/app/_components/client";
+import { Flash, PageHead, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Settings" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

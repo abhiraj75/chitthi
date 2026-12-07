@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { emailGuess, EMPTY, eventsFor, getContact, getProfile, messagesFor, person, STAGE_LABEL, STAGES } from "@/lib/db";
 import { LARGE_PENALTY, score, sizeBand } from "@/lib/match";
 import { draftOne, logReply, moveStage, saveNotesAction } from "../../../actions";
-import { CheckAddress, Submit } from "../../../client";
-import { ago, Avatar, EmailBadge, Flash, ist, Reason, SizeBadge, StageBadge, type SP } from "../../../ui";
+import { CheckAddress, Submit } from "@/app/_components/client";
+import { ago, Avatar, EmailBadge, Flash, ist, Reason, SizeBadge, StageBadge, type SP } from "@/app/_components/ui";
 
 const KIND = { outreach: "Email", follow_up: "Follow-up", thank_you: "Thank-you" };
 

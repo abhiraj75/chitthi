@@ -3,8 +3,8 @@ import { allContacts, allMeetings, EMPTY, getProfile, lastSent, messagesByStatus
 import { rank } from "@/lib/match";
 import { istDay } from "@/lib/schedule";
 import { draftOne } from "../../actions";
-import { CountUp, Submit } from "../../client";
-import { Avatar, daysSince, EmailBadge, Flash, FOLLOW_UP_DAYS, ist, Reason, type SP } from "../../ui";
+import { CountUp, Submit } from "@/app/_components/client";
+import { Avatar, daysSince, EmailBadge, Flash, FOLLOW_UP_DAYS, ist, Reason, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Dashboard" };
 

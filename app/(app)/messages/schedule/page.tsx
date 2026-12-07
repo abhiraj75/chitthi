@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getSettings, messagesByStatus, person } from "@/lib/db";
 import { describe, istDay, slots } from "@/lib/schedule";
 import { scheduleApproved } from "../../../actions";
-import { Submit } from "../../../client";
-import { Empty, Flash, ist, one, PageHead, type SP } from "../../../ui";
+import { Submit } from "@/app/_components/client";
+import { Empty, Flash, ist, one, PageHead, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Schedule" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

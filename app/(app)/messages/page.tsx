@@ -2,8 +2,8 @@ import Link from "next/link";
 import { emailGuess, EMPTY, getMessage, getProfile, messagesByStatus, person, type Message } from "@/lib/db";
 import { score } from "@/lib/match";
 import { approveDraft, deleteDraft, rewriteDraft, saveDraft, sendNow, unschedule } from "../../actions";
-import { Celebrate, Submit } from "../../client";
-import { ago, Avatar, EmailBadge, Empty, Flash, ist, one, PageHead, Reason, type SP } from "../../ui";
+import { Celebrate, Submit } from "@/app/_components/client";
+import { ago, Avatar, EmailBadge, Empty, Flash, ist, one, PageHead, Reason, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Messages" };
 const KIND = { outreach: "Email", follow_up: "Follow-up", thank_you: "Thank-you" };

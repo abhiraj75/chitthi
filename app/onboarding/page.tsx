@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { EMPTY, getProfile } from "@/lib/db";
 import { addFact, importCv, removeFact, saveExtras, saveGoals } from "../actions";
-import { CvFile, Submit } from "../client";
-import { one, type SP } from "../ui";
+import { CvFile, Submit } from "@/app/_components/client";
+import { one, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Set up" };
 

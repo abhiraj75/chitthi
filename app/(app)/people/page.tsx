@@ -2,8 +2,8 @@ import Link from "next/link";
 import { allContacts, emailGuess, EMPTY, getProfile, people } from "@/lib/db";
 import { rank, same, sizeBand } from "@/lib/match";
 import { startBatch } from "../../actions";
-import { BulkBar } from "../../client";
-import { Avatar, EmailBadge, Flash, one, PageHead, Reason, SizeBadge, StageBadge, type SP } from "../../ui";
+import { BulkBar } from "@/app/_components/client";
+import { Avatar, EmailBadge, Flash, one, PageHead, Reason, SizeBadge, StageBadge, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "People" };
 

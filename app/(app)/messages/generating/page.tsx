@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getJob, messagesByStatus, person } from "@/lib/db";
 import { cancelBatch } from "../../../actions";
-import { AutoRefresh, Submit } from "../../../client";
-import { one, PageHead, type SP } from "../../../ui";
+import { AutoRefresh, Submit } from "@/app/_components/client";
+import { one, PageHead, type SP } from "@/app/_components/ui";
 
 export const metadata = { title: "Drafting" };
 
