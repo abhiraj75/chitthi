@@ -57,7 +57,7 @@ export async function extractFacts(text: string, pdfLinks: string[] = []): Promi
  "skills": [technical/professional skills, max 12], "interests": [industries/sectors the person cares about, max 6],
  "projects": [{"name": string, "about": "what it is, in the CV's own words, under 12 words, starting with a or an",
    "link": "its URL, copied exactly from the links listed below, or empty"}]}
-Projects are things the person built (apps, libraries, research, side projects), not jobs; at most 4, [] if none.
+Projects are things the person built (apps, libraries, research, side projects), not jobs; every one the CV lists, at most 8, [] if none.
 Only include what the CV states.${links.length ? `\nLinks in the CV: ${links.slice(0, 20).join(" ")}` : ""}
 CV:
 """${text.slice(0, 12000)}"""`);

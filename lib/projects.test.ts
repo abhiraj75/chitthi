@@ -39,3 +39,9 @@ test("the editable line round-trips", () => {
   assert.equal(parseProject("Chatty", vocab)?.link, "");
   assert.equal(parseProject("  ", vocab), null);
 });
+
+test("a CV with many projects keeps up to 8, not just the first few", () => {
+  const names = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India"];
+  const got = cleanProjects(names.map((name) => ({ name, about: "" })), `Projects: ${names.join(", ")}`, [], vocab);
+  assert.deepEqual(got.map((p) => p.name), names.slice(0, 8));
+});

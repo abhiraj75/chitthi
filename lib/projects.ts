@@ -40,7 +40,7 @@ export const tagProject = (p: Project, vocab: string[]): Project => {
 const words = (s: string) => s.toLowerCase().match(/[a-z0-9]{4,}/g) ?? [];
 
 /**
- * Keeps at most 4 projects that are really in the CV: the name must appear in its text (a small model
+ * Keeps at most 8 projects that are really in the CV: the name must appear in its text (a small model
  * may otherwise echo the prompt or invent one), the description is kept only if its words come from the
  * CV, and a link only if it's one of the CV's own, else one named after the project.
  */
@@ -60,7 +60,7 @@ export function cleanProjects(raw: unknown, cvText: string, cvLinks: string[], v
     const said = String(r?.about ?? "").trim().replace(/[.\s]+$/, "").slice(0, 120);
     const about = fromCv(said) ? said : "";
     out.push(tagProject({ name, about, link: known.includes(given) ? given : named(name), tags: [] }, vocab));
-    if (out.length === 4) break;
+    if (out.length === 8) break;
   }
   return out;
 }
