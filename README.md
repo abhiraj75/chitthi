@@ -4,7 +4,7 @@
 
 **Warm cold emails to Indian startup founders.** Chitthi finds founders you genuinely share something with (a college, a past employer, the problem you care about) and drafts an email that says only what's true. Give it your CV and you get a ranked list of founders, with the reason each one is on it.
 
-**[Live demo](https://chitthi-app.onrender.com)** · **[Methodology](docs/methodology.md)** · **[The 190 startups (CSV)](data/startups.csv)** · **[MIT licence](LICENSE)**
+**[Live demo](https://chitthi-app.onrender.com)** · **[Methodology](https://docs.google.com/document/d/1hiCVPLIn1xunSNJKKkMyenFO8h8MzqqgR3LiTEjWuWY/edit?usp=sharing)** · **[The 190 startups (CSV)](data/startups.csv)** · **[MIT licence](LICENSE)**
 
 ![The 3D India map on the landing page: each beam is a city, taller where there are more startups](docs/screenshots/map.png)
 
