@@ -6,7 +6,7 @@ const yatra = Yatra_One({ subsets: ["latin", "devanagari"], weight: "400", varia
 const mukta = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600", "700", "800"], variable: "--font-mukta" });
 
 export const metadata: Metadata = {
-  title: { default: "Chitthi: warm cold emails to Indian startup founders", template: "%s | Chitthi" },
+  title: { default: "Chitthi चिट्ठी", template: "%s | Chitthi" },
   description: "Find founders of Indian startups you have real common ground with, and send them true, personal emails.",
 };
 
