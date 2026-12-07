@@ -6,7 +6,7 @@
 
 **[Live demo](https://chitthi-app.onrender.com)** · **[Methodology](docs/methodology.md)** · **[MIT licence](LICENSE)**
 
-![A real draft letter, with the facts it's allowed to use as stickers](docs/screenshots/landing.png)
+![The 3D India map on the landing page: each beam is a city, taller where there are more startups](docs/screenshots/map.png)
 
 ## Why it's different
 
@@ -18,9 +18,11 @@
 | **Safe by default** | Test mode is always on. Every email lands in your own or a test inbox, never a founder's |
 | **Private without a login** | On the live demo, each browser gets its own workspace and inbox, deleted after 24 idle hours |
 
-| | |
-|---|---|
-| ![People: founders ranked by what you share](docs/screenshots/people.png) | ![Review queue: the draft beside the facts it may use](docs/screenshots/review.png) |
+## A look inside
+
+| A draft, and the facts it may use | People, ranked by what you share | Review, one draft at a time |
+|---|---|---|
+| ![A real draft letter, with the facts it's allowed to use as stickers](docs/screenshots/landing.png) | ![People: founders ranked by what you share](docs/screenshots/people.png) | ![Review queue: the draft beside the facts it may use](docs/screenshots/review.png) |
 
 ## Run it
 
