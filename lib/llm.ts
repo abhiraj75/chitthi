@@ -3,6 +3,8 @@
 //   Default: a local open-source model via Ollama. No key, nothing leaves your machine.
 //   Optional: any OpenAI-compatible API (Groq, Gemini, Cerebras, ...) when LLM_API_KEY is set. Used by the
 //   hosted demo, whose free server can't fit a local model. The key lives in the host's settings, never the repo.
+import { currentWorkspace } from "./workspace.ts";
+
 const OLLAMA = process.env.OLLAMA_URL ?? "http://localhost:11434";
 const API = process.env.LLM_API_URL ?? "https://api.groq.com/openai/v1";
 
@@ -28,7 +30,21 @@ async function ask(prompt: string, json: boolean): Promise<string | null> {
   return (key ? d.choices?.[0]?.message?.content : d.response) ?? null;
 }
 
+// A free API key on a public URL is easy to drain, so with a key set, calls are capped per day: per
+// workspace and in total. Over a cap, llm() returns null and the rules and templates take over.
+// ponytail: counters live in memory and reset on restart; persist them if abuse is ever real.
+const PER_WORKSPACE = Number(process.env.LLM_WORKSPACE_CAP ?? 40), TOTAL = Number(process.env.LLM_DAILY_CAP ?? 1000);
+const g = globalThis as unknown as { llmUse?: { day: string; n: Map<string, number> } };
+export function allowCall(ws = currentWorkspace() ?? "local", day = new Date().toISOString().slice(0, 10)) {
+  if (g.llmUse?.day !== day) g.llmUse = { day, n: new Map() };
+  const n = g.llmUse.n, mine = n.get(ws) ?? 0, all = n.get("*") ?? 0;
+  if (mine >= PER_WORKSPACE || all >= TOTAL) return false;
+  n.set(ws, mine + 1).set("*", all + 1);
+  return true;
+}
+
 export async function llm(prompt: string, json = false): Promise<string | null> {
+  if (process.env.LLM_API_KEY && !allowCall()) return null;
   try { return await ask(prompt, json); } catch { return null; }
 }
 
