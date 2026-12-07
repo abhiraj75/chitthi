@@ -12,7 +12,8 @@
     "test": "node --test --experimental-strip-types lib/*.test.ts",
     "build-db": "node --experimental-strip-types scripts/build-db.ts",
     "find-emails": "node --experimental-strip-types scripts/find-emails.ts",
-    "protect-emails": "node --experimental-strip-types scripts/protect-emails.ts"
+    "protect-emails": "node --experimental-strip-types scripts/protect-emails.ts",
+    "export-csv": "node --experimental-strip-types scripts/export-csv.ts"
   },
   "dependencies": {
     "gsap": "^3.15.1",
