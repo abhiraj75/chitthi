@@ -15,7 +15,7 @@ async function ask(prompt: string, json: boolean): Promise<string | null> {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({
-          model: process.env.LLM_MODEL ?? "llama-3.1-8b-instant", temperature: 0.3,
+          model: process.env.LLM_MODEL ?? "openai/gpt-oss-20b", temperature: 0.3,
           messages: [{ role: "user", content: prompt }], response_format: json ? { type: "json_object" } : undefined,
         }),
         signal: AbortSignal.timeout(60_000),
@@ -25,7 +25,10 @@ async function ask(prompt: string, json: boolean): Promise<string | null> {
         body: JSON.stringify({ model: process.env.OLLAMA_MODEL ?? "qwen2.5:3b", prompt, stream: false, think: false, format: json ? "json" : undefined, options: { temperature: 0.3 } }),
         signal: AbortSignal.timeout(90_000),
       });
-  if (!r.ok) return null;
+  if (!r.ok) {
+    console.warn(`model call failed: ${r.status} ${(await r.text()).slice(0, 200)}`); // visible in the host's logs; the app falls back
+    return null;
+  }
   const d = await r.json();
   return (key ? d.choices?.[0]?.message?.content : d.response) ?? null;
 }
@@ -45,7 +48,7 @@ export function allowCall(ws = currentWorkspace() ?? "local", day = new Date().t
 
 export async function llm(prompt: string, json = false): Promise<string | null> {
   if (process.env.LLM_API_KEY && !allowCall()) return null;
-  try { return await ask(prompt, json); } catch { return null; }
+  try { return await ask(prompt, json); } catch (e) { console.warn("model call failed:", e instanceof Error ? e.message : e); return null; }
 }
 
 export async function llmJson<T>(prompt: string): Promise<T | null> {
