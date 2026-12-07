@@ -99,7 +99,7 @@ Matching is whole-word, so "Java" doesn't match "JavaScript" and "IIT" doesn't m
 |---|---|
 | Claude Code | Coding: scaffolding, implementation and tests, with me directing architecture, data and review |
 | Ollama (Qwen 3.5 9B locally, Qwen 2.5 3B default) | CV → JSON facts, and drafting, with JSON-constrained output and low temperature |
-| Groq free API (open-weight gpt-oss-20b), hosted demo only | The same jobs on the free server, which can't fit a local model. The key lives in the host's settings, never in the repo, and without it the app falls back to rules and templates |
+| Groq free API (open-weight gpt-oss-20b), hosted demo only | CV reading on the free server, which can't fit a local model. Drafts there come from the grounded templates, which read better than a small model's. The key lives in the host's settings, never in the repo, and without it the app falls back to rules and templates |
 | `yc-oss`, public YC pages, DataMeet map (CC-0) | Company data and the India outline |
 | Node's `dns`, `net`, `sqlite` | Email verification and storage, with no extra dependencies |
 | Mailpit, Ethereal | Test inboxes, so no email reaches a founder |
