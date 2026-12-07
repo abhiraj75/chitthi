@@ -146,7 +146,7 @@ Browser ──► Next.js 16 (server components + server actions)
 | 39 of 63 hand-picked founders have no background facts | Company sites rarely list them | A manual LinkedIn pass, or users adding facts |
 | Keyword matching, not semantic | Every score must be explainable | Embeddings via Ollama |
 | 43% of addresses are guesses | Catch-all domains | Public signals (GitHub commits, talks), then a paid resolver |
-| No accounts: a demo workspace lives in one browser, for 24 idle hours | Login is out of scope, and the cookie-keyed workspace already keeps visitors apart | Accounts (magic link), so a workspace follows you across devices |
+| No accounts: a demo workspace lives in one browser, for 24 idle hours, and is cleared when the free server sleeps | Login is out of scope, and the cookie-keyed workspace already keeps visitors apart | Accounts (magic link), so a workspace follows you across devices |
 | Model caps reset when the server restarts | In-memory counters are enough for a demo | Persist them, and add a CAPTCHA if abuse ever shows up |
 | Test mode only; replies logged by hand | The brief forbids real sends | Gmail OAuth sending and reply detection |
 | Small models drift when drafting | Limited capacity | Templates as fallback; human review is mandatory |

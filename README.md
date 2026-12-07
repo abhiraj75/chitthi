@@ -41,7 +41,7 @@ Optional: `ollama pull qwen2.5:3b && ollama serve` for a local model, or any Ope
 | Visitors seeing each other's data | A random id in an httpOnly cookie picks a private SQLite file. With no id, a request fails rather than share one |
 | A public mail viewer | The mail catcher listens only on localhost. The app's inbox page shows only mail sent to your workspace's own `.test` address |
 | A free model key drained by strangers | Model calls are capped per workspace and per day. Past the cap, rules and templates take over |
-| Data kept forever | Workspaces idle for 24 hours are deleted. **Start fresh** in the sidebar deletes yours now |
+| Data kept forever | Workspaces idle for 24 hours are deleted, and all of them go when the free server sleeps (its disk isn't kept). **Start fresh** in the sidebar deletes yours now |
 
 ## What's inside
 

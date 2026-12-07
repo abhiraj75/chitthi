@@ -36,7 +36,7 @@ async function AppLayout({ children }: { children: React.ReactNode }) {
             <p className="text-xs leading-relaxed text-haldi/80">Every email goes to your own inbox, never to a founder.</p>
             {DEMO && (
               <form action={startFresh} className="text-xs leading-relaxed text-haldi/80">
-                Private demo workspace: only this browser can see it, and it&rsquo;s deleted after 24 idle hours.{" "}
+                Private demo workspace: only this browser can see it. It&rsquo;s deleted after 24 idle hours, or sooner when the free server sleeps.{" "}
                 <button className="cursor-pointer font-semibold text-haldi underline underline-offset-2 hover:text-marigold">Start fresh</button>
               </form>
             )}
