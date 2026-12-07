@@ -35,6 +35,8 @@ export const importCv = scoped(async (form: FormData) => {
     : { text: str(form.get("cvtext")), links: [] };
   if (!text) redirect("/onboarding?step=1&error=" + encodeURIComponent("Upload a PDF or paste your CV text to continue."));
   const { via, ...facts } = await extractFacts(text, links);
+  if (![facts.education, facts.companies, facts.skills, facts.interests, facts.projects].some((x) => x.length))
+    redirect("/onboarding?step=1&error=" + encodeURIComponent("We couldn't find a college, company, skill or sector in that. Paste your CV or LinkedIn About, or add facts by hand on the right."));
   // A different CV replaces what the last one gave; otherwise (a second source, like a LinkedIn About) it adds to it.
   const cur = me(), base = form.get("replace") ? { ...cur, education: [], companies: [], skills: [], projects: [] } : cur;
   saveProfile({

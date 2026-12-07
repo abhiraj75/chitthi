@@ -19,6 +19,8 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
   const today = meetings.filter((m) => m.status === "confirmed" && istDay(new Date(m.starts_at)) === istDay(new Date()));
   const contacted = new Set(contacts.map((c) => c.founder_id));
   const top = rank(me, people()).filter((p) => !contacted.has(p.id)).slice(0, 5);
+  // Hiring and a preferred team size aren't things you share with a founder; anything else is.
+  const shared = !!top[0]?.match.reasons.some((r) => !/is hiring right now$|as you prefer$/.test(r));
 
   const stats: [string, number, string, string][] = [
     ["To review", drafts, "/messages", "bg-rani text-white"], ["Scheduled", messagesByStatus("scheduled").length, "/messages?tab=scheduled", "bg-marigold text-aubergine"],
@@ -39,14 +41,14 @@ async function Dashboard({ searchParams }: { searchParams: SP }) {
           <div>
             <h1 className="display text-[44px] leading-none text-marigold">Namaste{me.name ? `, ${me.name.split(" ")[0]}` : ""}</h1>
             <p className="mt-3 max-w-xl text-haldi/90">
-              {reached ? <>{reached} founders emailed and {replied} replied{reached ? <>, a <b className="text-marigold">{Math.round((replied / reached) * 100)}% reply rate</b></> : ""}.</> : <>You share something real with <b className="text-marigold">{top.length ? `${top[0].name.split(" ")[0]} and many more` : "these founders"}</b>. Start with the people below.</>}
+              {reached ? <>{reached} founders emailed and {replied} replied{reached ? <>, a <b className="text-marigold">{Math.round((replied / reached) * 100)}% reply rate</b></> : ""}.</> : shared ? <>You share something real with <b className="text-marigold">{top[0].name.split(" ")[0]} and many more</b>. Start with the people below.</> : <>Nothing you've told us overlaps with a founder yet. Add your college, past companies or skills in <Link href="/settings" className="underline">Settings</Link> and the list re-ranks by what you share.</>}
             </p>
           </div>
           <Link href="/people" className="btn-send">Find people</Link>
         </div>
         <div className="band" aria-hidden />
       </section>
-      <Flash sp={sp} ok={{ welcome: "You're set up. These are the founders you share the most with." }} />
+      <Flash sp={sp} ok={{ welcome: shared ? "You're set up. These are the founders you share the most with." : "You're set up." }} />
 
       <dl className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {stats.map(([l, n, href, tone], i) => (
