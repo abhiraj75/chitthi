@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/abhiraj75/chitthi/actions/workflows/ci.yml/badge.svg)](https://github.com/abhiraj75/chitthi/actions/workflows/ci.yml)
 
-**Warm cold emails to Indian startup founders.** Chitthi finds founders you genuinely share something with (a college, a past employer, the problem you care about) and drafts an email that says only what's true.
+**Warm cold emails to Indian startup founders.** Chitthi finds founders you genuinely share something with (a college, a past employer, the problem you care about) and drafts an email that says only what's true. Give it your CV and you get a ranked list of founders, with the reason each one is on it.
 
 **[Live demo](https://chitthi-app.onrender.com)** · **[Methodology](docs/methodology.md)** · **[The 190 startups (CSV)](data/startups.csv)** · **[MIT licence](LICENSE)**
 
@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **Reasons, not reach** | 123 founders ranked by what you share with each, and the reason is on every row |
+| **Your CV in, a ranked list out** | Founders you share something with, ranked, with the reason on every row: a college, an employer, a project in their space |
 | **Truthful by construction** | Drafts may only use matched facts, and you approve every one |
 | **Send like a person** | Choose the days, an IST time window and a daily cap; follow-ups after 5 quiet days |
 | **Safe by default** | Test mode is always on. Every email lands in your own or a test inbox, never a founder's |
