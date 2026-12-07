@@ -51,7 +51,7 @@ Optional: `ollama pull qwen2.5:3b && ollama serve` for a local model, or any Ope
 
 | Step | Screen |
 |---|---|
-| 1. Tell it about you | **Onboarding.** Your CV becomes editable fact chips |
+| 1. Tell it about you | **Onboarding.** Your CV becomes editable fact chips, plus your projects and their links (even ones hidden behind "GitHub" in a PDF) |
 | 2. Find your people | **People.** Ranked, filterable, select many and "Draft emails for N" |
 | 3. Review every draft | **Messages.** "3 of 12", the editor beside the founder's facts |
 | 4. Send on a schedule | **Schedule.** Days × IST window × daily cap, sent in the background |

@@ -8,7 +8,7 @@ Generic cold emails get ignored. Emails that open with something real the sender
 
 | The brief asked for | What I built |
 |---|---|
-| Add your background | 3-step onboarding. A CV becomes fact chips (college, companies, skills, interests) you can edit |
+| Add your background | 3-step onboarding. A CV becomes fact chips (college, companies, skills, interests, projects with their links) you can edit. Each draft mentions the one project closest to that founder's field, with its link |
 | Find the right people | 123 founders ranked by overlap, each with the reason shown ("You both studied at IIT Bombay") |
 | Profile view | Background, company, *why this person*, the email address and how it was found, sources, timeline |
 | Review and send | Background batch drafting, then a "3 of 12" review queue, then scheduled sending in IST windows with a daily cap |
@@ -90,6 +90,7 @@ I built the thinnest end-to-end flow first (template emails, a test inbox), then
 
 Matching is whole-word, so "Java" doesn't match "JavaScript" and "IIT" doesn't match "IIIT". Two guards keep every email true:
 
+- **The CV reader is checked, not trusted.** A name, college, employer or project the model returns is kept only if it appears in the CV's text. A project link is kept only if it's one of the CV's own links (its text, or a PDF link hidden behind a word like "GitHub"). Without projects, drafts are exactly as before.
 - **The writer only sees matched facts.** The model or template gets only your profile, the founder's name and title, the company one-liner and the reasons. The prompt forbids invented compliments, metrics or history.
 - **A human approves every send.** The review queue shows the facts next to the draft, and guessed addresses need a tick.
 
