@@ -56,7 +56,7 @@ export type Job = { id: number; total: number; done: number; cancelled: number; 
 
 export const DEFAULT_SETTINGS: Settings = { days: [2, 3, 4], start: "10:00", end: "14:00", cap: 15 };
 export const DEFAULT_TEMPLATES: Template[] = [
-  { kind: "outreach", subject: "{hook}{role} at {company}", body: "Hi {first_name},\n\n{opener}\n\nI'm {my_name}{about}.{skills} {why}I'd love to help {company} as {role_with_article}.\n\nWould you be open to a 15-minute chat this week?\n\nThanks,\n{my_name}" },
+  { kind: "outreach", subject: "{hook}{role} at {company}", body: "Hi {first_name},\n\n{opener}\n\nI'm {my_name}{about}.{skills} {why}I'd love to help {company} as {role_with_article}.\n\n{project}Would you be open to a 15-minute chat this week?\n\nThanks,\n{my_name}" },
   { kind: "follow_up", subject: "Re: {last_subject}", body: "Hi {first_name},\n\nFollowing up on my note from {sent_ago}. I know your inbox is busy, so just bumping this up in case it got buried.\n\nStill keen to learn how {company} is building, and happy to keep it to 15 minutes whenever suits you.\n\nThanks,\n{my_name}" },
   { kind: "thank_you", subject: "Thank you, {first_name}", body: "Hi {first_name},\n\nThank you for making time to chat. I really appreciated hearing how {company} works.\n\nI'll keep you posted on how things go, and I'd be glad to help {company} however I can.\n\nBest,\n{my_name}" },
 ];
@@ -103,7 +103,7 @@ function open(file: string) {
 const now = () => new Date().toISOString();
 
 // ---------- profile ----------
-export const EMPTY: Profile = { name: "", email: "", role: "", about: "", education: [], companies: [], skills: [], interests: [], stage: "any", extras: "" };
+export const EMPTY: Profile = { name: "", email: "", role: "", about: "", education: [], companies: [], skills: [], interests: [], stage: "any", extras: "", projects: [] };
 // A demo visitor who hasn't saved anything has no file yet, and reading mustn't create one
 // (health checks and crawlers would leave thousands of empty workspaces).
 const untouched = () => {

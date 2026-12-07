@@ -1,5 +1,6 @@
 import { companies, EMPTY, founders, getProfile, getSettings, getTemplate, type MessageKind } from "@/lib/db";
 import { sendingVia, testRecipient } from "@/lib/email";
+import { formatProject } from "@/lib/projects";
 import emails from "@/data/emails.json";
 import { saveProfileAction, saveSendingAction, saveTemplateAction } from "../../actions";
 import { Submit } from "@/app/_components/client";
@@ -9,7 +10,7 @@ import { scoped } from "@/app/scoped";
 export const metadata = { title: "Settings" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const TEMPLATES: [MessageKind, string, string][] = [
-  ["outreach", "First email", "Used whenever the model doesn't write the draft. {first_name} {company} {my_name} {role} {role_with_article} {opener} {about} {skills} {why} {hook}"],
+  ["outreach", "First email", "Used whenever the model doesn't write the draft. {first_name} {company} {my_name} {role} {role_with_article} {opener} {about} {skills} {why} {hook} {project}"],
   ["follow_up", "Follow-up", "{first_name} {company} {my_name} {last_subject} {sent_ago}"],
   ["thank_you", "Thank-you", "{first_name} {company} {my_name}"],
 ];
@@ -42,6 +43,11 @@ async function Settings({ searchParams }: { searchParams: SP }) {
             <div className="sm:col-span-2">{field("about", "One line about you")}</div>
             {listField("education", "Education")}{listField("companies", "Companies and internships")}{listField("skills", "Skills")}{listField("interests", "Sectors")}
             <div className="sm:col-span-2"><label className="label" htmlFor="extras">Outside work</label><textarea id="extras" name="extras" rows={3} defaultValue={p.extras} className="input" /></div>
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="projects">Projects</label>
+              <textarea id="projects" name="projects" rows={3} defaultValue={(p.projects ?? []).map(formatProject).join("\n")} placeholder="PaySplit: a UPI bill-splitting app https://github.com/you/paysplit" className="input" />
+              <p className="hint">One per line: name, what it is, and a link. The one closest to each founder&rsquo;s field goes in your email.</p>
+            </div>
             <div className="sm:col-span-2"><Submit pending="Saving…">Save profile</Submit></div>
           </form>
         </section>

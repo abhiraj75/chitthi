@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EMPTY, getProfile } from "@/lib/db";
-import { addFact, importCv, removeFact, saveExtras, saveGoals } from "../actions";
+import { addFact, addProject, importCv, removeFact, removeProject, saveExtras, saveGoals } from "../actions";
 import { CvFile, Submit } from "@/app/_components/client";
 import { one, type SP } from "@/app/_components/ui";
 import { scoped } from "@/app/scoped";
@@ -138,6 +138,26 @@ async function Onboarding({ searchParams }: { searchParams: SP }) {
               </div>
             </div>
           ))}
+          <div className="mb-4">
+            <h3 className="mb-2 text-sm font-extrabold">Projects</h3>
+            <div className="flex flex-wrap gap-2">
+              {(p.projects ?? []).map((x) => (
+                <div key={x.name} className="sticker s-parrot" title={x.about || undefined}>
+                  {x.link ? <a href={x.link} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{x.name} <span aria-hidden>↗</span></a> : x.name}
+                  <form action={removeProject} className="inline">
+                    <input type="hidden" name="name" value={x.name} /><input type="hidden" name="back" value={here} />
+                    <button className="cursor-pointer hover:opacity-70" aria-label={`Remove ${x.name}`}>×</button>
+                  </form>
+                </div>
+              ))}
+              <form action={addProject} className="flex">
+                <input type="hidden" name="back" value={here} />
+                <input name="value" aria-label="Add a project: name, what it is, and a link" placeholder="Add" title="Name: what it is https://link"
+                  className="w-24 rounded-full border-2 border-dashed border-aubergine/40 bg-white/60 px-3 py-1 text-xs font-semibold outline-none focus:w-64 focus:border-aubergine focus:bg-white" />
+              </form>
+            </div>
+            <p className="mt-1 text-[11px] text-ink-soft">The one closest to each founder&rsquo;s field goes in your email, with its link. Add as &ldquo;Name: what it is https://link&rdquo;.</p>
+          </div>
           {!facts && <p className="text-sm text-ink-soft">Nothing yet. Read your CV, or add facts by hand.</p>}
         </aside>
       </div>

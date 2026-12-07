@@ -8,7 +8,10 @@ export type Profile = {
   education: string[]; companies: string[]; skills: string[]; interests: string[];
   stage: "any" | "early" | "growth" | "large";
   extras?: string; // "outside work" answer from onboarding, used for extraction + emails
+  projects?: Project[]; // from the CV or added by hand; optional, so a pasted About works as before
 };
+/** Something the user built. `link` is "" or an http(s) URL that appears in their CV (lib/projects.ts). */
+export type Project = { name: string; about: string; link: string; tags: string[] };
 
 /** Size band from a *stated* headcount only; 0 means no source gave a number. */
 export type Size = "early" | "growth" | "large" | "unknown";
@@ -79,10 +82,23 @@ export function score(p: Profile, f: Person): Match {
   if (p.stage !== "any" && band === p.stage) {
     s += 1; reasons.push(`${band === "early" ? "Early-stage" : band === "growth" ? "Growth-stage" : "Large"} team (${c.team_size}${band === "large" ? "+" : ""} people), as you prefer`);
   }
+  const proj = bestProject(p.projects ?? [], c, text);
+  if (proj) { s += 1; reasons.push(`Your project ${proj.project.name} is in ${proj.tag}, like ${c.name}`); }
+
   if (band === "large" && p.stage !== "large") s -= LARGE_PENALTY; // not a reason: reasons feed the email
   if (c.hiring) { s += 1; reasons.push(`${c.name} is hiring right now`); }
 
   return { score: s, reasons };
+}
+
+/** The project closest to this company's field: most tags shared with its sectors or one-liner. */
+export function bestProject(projects: Project[], c: Company, text = `${c.one_liner} ${c.description}`) {
+  let best: { project: Project; tag: string; n: number } | null = null;
+  for (const project of projects) {
+    const tags = project.tags.filter((t) => c.tags.some((ct) => same(ct, t)) || same(text, t));
+    if (tags.length && tags.length > (best?.n ?? 0)) best = { project, tag: tags[0], n: tags.length };
+  }
+  return best;
 }
 
 export function rank(p: Profile, people: Person[]) {

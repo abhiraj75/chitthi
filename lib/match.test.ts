@@ -37,3 +37,14 @@ test("size bands: large ranked lower unless there's a personal tie or the user w
   assert.deepEqual(rank({ ...me, stage: "large" }, [small, big]).map((x) => x.id), [1, 2]);
   assert.ok(rank(me, [big])[0].match.reasons.every((r) => !/large/i.test(r)), "penalty never leaks into email reasons");
 });
+
+test("a project in the company's field adds one point and a reason; none changes nothing", () => {
+  const me: Profile = { name: "A", email: "", role: "", about: "", stage: "any", education: [], companies: [], skills: [], interests: [] };
+  const paysplit = { name: "PaySplit", about: "a UPI bill-splitting app", link: "https://github.com/a/paysplit", tags: ["Payments"] };
+  const [fin, health] = [person(1, [], [], ["Fintech", "Payments"]), person(2, [], [], ["Healthcare"])];
+  const before = rank(me, [fin, health]).map((x) => x.match);
+  const after = rank({ ...me, projects: [paysplit] }, [fin, health]);
+  assert.deepEqual(after[0].match.reasons, ["Your project PaySplit is in Payments, like c1"]);
+  assert.equal(after[0].match.score, before[0].score + 1);
+  assert.deepEqual(after[1].match, before[1]); // unrelated company: untouched
+});

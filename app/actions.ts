@@ -5,7 +5,8 @@ import {
   lastSent, logEvent, messagesByStatus, person, saveNotes, saveProfile, saveSettings, saveTemplate, setStage, STAGES,
   updateMeeting, updateMessage, getMeeting, type MessageKind, type Stage,
 } from "@/lib/db";
-import { extractFacts, fallbackFacts, pdfText } from "@/lib/extract";
+import { extractFacts, fallbackFacts, pdfText, projectVocab } from "@/lib/extract";
+import { mergeProjects, parseProject } from "@/lib/projects";
 import { draftFollowUp, draftOutreach, draftThankYou } from "@/lib/email";
 import { deliver, runJob } from "@/lib/scheduler";
 import { istDay, slots } from "@/lib/schedule";
@@ -29,14 +30,17 @@ type FactField = (typeof FACTS)[number];
 // ---------- onboarding ----------
 export const importCv = scoped(async (form: FormData) => {
   const file = form.get("cv") as File | null;
-  const text = file && file.size ? (file.type === "application/pdf" ? await pdfText(file) : await file.text()) : str(form.get("cvtext"));
+  const { text, links } = file && file.size
+    ? (file.type === "application/pdf" ? await pdfText(file) : { text: await file.text(), links: [] })
+    : { text: str(form.get("cvtext")), links: [] };
   if (!text) redirect("/onboarding?step=1&error=" + encodeURIComponent("Upload a PDF or paste your CV text to continue."));
-  const { via, ...facts } = await extractFacts(text);
+  const { via, ...facts } = await extractFacts(text, links);
   const cur = me();
   saveProfile({
     ...cur, name: cur.name || facts.name, email: cur.email || facts.email,
     education: uniq([...cur.education, ...facts.education]), companies: uniq([...cur.companies, ...facts.companies]),
     skills: uniq([...cur.skills, ...facts.skills]), interests: uniq([...cur.interests, ...facts.interests]),
+    projects: mergeProjects(cur.projects ?? [], facts.projects),
   });
   redirect(`/onboarding?step=2&read=${via}`);
 });
@@ -73,6 +77,18 @@ export const removeFact = scoped(async (form: FormData) => {
   redirect(back(form, "/onboarding"));
 });
 
+export const addProject = scoped(async (form: FormData) => {
+  const p = parseProject(str(form.get("value")), projectVocab());
+  if (p) saveProfile({ ...me(), projects: mergeProjects(me().projects ?? [], [p]) });
+  redirect(back(form, "/onboarding"));
+});
+
+export const removeProject = scoped(async (form: FormData) => {
+  const name = str(form.get("name"));
+  saveProfile({ ...me(), projects: (me().projects ?? []).filter((p) => p.name !== name) });
+  redirect(back(form, "/onboarding"));
+});
+
 // ---------- settings ----------
 export const saveProfileAction = scoped(async (form: FormData) => {
   const stage = str(form.get("stage"));
@@ -80,6 +96,7 @@ export const saveProfileAction = scoped(async (form: FormData) => {
     ...me(), name: str(form.get("name")), email: str(form.get("email")), role: str(form.get("role")), about: str(form.get("about")),
     education: list(form.get("education")), companies: list(form.get("companies")), skills: list(form.get("skills")),
     interests: list(form.get("interests")), extras: str(form.get("extras")),
+    projects: String(form.get("projects") ?? "").split("\n").map((l) => parseProject(l, projectVocab())).filter((p) => p !== null),
     stage: stage === "early" || stage === "growth" || stage === "large" ? stage : "any",
   };
   saveProfile(p);

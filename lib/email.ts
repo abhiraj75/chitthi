@@ -32,6 +32,9 @@ export function vars(me: Profile, f: Person, reasons: string[]): Record<string, 
   const c = f.company;
   const shared = reasons.find((r) => /both|worked at/.test(r));
   const sector = reasons.map((r) => r.match(/works in ([^,]+?)(?:,|, which| which)/)?.[1]).find(Boolean); // same fact the matcher found
+  // The project the matcher picked for this company, own paragraph, link on its own so mail apps can click it.
+  const pname = reasons.map((r) => r.match(/^Your project (.+?) is in /)?.[1]).find(Boolean);
+  const proj = pname ? (me.projects ?? []).find((x) => x.name === pname) : undefined;
   const role = (me.role || "intern").replace(/^[A-Z](?=[a-z])/, (ch) => ch.toLowerCase()); // "Full-stack intern" reads "a full-stack intern" mid-sentence
   return {
     first_name: first(f.name), company: c.name, my_name: me.name || "[your name]", role, role_with_article: article(role), hook: hook(reasons),
@@ -41,6 +44,7 @@ export function vars(me: Profile, f: Person, reasons: string[]): Record<string, 
     about: me.about ? `, ${me.about.replace(/\.$/, "")}` : "",
     skills: me.skills.length ? ` I mostly work with ${me.skills.slice(0, 3).join(", ")}.` : "",
     why: sector ? `${sector} is exactly the space I want to build in, and ` : "",
+    project: proj ? `Something I built that's close to what you do: ${proj.name}${proj.about ? `, ${proj.about}` : ""}${proj.link ? `\n${proj.link}` : "."}\n\n` : "",
   };
 }
 
@@ -51,12 +55,14 @@ export function fromTemplate(t: Template, v: Record<string, string>): Draft {
 // DRAFTS=template skips the model for drafting. Small CPU-only models (the hosted demo) read CVs well but
 // drift when writing, so there the grounded templates write; a 7B+ model on your laptop drafts well.
 export async function draftOutreach(me: Profile, f: Person, reasons: string[], t: Template): Promise<Draft & { via: "llm" | "template" }> {
+  const project = vars(me, f, reasons).project.trim();
   const ai = process.env.DRAFTS === "template" ? null : await llmJson<Draft>(`Write a short cold email (under 110 words) from a job seeker to a startup founder.
 Use ONLY these facts. Do not invent anything else: no compliments, admiration, metrics, feelings or shared history that is not listed.
 
 Sender: ${me.name}. Looking for: ${me.role}. About: ${me.about}. Skills: ${me.skills.join(", ")}.${me.extras ? ` Outside work: ${me.extras}.` : ""}
 Founder: ${f.name}, ${f.title} at ${f.company.name}. Company: ${f.company.one_liner}.
-What they have in common (lead with the strongest one): ${reasons.join("; ") || "none, so lead with genuine interest in the company"}.
+What they have in common (lead with the strongest one): ${reasons.join("; ") || "none, so lead with genuine interest in the company"}.${project ? `
+Relevant project (mention it once; give its link exactly as written): ${project}` : ""}
 
 Tone: warm, direct, specific, no flattery. Sound like a person, not a list: mention at most 2 skills, and never say
 "X fits what you build". Lead with the shared college or company if there is one. End by asking for a 15-minute chat.
