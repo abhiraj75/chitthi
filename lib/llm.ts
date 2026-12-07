@@ -26,7 +26,9 @@ async function ask(prompt: string, json: boolean): Promise<string | null> {
         signal: AbortSignal.timeout(90_000),
       });
   if (!r.ok) {
-    console.warn(`model call failed: ${r.status} ${(await r.text()).slice(0, 200)}`); // visible in the host's logs; the app falls back
+    // Status and error code only, never the body: it could echo the prompt, which holds CV text.
+    const code = await r.json().then((b) => b?.error?.code ?? b?.error?.type ?? "", () => "");
+    console.warn(`model call failed: ${r.status} ${code}`);
     return null;
   }
   const d = await r.json();
